@@ -27,6 +27,9 @@ export default async function PageBilanCliente({
   const bilan = await chargerBilan(supabase, id);
   if (!bilan) notFound();
   const champs = champsVisibles(await chargerChamps(supabase, true), fiche.mode_sans_chiffres);
+  // Rouvert par la coach pour être complété (rien avant la mise à jour 0048).
+  const { data: reouverture } = await supabase.from("bilans").select("rouvert_le, rouvert_mot, complete_le").eq("id", id).maybeSingle<{ rouvert_le: string | null; rouvert_mot: string | null; complete_le: string | null }>();
+  const aCompleter = Boolean(reouverture?.rouvert_le && !reouverture.complete_le);
   const urls = await urlsPhotos(supabase, bilan.photos.map((p) => p.fichier_path));
 
   return (
@@ -41,6 +44,16 @@ export default async function PageBilanCliente({
         </h1>
         {bilan.modifie_le && <p className="text-[13px] text-texte-2">Modifié après envoi</p>}
       </div>
+
+      {aCompleter && (
+        <div className="flex flex-col gap-3 rounded-carte bg-accent-pale p-4">
+          <p className="font-medium">📝 J’ai rouvert ce bilan pour que tu le complètes</p>
+          {reouverture?.rouvert_mot && <p className="whitespace-pre-line text-[15px] leading-relaxed">{reouverture.rouvert_mot}</p>}
+          <LienBouton href={`/suivi/${bilan.id}/modifier`} pleineLargeur>
+            Compléter mon bilan
+          </LienBouton>
+        </div>
+      )}
 
       {envoye && (
         <Message ton="succes">

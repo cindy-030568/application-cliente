@@ -58,7 +58,7 @@ function bilan(id, cliente_id, date, echeance, vals, commentaire, retour, photos
   return { id, cliente_id, date_mesure: date, echeance, commentaire, saisi_par: saisi_par ?? cliente_id, envoye_le: date + "T07:30:00Z", modifie_le: null,
     bilan_valeurs: Object.entries(vals).map(([k, v]) => Array.isArray(v) ? { champ_id: ch[k], valeur_num: null, valeur_texte: v[0], precision: v[1] } : typeof v === "string" ? { champ_id: ch[k], valeur_num: null, valeur_texte: v, precision: null } : { champ_id: ch[k], valeur_num: v, valeur_texte: null, precision: null }),
     photos_bilan: (photos ?? []).map((a) => ({ id: id + a, angle: a, fichier_path: cliente_id + "/" + id + "/" + a + ".jpg" })),
-    retours_bilan: retour, clientes: { statut: "active" } };
+    retours_bilan: retour, clientes: { statut: "active" }, rouvert_le: null, rouvert_mot: null, complete_le: null };
 }
 const bilans = [
   bilan("b0000000-0000-0000-0000-000000000004", ALICE, jour(-5), null, { poids: 67.8, taille: 80.5, sommeil: 8, energie: 8 }, "Petite mesure en plus, je me sens bien !", null, []),
@@ -873,10 +873,22 @@ http.createServer((req, res) => {
   const admin = String(req.headers.apikey || "").startsWith("sb_secret");
   const coach = profils[uid]?.role === "coach" || admin;
   if (u.pathname === "/rest/v1/besoins_clientes" || u.pathname === "/rest/v1/plans_alimentaires" || u.pathname === "/rest/v1/programmes_sportifs") return routePlanAlim(req, res, u, uid, coach);
+  // Réouverture (0048) : seule la coach rouvre ; quand la cliente enregistre, le bilan est « complété ».
+  if (u.pathname === "/rest/v1/bilans" && req.method === "PATCH") return corpsJson(req).then((b) => {
+    const cible = filtrerCommu(coach ? bilans : bilans.filter((x) => x.cliente_id === uid), u.searchParams);
+    for (const l of cible) {
+      const avant = { rouvert_le: l.rouvert_le ?? null, rouvert_mot: l.rouvert_mot ?? null, complete_le: l.complete_le ?? null };
+      Object.assign(l, b, { modifie_le: new Date().toISOString() });
+      if (!coach) Object.assign(l, { rouvert_le: avant.rouvert_le, rouvert_mot: avant.rouvert_mot, complete_le: avant.rouvert_le && !avant.complete_le ? new Date().toISOString() : avant.complete_le });
+    }
+    const single = (req.headers.accept || "").includes("vnd.pgrst.object");
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify(single ? cible[0] ?? null : cible));
+  });
   if (u.pathname === "/rest/v1/bilans") return tableCommu(req, res, u, bilans, {
     visibles: coach ? bilans : bilans.filter((b) => b.cliente_id === uid),
     creer: (b) => ({ id: crypto.randomUUID(), cliente_id: b.cliente_id ?? uid, date_mesure: b.date_mesure, echeance: b.echeance ?? null, commentaire: b.commentaire ?? null,
-      saisi_par: uid, envoye_le: new Date().toISOString(), modifie_le: null, bilan_valeurs: [], photos_bilan: [], retours_bilan: null, clientes: { statut: "active" } }),
+      saisi_par: uid, envoye_le: new Date().toISOString(), modifie_le: null, rouvert_le: null, rouvert_mot: null, complete_le: null, bilan_valeurs: [], photos_bilan: [], retours_bilan: null, clientes: { statut: "active" } }),
   });
   if (u.pathname === "/rest/v1/bilan_valeurs") return routeValeurs(req, res, u, uid, coach);
   if (u.pathname === "/rest/v1/questions_arrivee") return tableCommu(req, res, u, questionsArrivee, {

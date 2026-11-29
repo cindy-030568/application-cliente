@@ -59,7 +59,7 @@ test("défi à venir : la cliente le voit déjà sur son accueil, avec sa date d
     await seConnecter(page, "sophie@exemple.fr");
     await fermerMotDuJour(page);
     const carte = page.getByRole("link", { name: /Défi du mois.*Bouger un peu plus chaque jour/ });
-    await expect(carte).toContainText(/Il commence le \d+ \w+ : prépare-toi/);
+    await expect(carte).toContainText(/Il commence le \d+ \S+ : prépare-toi/);
     await carte.click();
     const defi = page.getByRole("article", { name: /Bouger un peu plus chaque jour/ });
     await expect(defi.getByText(/^Commence le /)).toBeVisible();

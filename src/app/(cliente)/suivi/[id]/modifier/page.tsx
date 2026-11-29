@@ -23,6 +23,9 @@ export default async function PageModifierBilan({ params }: { params: Promise<{ 
     bilan.valeurs.some((v) => tous.find((c) => c.id === v.champ_id)?.groupe === "ressenti");
   const champs = estBilan ? tous : tous.filter((c) => c.groupe === "mesure");
   const urls = await urlsPhotos(supabase, bilan.photos.map((p) => p.fichier_path));
+  // Bilan rouvert par la coach (0048) : elle le complète et le renvoie.
+  const { data: reouverture } = await supabase.from("bilans").select("rouvert_le, rouvert_mot, complete_le").eq("id", id).maybeSingle<{ rouvert_le: string | null; rouvert_mot: string | null; complete_le: string | null }>();
+  const aCompleter = Boolean(reouverture?.rouvert_le && !reouverture.complete_le);
 
   const valeurs: Record<string, string> = {};
   const precisions: Record<string, string> = {};
@@ -41,7 +44,13 @@ export default async function PageModifierBilan({ params }: { params: Promise<{ 
       <Link href={`/suivi/${bilan.id}`} className="inline-flex items-center gap-1 text-[15px] text-texte-2">
         <IconeRetour className="size-5" /> Retour
       </Link>
-      <h1 className="font-titre text-[30px] font-bold leading-tight">Modifier</h1>
+      <h1 className="font-titre text-[30px] font-bold leading-tight">{aCompleter ? "Compléter mon bilan" : "Modifier"}</h1>
+      {aCompleter && reouverture?.rouvert_mot && (
+        <div className="rounded-carte bg-accent-pale p-4">
+          <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-caramel-texte">Mon mot</p>
+          <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed">{reouverture.rouvert_mot}</p>
+        </div>
+      )}
       <FormulaireBilan
         champs={champs}
         jours={fiche.frequence_bilan_jours}
@@ -54,8 +63,8 @@ export default async function PageModifierBilan({ params }: { params: Promise<{ 
         dateMax={aujourdhuiParis()}
         commentaireInitial={bilan.commentaire ?? ""}
         sansPhotos={fiche.mode_sans_chiffres}
-        redirection="/suivi/{id}"
-        libelleEnvoi="Enregistrer les modifications"
+        redirection={aCompleter ? "/suivi/{id}?envoye=1" : "/suivi/{id}"}
+        libelleEnvoi={aCompleter ? "Renvoyer mon bilan" : "Enregistrer les modifications"}
       />
     </div>
   );

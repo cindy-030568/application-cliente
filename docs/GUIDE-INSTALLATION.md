@@ -1688,3 +1688,24 @@ Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** →
 4. Mets **2 personnes** → **Ajouter le menu à ma liste de courses** → **Voir ma liste** : les articles sont rangés par rayon.
 5. **Recettes** → **🧺 Avec ce que j'ai** : coche quelques ingrédients, puis regarde « Je peux cuisiner ».
 6. Avec ta **cliente test coachée** : rien ne change pour elle.
+
+## Rouvrir un bilan envoyé trop vite
+
+Une cliente a validé son bilan trop vite et veut le compléter :
+
+- Dashboard → **Bilans** → ouvre son bilan → en bas à droite, **Rouvrir le bilan**. Tu peux écrire un petit mot (facultatif), puis **Rouvrir et la prévenir**.
+- Elle reçoit une notification « J'ai rouvert ton bilan 📝 ». Sur son accueil, un encadré « J'ai rouvert ton bilan du … » affiche ton mot. Elle complète son bilan, puis touche **Renvoyer mon bilan**.
+- Tu es prévenue (« Bilan complété 📝 ») et le bilan revient dans **À traiter**, avec l'étiquette « Complété », même si tu y avais déjà répondu.
+- En attendant, il est rangé dans l'onglet **Rouverts** de ta file. Tu peux aussi **Annuler la réouverture**.
+
+### Mettre à jour la base de données (une seule fois)
+
+Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** → efface tout → colle → **Run** → « Success » :
+
+1. [`0048_bilan_rouvert.sql`](../supabase/migrations/0048_bilan_rouvert.sql)
+
+### Tester
+
+1. Rouvre un bilan de ta cliente test, avec un mot.
+2. Avec ta cliente test : l'encadré apparaît sur l'accueil → **Renvoyer mon bilan**.
+3. Dans ta file : le bilan est dans « À traiter », avec l'étiquette « Complété ».

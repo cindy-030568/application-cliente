@@ -11,6 +11,7 @@ import { ANGLES } from "@/lib/types";
 import { chargerFile } from "../donnees";
 import { FormulaireRetour } from "./formulaire-retour";
 import { CopierPourClaude } from "./copier-claude";
+import { ReouvrirBilan } from "./reouvrir";
 import { texteAnonymiseDuBilan } from "@/lib/bilan-claude-serveur";
 import { brouillonConfigure } from "@/lib/brouillon-claude";
 
@@ -28,7 +29,7 @@ export default async function PageTraitementBilan({ params }: { params: Promise<
   if (!anonyme) notFound();
   const { bilan, precedent, champs, texte: pourClaude, prenom } = anonyme;
 
-  const [{ data: c }, file, { data: reglage }] = await Promise.all([
+  const [{ data: c }, file, { data: reglage }, { data: reouverture, error: sansReouverture }] = await Promise.all([
     supabase
       .from("clientes")
       .select("mode_sans_chiffres, frequence_bilan_jours, date_debut, profils!inner(prenom, nom)")
@@ -41,6 +42,8 @@ export default async function PageTraitementBilan({ params }: { params: Promise<
       }>(),
     chargerFile(),
     supabase.from("reglages").select("brouillon_claude").maybeSingle<{ brouillon_claude: boolean }>(),
+    // Réouverture (0048) : rien avant la mise à jour.
+    supabase.from("bilans").select("rouvert_le, rouvert_mot, complete_le").eq("id", id).maybeSingle<{ rouvert_le: string | null; rouvert_mot: string | null; complete_le: string | null }>(),
   ]);
   const urls = await urlsPhotos(
     supabase,
@@ -63,6 +66,8 @@ export default async function PageTraitementBilan({ params }: { params: Promise<
           <div className="mt-1 flex flex-wrap gap-2 text-[13.5px] text-texte-2">
             {bilan.saisi_par === profil.id && <Etiquette ton="sable">Saisi par toi</Etiquette>}
             {bilan.modifie_le && <Etiquette ton="sable">Modifié après envoi</Etiquette>}
+            {reouverture?.rouvert_le && !reouverture.complete_le && <Etiquette ton="rose">Rouvert : en attente de ta cliente</Etiquette>}
+            {reouverture?.complete_le && <Etiquette ton="vert">Complété après réouverture</Etiquette>}
             {c?.mode_sans_chiffres && <Etiquette ton="sable">Mode sans chiffres</Etiquette>}
             {precedent && <span>Comparé au {formaterDate(precedent.date_mesure, { year: undefined })}</span>}
           </div>
@@ -128,6 +133,15 @@ export default async function PageTraitementBilan({ params }: { params: Promise<
                 new Date(bilan.retour.lu_le),
               )}
             </p>
+          )}
+          {!sansReouverture && bilan.saisi_par !== profil.id && (
+            <ReouvrirBilan
+              bilanId={bilan.id}
+              prenom={prenom}
+              rouvertLe={reouverture?.rouvert_le ?? null}
+              rouvertMot={reouverture?.rouvert_mot ?? null}
+              completeLe={reouverture?.complete_le ?? null}
+            />
           )}
         </Carte>
       </div>

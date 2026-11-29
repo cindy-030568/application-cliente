@@ -17,7 +17,7 @@ const dateHeure = new Intl.DateTimeFormat("fr-FR", {
 
 export default async function PageBilans({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
   const { onglet = "a-traiter" } = await searchParams;
-  const { aTraiter, traites, alertes } = await chargerFile();
+  const { aTraiter, traites, rouverts, alertes } = await chargerFile();
   const manquants = alertes.flatMap(({ cliente, alerte }) =>
     alerte.type === "bilan_manquant" ? [{ cliente, ...alerte }] : [],
   );
@@ -26,6 +26,7 @@ export default async function PageBilans({ searchParams }: { searchParams: Promi
     { cle: "a-traiter", label: "À traiter", n: aTraiter.length },
     { cle: "manquants", label: "Manquants", n: manquants.length },
     { cle: "traites", label: "Traités", n: traites.length },
+    ...(rouverts.length ? [{ cle: "rouverts", label: "Rouverts", n: rouverts.length }] : []),
   ];
 
   return (
@@ -81,11 +82,11 @@ export default async function PageBilans({ searchParams }: { searchParams: Promi
           )
         ) : (
           (() => {
-            const liste = onglet === "traites" ? traites : aTraiter;
+            const liste = onglet === "traites" ? traites : onglet === "rouverts" ? rouverts : aTraiter;
             if (liste.length === 0)
               return (
                 <p className="p-6 text-center text-texte-2">
-                  {onglet === "traites" ? "Aucun bilan traité pour l’instant." : "Tout est traité. Bravo 💛"}
+                  {onglet === "traites" ? "Aucun bilan traité pour l’instant." : onglet === "rouverts" ? "Aucun bilan rouvert." : "Tout est traité. Bravo 💛"}
                 </p>
               );
             return (
@@ -108,6 +109,10 @@ export default async function PageBilans({ searchParams }: { searchParams: Promi
                       </span>
                       {onglet === "traites" ? (
                         <Etiquette ton="vert">Traité</Etiquette>
+                      ) : onglet === "rouverts" ? (
+                        <Etiquette ton="sable">En attente de ta cliente</Etiquette>
+                      ) : b.complete_le ? (
+                        <Etiquette ton="rose">Complété</Etiquette>
                       ) : (
                         <IconeFleche className="size-4 shrink-0 text-texte-2" />
                       )}

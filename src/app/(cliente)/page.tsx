@@ -47,12 +47,23 @@ export default async function PageAccueil() {
     fiche.statut === "active"
       ? echeanceOuverte(fiche.date_debut, fiche.frequence_bilan_jours, reglages.fenetre_bilan_jours, auj)
       : null;
-  const [{ data: dejaEnvoye }, { data: retoursNonLus }] = await Promise.all([
+  const [{ data: dejaEnvoye }, { data: retoursNonLus }, { data: rouverts }] = await Promise.all([
     ouverte
       ? supabase.from("bilans").select("id").eq("echeance", ouverte.echeance).maybeSingle()
       : Promise.resolve({ data: null }),
     supabase.from("retours_bilan").select("bilan_id").is("lu_le", null).limit(1),
+    // Bilan rouvert par la coach, à compléter (rien avant la mise à jour 0048).
+    supabase
+      .from("bilans")
+      .select("id, date_mesure, rouvert_mot")
+      .eq("cliente_id", fiche.id)
+      .not("rouvert_le", "is", null)
+      .is("complete_le", null)
+      .order("date_mesure", { ascending: false })
+      .limit(1)
+      .returns<{ id: string; date_mesure: string; rouvert_mot: string | null }[]>(),
   ]);
+  const aCompleter = rouverts?.[0] ?? null;
   const bilanAFaire = ouverte && !dejaEnvoye ? ouverte : null;
   const retourNonLu = retoursNonLus?.[0]?.bilan_id as string | undefined;
   const rdv = rdvAVenir(fiche.prochain_rdv);
@@ -144,6 +155,19 @@ export default async function PageAccueil() {
             <span className="flex flex-1 flex-col">
               <span className="font-medium">J’ai répondu à ton bilan</span>
               <span className="text-[14px] text-texte-clair">Touche pour lire son message 💛</span>
+            </span>
+            <IconeFleche className="size-5 shrink-0" />
+          </Link>
+        )}
+
+        {aCompleter && (
+          <Link href={`/suivi/${aCompleter.id}/modifier`} className="flex items-center gap-4 rounded-carte bg-accent-pale p-4 apparition">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blanc-casse text-xl" aria-hidden>
+              📝
+            </span>
+            <span className="flex flex-1 flex-col">
+              <span className="font-medium">J’ai rouvert ton bilan du {formaterDate(aCompleter.date_mesure, { year: undefined })}</span>
+              <span className="text-[14px] text-texte-2">{aCompleter.rouvert_mot ?? "Complète-le, puis renvoie-le-moi 💛"}</span>
             </span>
             <IconeFleche className="size-5 shrink-0" />
           </Link>

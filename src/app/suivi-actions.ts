@@ -105,8 +105,14 @@ export async function enregistrerBilan(
   }
 
   let id = bilanId;
+  let completeUnBilanRouvert = false;
   if (id) {
     if (!UUID.test(id)) return { erreur: "Bilan introuvable." };
+    // Bilan rouvert par la coach (rien avant la mise à jour 0048) : on la prévient quand il est complété.
+    if (!ctx.coach) {
+      const { data: avant } = await supabase.from("bilans").select("rouvert_le, complete_le").eq("id", id).maybeSingle<{ rouvert_le: string | null; complete_le: string | null }>();
+      completeUnBilanRouvert = Boolean(avant?.rouvert_le && !avant.complete_le);
+    }
     const { data, error } = await supabase
       .from("bilans")
       .update(aCommentaire ? { date_mesure: date, commentaire } : { date_mesure: date })
@@ -158,6 +164,10 @@ export async function enregistrerBilan(
     if (error) return { erreur: "Les mesures n’ont pas pu être enregistrées.", bilanId: id! };
   }
 
+  if (completeUnBilanRouvert) {
+    const evenement = { type: "bilan_complete" as const, clienteId, bilanId: id! };
+    after(() => notifierCoach(evenement));
+  }
   rafraichir(clienteId, id!);
   return { bilanId: id! };
 }
