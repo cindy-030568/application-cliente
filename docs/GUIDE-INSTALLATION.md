@@ -1758,3 +1758,39 @@ Ce sont des données de santé, même pseudonymisées :
 2. Dans Claude : « Fais-moi une vue d'ensemble de mes clientes » → la liste des codes apparaît.
 3. Choisis un code, puis : « Comment évolue C… ? ». Vérifie dans Dashboard → Claude de quelle cliente il s'agit.
 4. Dashboard → Claude → **Couper** → dans Claude, la question suivante ne marche plus. Pour reprendre, reconnecte-toi depuis les paramètres du connecteur.
+
+## Étape 5 : le lien avec toi (thème du mois, visio, « Ma question à Cindy »)
+
+Pour tes **clientes coachées** et tes **abonnées**, sur une page **« Avec Cindy »**, avec un encart sur leur accueil.
+
+- **Le thème du mois** (ex. « Mieux dormir ») : ton mot, un audio facultatif (une de tes ressources audio), **une action par semaine** à cocher (la semaine en cours est mise en avant), et des liens vers des fiches et des recettes. Ce qu'elles cochent est privé : tu ne le vois pas.
+- **La visio du mois** : la date, l'heure et ton lien. Elles reçoivent une notification **la veille** et **1 h avant**. Le bouton « Rejoindre la visio » apparaît 15 minutes avant. Ensuite, tu colles le lien de ta vidéo YouTube « non répertoriée » : le **replay** apparaît dans leur page.
+- **« Ma question à Cindy »** : **une question par mois** et par personne. Tu réponds :
+  - **pour toutes** : la question et ta réponse sont visibles par toutes, sans jamais dire qui a demandé ;
+  - **en visio** : tu y réponds pendant la visio ;
+  - **en privé** : elle seule voit ta réponse.
+
+  Elle reçoit une notification quand tu as répondu. Les questions sont anonymes, même pour toi : tu vois seulement si elle vient d'une coachée ou d'une abonnée. Tu es prévenue à chaque nouvelle question.
+- Une fiche « coachées seulement » n'apparaît pas chez les abonnées. Pour qu'elles la voient, coche-la « Aussi pour les abonnées » dans **Ressources**.
+
+Dashboard → **Rendez-vous** : trois onglets, **Thème du mois**, **Visios** et **Questions**.
+
+### 1. Mettre à jour la base de données (une seule fois)
+
+Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** → efface tout → colle → **Run** → « Success » :
+
+1. [`0050_lien_coach.sql`](../supabase/migrations/0050_lien_coach.sql)
+
+### 2. Préparer ton premier mois
+
+1. **Rendez-vous** → le mois en cours → titre, ton mot, l'audio (facultatif) et 4 actions (une par ligne). Coche des fiches et des recettes → coche **Publié** → **Enregistrer le thème**.
+2. **Visios** → titre, jour, heure, ton lien Google Meet ou Zoom → coche **Publiée** → **Créer la visio**.
+3. Après la visio : mets ta vidéo sur YouTube en **« Non répertoriée »** → ouvre la visio dans l'appli → colle le lien dans **Replay** → **Enregistrer**.
+4. **Questions** : réponds dès qu'une question arrive. Choisis **Réponse publiée**, **Réponse en visio** ou **Réponse privée**.
+
+### 3. Tester
+
+1. Avec ta **cliente test** : l'encart « Avec Cindy » apparaît sur l'accueil → coche l'action de la semaine.
+2. Le jour de la visio, 15 minutes avant : « Rejoindre la visio » apparaît.
+3. Pose une question → elle arrive dans **Rendez-vous → Questions** → réponds « pour toutes » → elle apparaît dans « Vos questions, mes réponses ».
+4. Avec ton **abonnée de test** : même page, dans son espace.

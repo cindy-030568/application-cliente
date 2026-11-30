@@ -12,6 +12,7 @@ import { chargerRecaps } from "@/lib/recap-semaine-serveur";
 import { HEURES_NOTIF_DEFIS, texteAnnonceDefi, texteReussiteDefi } from "@/lib/defis";
 import { idsAbonnees } from "@/lib/abonnees-serveur";
 import { HEURES_ANNONCE_MENU, menuAAnnoncer } from "@/lib/menus";
+import { dateVisio, rappelVisioDu } from "@/lib/lien-coach";
 import { conservationAbonneeDepassee } from "@/lib/abonnement";
 
 /** Ce qui est configuré dans Vercel (sans jamais exposer les valeurs). */
@@ -669,6 +670,54 @@ export async function executerMenus(admin: SupabaseClient, maintenant = new Date
       else bilan.erreurs++;
     }
     bilan.annonces += prevenues.size;
+  }
+  return bilan;
+}
+
+// ---------------------------------------------------------------- Visio du mois (coachées et abonnées)
+
+/**
+ * Rappels de la visio publiée : la veille (dans les 24 h), puis 1 h avant ; chacun une seule fois.
+ * Pour les clientes coachées non fermées et les abonnées actives qui ont activé les notifications.
+ */
+export async function executerVisios(admin: SupabaseClient, maintenant = new Date()) {
+  const bilan = { rappels: 0, erreurs: 0 };
+  if (!configurationRappels().push) return bilan;
+  const t = maintenant.getTime();
+  const { data: visios, error } = await admin
+    .from("visios")
+    .select("id, titre, debut, rappel_veille_le, rappel_heure_le")
+    .eq("publie", true)
+    .gt("debut", maintenant.toISOString())
+    .lte("debut", new Date(t + 25 * 3600 * 1000).toISOString());
+  if (error) return bilan; // mise à jour 0050 pas encore faite
+  for (const v of (visios ?? []) as { id: string; titre: string; debut: string; rappel_veille_le: string | null; rappel_heure_le: string | null }[]) {
+    const quand = rappelVisioDu(v, t);
+    if (!quand) continue;
+    const colonne = quand === "veille" ? "rappel_veille_le" : "rappel_heure_le";
+    // Réservation avant l'envoi : jamais deux fois le même rappel.
+    const { data: reserve } = await admin.from("visios").update({ [colonne]: new Date().toISOString() }).eq("id", v.id).is(colonne, null).select("id").maybeSingle();
+    if (!reserve) continue;
+    const { data: clientes } = await admin.from("clientes").select("id, formule, statut").neq("statut", "fermee");
+    const cibles = new Map(
+      ((clientes ?? []) as { id: string; formule: string; statut: string }[])
+        .filter((c) => c.formule !== "abonnement" || c.statut === "active")
+        .map((c) => [c.id, c.formule === "abonnement" ? "/espace/avec-cindy" : "/avec-cindy"]),
+    );
+    if (!cibles.size) continue;
+    const { data: appareils } = await admin.from("abonnements_push").select("id, cliente_id, endpoint, p256dh, auth").in("cliente_id", [...cibles.keys()]);
+    const prevenues = new Set<string>();
+    for (const a of (appareils ?? []) as (AbonnementPush & { cliente_id: string })[]) {
+      const r = await envoyerPush(a, {
+        titre: quand === "veille" ? "Visio demain 🎥" : "Visio dans 1 h 🎥",
+        texte: quand === "veille" ? `${v.titre} · ${dateVisio(v.debut)}. Prépare tes questions !` : `${v.titre} : le lien s’ouvre 15 min avant, dans « Avec Cindy ».`,
+        url: cibles.get(a.cliente_id) ?? "/avec-cindy",
+      });
+      if (r === "ok") prevenues.add(a.cliente_id);
+      else if (r === "expire") await admin.from("abonnements_push").delete().eq("id", a.id);
+      else bilan.erreurs++;
+    }
+    bilan.rappels += prevenues.size;
   }
   return bilan;
 }

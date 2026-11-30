@@ -12,6 +12,7 @@ import { encouragementDuJour } from "@/lib/encouragements";
 import { besoinsQuotidiens, formaterKcal, metabolismeDeBase, type DonneesMetabolisme } from "@/lib/metabolisme";
 import { LIBELLES_REPAS_MENU, REPAS_MENU, jourDuMenu } from "@/lib/menus";
 import { lireMenuPublie } from "@/lib/menus-serveur";
+import { CarteAvecCindy } from "@/components/lien/avec-cindy";
 import { urlPhotoRecette } from "@/lib/recettes";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -115,6 +116,8 @@ export default async function AccueilAbonnee() {
           </span>
         </Link>
       )}
+
+      <CarteAvecCindy supabase={supabase} aujourdhui={auj} href="/espace/avec-cindy" />
 
       <Link href="/espace/metabolisme" className="flex items-center justify-between gap-3 rounded-carte bg-blanc-casse p-4 shadow-douce">
         <span className="flex flex-col gap-0.5">

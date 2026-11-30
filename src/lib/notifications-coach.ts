@@ -53,6 +53,7 @@ export async function lirePrefsNotifCoach(supabase: SupabaseClient): Promise<(Pr
 export type EvenementCoach =
   | { type: "bilan"; clienteId: string; bilanId: string }
   | { type: "bilan_complete"; clienteId: string; bilanId: string }
+  | { type: "question"; clienteId: string }
   | { type: "signalement" }
   | { type: "message"; clienteId: string }
   | { type: "journal"; clienteId: string }
@@ -68,6 +69,8 @@ export function contenuNotifCoach(e: EvenementCoach, prenom: string) {
   const qui = prenom.trim() || "Une cliente";
   if (e.type === "bilan")
     return { titre: "Nouveau bilan 📝", texte: `${qui} vient d’envoyer son bilan.`, url: `/coach/bilans/${e.bilanId}`, bouton: "Voir le bilan", sujet: `${qui} a envoyé son bilan` };
+  if (e.type === "question")
+    return { titre: "Nouvelle question 💬", texte: "Une membre t’a posé sa question du mois.", url: "/coach/lien/questions", bouton: "Voir les questions", sujet: "Nouvelle question du mois" };
   if (e.type === "bilan_complete")
     return { titre: "Bilan complété 📝", texte: `${qui} a complété le bilan que tu avais rouvert.`, url: `/coach/bilans/${e.bilanId}`, bouton: "Voir le bilan", sujet: `${qui} a complété son bilan` };
   if (e.type === "signalement")
@@ -131,6 +134,7 @@ export function contenuNotifCoach(e: EvenementCoach, prenom: string) {
 const CASE: Record<EvenementCoach["type"], keyof PrefsNotifCoach> = {
   bilan: "notif_coach_bilans",
   bilan_complete: "notif_coach_bilans",
+  question: "notif_coach_bilans",
   signalement: "notif_coach_signalements",
   message: "notif_coach_messages",
   journal: "notif_coach_journal",

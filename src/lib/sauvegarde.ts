@@ -42,6 +42,8 @@ export const TABLES_SAUVEGARDEES = [
   "membres_communaute", "messages_communaute", "reactions_communaute", "signalements_communaute",
   // Défis du mois
   "defis", "defis_participations",
+  // Lien avec la coach (0050) : thème du mois, visios, questions
+  "themes_mois", "visios", "questions_cindy",
 ] as const;
 
 /** Exclusions volontaires (et pourquoi). */
@@ -57,6 +59,8 @@ export const EXCLUSIONS: Record<string, string> = {
   // Adresses techniques des téléphones et ordinateurs abonnés aux notifications : inutiles hors de l'appareil, et sensibles.
   abonnements_push: "abonnements aux notifications des clientes",
   abonnements_coach: "abonnements aux notifications de la coach",
+  // Actions du thème du mois cochées par chacune : privées, la coach n'y a pas accès (RLS, 0050).
+  themes_actions_faites: "actions du thème du mois cochées (privées)",
 };
 
 /** Noms des tables créées par un fichier SQL (« create table [if not exists] [public.]nom »). */

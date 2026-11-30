@@ -362,6 +362,23 @@ const seancesExpressFavoris = [];
 const accesExpress = (uid) => { const c = clientes.find((x) => x.id === uid); return Boolean(c) && (c.formule === "abonnement" ? c.statut === "active" : c.statut === "active" || c.statut === "terminee"); };
 // Métabolisme (0046) : privé, à l'abonnée seulement.
 const metabolismes = [];
+// Lien avec la coach (0050) : thème du mois, visios, questions.
+const themesMois = [];
+const themesActions = [];
+const visiosListe = [];
+const questionsCindy = [];
+const moisCourant = () => iso(new Date()).slice(0, 7) + "-01";
+const accesAppli = (uid) => estCoachee(uid) || estAbonneeActive(uid);
+/** Pour les tests : un thème et une visio publiés (en cours), un replay, une question déjà répondue. */
+function lienDemo() {
+  const mois = moisCourant();
+  if (!themesMois.some((t) => t.mois === mois)) themesMois.push({ id: "50000000-0000-4000-8000-000000000001", mois, titre: "Mieux dormir", intro: "Ce mois-ci, on prend soin de notre sommeil 💛", actions: ["Me coucher à heure fixe", "Pas d’écran au lit", "Une tisane le soir", "10 min de respiration"], audio_id: "eeeeeeee-0000-0000-0000-000000000005", ressource_ids: ["eeeeeeee-0000-0000-0000-000000000001"], recette_ids: [recettes[1].id], publie: true, created_at: new Date().toISOString(), maj_le: new Date().toISOString() });
+  if (!visiosListe.length) {
+    visiosListe.push({ id: "50000000-0000-4000-8000-000000000003", debut: new Date(Date.now() - 5 * 60000).toISOString(), duree_minutes: 60, titre: "Visio de décembre", description: "On parle sommeil et fêtes.", lien: "https://meet.google.com/abc-defg-hij", replay_youtube: null, publie: true, rappel_veille_le: null, rappel_heure_le: null, created_at: new Date().toISOString() });
+    visiosListe.push({ id: "50000000-0000-4000-8000-000000000004", debut: new Date(Date.now() - 30 * 86400000).toISOString(), duree_minutes: 60, titre: "Visio de novembre", description: "", lien: null, replay_youtube: "dQw4w9WgXcQ", publie: true, rappel_veille_le: null, rappel_heure_le: null, created_at: new Date().toISOString() });
+  }
+  if (!questionsCindy.some((q) => q.id === "50000000-0000-4000-8000-000000000010")) questionsCindy.push({ id: "50000000-0000-4000-8000-000000000010", cliente_id: "00000000-0000-0000-0000-0000000000b2", mois, question: "Comment gérer les fringales du soir ?", reponse: "Une collation protéinée vers 17h fait des merveilles 💛", statut: "publiee", repondu_le: new Date().toISOString(), vu_le: null, created_at: new Date().toISOString() });
+}
 // Connecteur Claude (0049)
 const oauthClients = [];
 const oauthCodes = [];
@@ -501,6 +518,12 @@ async function routeTest(req, res, u) {
   if (u.pathname === "/__test/demandes") return json(demandes);
   if (u.pathname === "/__test/seances") return json(seancesFaites);
   if (u.pathname === "/__test/retour-claude") return json({ ok: true });
+  if (u.pathname === "/__test/lien") {
+    if (u.searchParams.get("demo")) lienDemo();
+    if (u.searchParams.get("question") && !questionsCindy.some((q) => q.cliente_id === "00000000-0000-0000-0000-0000000000b3" && q.mois === moisCourant()))
+      questionsCindy.push({ id: crypto.randomUUID(), cliente_id: "00000000-0000-0000-0000-0000000000b3", mois: moisCourant(), question: "Quel petit-déjeuner avant ma séance du matin ?", reponse: null, statut: "en_attente", repondu_le: null, vu_le: null, created_at: new Date().toISOString() });
+    return json({ themes: themesMois, actions: themesActions, visios: visiosListe, questions: questionsCindy });
+  }
   if (u.pathname === "/__test/oauth") return json({ clients: oauthClients, codes: oauthCodes, jetons: oauthJetons });
   if (u.pathname === "/__test/menus") { if (u.searchParams.get("demo")) menuDemo(); return json({ menus: menusSemaine, repas: menusRepas }); }
   if (u.pathname === "/__test/espace") return json({ metabolismes, messages, defis, journal });
@@ -867,6 +890,11 @@ http.createServer((req, res) => {
     if (profils[uid]?.role !== "coach") return send([]);
     return send(clientes.filter((c) => c.formule === "abonnement").map((c) => ({ id: c.id, prenom: profils[c.id]?.prenom ?? "", nom: profils[c.id]?.nom ?? "", email: profils[c.id]?.email ?? "", statut: c.statut, depuis: c.date_debut, ferme_le: c.ferme_le, abonnement_statut: c.abonnement_statut ?? null, abonnement_formule: c.abonnement_formule ?? null, abonnement_fin_periode: c.abonnement_fin_periode ?? null, abonnement_resilie: Boolean(c.abonnement_resilie) })));
   }
+  if (u.pathname === "/rest/v1/rpc/questions_publiees") {
+    if (profils[uid]?.role !== "coach" && !accesAppli(uid)) return send([]);
+    return send(questionsCindy.filter((q) => q.statut === "publiee" && q.reponse).sort((a, b) => String(b.repondu_le).localeCompare(String(a.repondu_le))).map(({ id, mois, question, reponse, repondu_le }) => ({ id, mois, question, reponse, repondu_le })));
+  }
+  if (u.pathname === "/rest/v1/rpc/marquer_reponse_vue") return corpsJson(req).then((b) => { const q = questionsCindy.find((x) => x.id === b?.p_question && x.cliente_id === uid); if (q && q.reponse) q.vu_le ??= new Date().toISOString(); res.writeHead(204); res.end(); });
   if (u.pathname === "/rest/v1/rpc/definir_sans_chiffres_abonnee") return corpsJson(req).then((b) => { const c = clientes.find((x) => x.id === uid && x.formule === "abonnement"); if (c) c.mode_sans_chiffres = Boolean(b?.p_actif); res.writeHead(204); res.end(); });
   if (u.pathname === "/rest/v1/rpc/definir_defis_notif") return corpsJson(req).then((b) => { const c = clientes.find((x) => x.id === uid); if (c) c.defis_notif = Boolean(b?.p_actif); res.writeHead(204); res.end(); });
   if (u.pathname.startsWith("/rest/v1/rpc/")) { res.writeHead(204); return res.end(); }
@@ -999,6 +1027,39 @@ http.createServer((req, res) => {
   if (u.pathname === "/rest/v1/complements_pris") return tableCommu(req, res, u, complementsPris, {
     visibles: coach ? complementsPris : complementsPris.filter((x) => x.cliente_id === uid),
     creer: (b) => (complementsPris.some((x) => x.complement_id === b.complement_id && x.jour === b.jour) ? { remplace: true } : { pris_le: new Date().toISOString(), ...b, cliente_id: uid }),
+  });
+  // Lien avec la coach (0050)
+  if (["/rest/v1/themes_mois", "/rest/v1/visios"].includes(u.pathname)) {
+    if (!coach && req.method !== "GET" && req.method !== "HEAD") { res.writeHead(403, { "content-type": "application/json" }); return res.end(JSON.stringify({ code: "42501", message: "interdit" })); }
+    const liste = u.pathname.endsWith("visios") ? visiosListe : themesMois;
+    return tableCommu(req, res, u, liste, {
+      visibles: coach ? liste : accesAppli(uid) ? liste.filter((x) => x.publie) : [],
+      creer: (b) => {
+        if (liste === themesMois) {
+          const ex = themesMois.find((t) => t.mois === b.mois);
+          if (ex) { Object.assign(ex, b); return { remplace: true }; }
+          return { id: crypto.randomUUID(), intro: "", actions: [], audio_id: null, ressource_ids: [], recette_ids: [], publie: false, created_at: new Date().toISOString(), ...b };
+        }
+        return { id: crypto.randomUUID(), description: "", lien: null, replay_youtube: null, publie: false, rappel_veille_le: null, rappel_heure_le: null, created_at: new Date().toISOString(), ...b };
+      },
+    });
+  }
+  if (u.pathname === "/rest/v1/themes_actions_faites") return tableCommu(req, res, u, themesActions, {
+    visibles: themesActions.filter((x) => x.cliente_id === uid),
+    creer: (b) => {
+      if (coach || !accesAppli(uid) || !themesMois.some((t) => t.id === b.theme_id && t.publie)) return { erreur: "interdit" };
+      if (themesActions.some((x) => x.cliente_id === uid && x.theme_id === b.theme_id && x.action === b.action)) return { remplace: true };
+      return { fait_le: new Date().toISOString(), ...b, cliente_id: uid };
+    },
+  });
+  if (u.pathname === "/rest/v1/questions_cindy") return tableCommu(req, res, u, questionsCindy, {
+    visibles: coach ? questionsCindy : questionsCindy.filter((q) => q.cliente_id === uid),
+    enrichir: (q) => (coach ? { ...q, clientes: clientes.some((c) => c.id === q.cliente_id && c.formule !== "abonnement") ? { formule: "coaching" } : null } : q),
+    creer: (b) => {
+      if (coach || !accesAppli(uid)) return { erreur: "interdit" };
+      if (questionsCindy.some((q) => q.cliente_id === uid && q.mois === moisCourant())) return { erreur: "duplicate" };
+      return { id: crypto.randomUUID(), mois: moisCourant(), reponse: null, statut: "en_attente", repondu_le: null, vu_le: null, created_at: new Date().toISOString(), ...b, cliente_id: uid };
+    },
   });
   // Connecteur Claude (0049) : ces tables ne sont lisibles que par le serveur (clé secrète).
   if (u.pathname === "/rest/v1/oauth_clients" || u.pathname === "/rest/v1/oauth_codes" || u.pathname === "/rest/v1/oauth_jetons") {
