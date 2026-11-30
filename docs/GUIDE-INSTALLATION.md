@@ -1802,6 +1802,8 @@ Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** →
 2. [`0051_themes_automatiques.sql`](../supabase/migrations/0051_themes_automatiques.sql)
 
 > **Important : les mises à jour se font dans l'ordre.** Si un message parle d'une fonction qui « n'existe pas » (par exemple `acces_appli`), c'est qu'une mise à jour précédente manque. Fais-les dans l'ordre à partir de celle qui manque : 0045, 0046, 0047, 0048, 0049, 0050, 0051. Depuis 0045, tu peux relancer un fichier déjà passé sans risque.
+>
+> **Pour savoir où tu en es :** colle le fichier `supabase/outils/verifier-mises-a-jour.sql` dans SQL Editor et clique sur **Run**. Il ne modifie rien : il affiche chaque mise à jour avec ✅ (faite) ou ❌ (à faire). Reprends à la première ❌, puis fais les suivantes dans l'ordre.
 
 ### 2. Préparer ton premier mois
 
