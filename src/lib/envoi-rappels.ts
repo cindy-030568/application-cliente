@@ -10,7 +10,9 @@ import { recapADonner, texteNotificationRecap } from "@/lib/recap-semaine";
 import { rappelComplementsDu, texteRappelComplements } from "@/lib/complements";
 import { chargerRecaps } from "@/lib/recap-semaine-serveur";
 import { HEURES_NOTIF_DEFIS, texteAnnonceDefi, texteReussiteDefi } from "@/lib/defis";
-import { idsAbonnees } from "@/lib/abonnees-serveur";
+import { idsAbonnees, idsAbonneesEnPause } from "@/lib/abonnees-serveur";
+import { bilanAPreparer, finDuMois, texteNotificationBilan } from "@/lib/bilan-mois";
+import { assurerBilanMois } from "@/lib/bilan-mois-serveur";
 import { HEURES_ANNONCE_MENU, menuAAnnoncer } from "@/lib/menus";
 import { dateVisio, moisDe, rappelVisioDu } from "@/lib/lien-coach";
 import { assurerTheme } from "@/lib/lien-coach-serveur";
@@ -362,6 +364,52 @@ export async function effacerAnciennesAbonnees(admin: SupabaseClient, aujourdhui
   return effacees;
 }
 
+// ---------------------------------------------------------------- Mon bilan du mois (abonnées)
+
+/**
+ * Les 7 premiers jours du mois : prépare le bilan du mois dernier pour chaque abonnée active
+ * (abonnée avant la fin de ce mois, pas en pause), et la prévient par notification une seule fois.
+ */
+export async function executerBilansMois(admin: SupabaseClient, aujourdhui = aujourdhuiParis()) {
+  const bilan = { bilans: 0, notifications: 0, erreurs: 0 };
+  const mois = bilanAPreparer(aujourdhui);
+  if (!mois) return bilan;
+  const { data: abonnees, error } = await admin
+    .from("clientes")
+    .select("id, date_debut, profils!inner(prenom)")
+    .eq("formule", "abonnement")
+    .eq("statut", "active");
+  if (error || !abonnees?.length) return bilan;
+  const enPause = await idsAbonneesEnPause(admin, aujourdhui);
+  const fin = finDuMois(mois);
+  const cibles = abonnees.filter((a) => !enPause.has(a.id as string) && (!a.date_debut || (a.date_debut as string) <= fin));
+  const pousser = configurationRappels().push;
+  for (const a of cibles) {
+    const id = a.id as string;
+    const prenom = (a.profils as unknown as { prenom: string }).prenom ?? "";
+    try {
+      if (await assurerBilanMois(admin, id, prenom, mois)) bilan.bilans++;
+    } catch {
+      bilan.erreurs++;
+      continue;
+    }
+    if (!pousser) continue;
+    // Réservation avant l'envoi : une seule notification par bilan.
+    const { data: reserve } = await admin.from("bilans_mois").update({ notifie_le: new Date().toISOString() }).eq("cliente_id", id).eq("mois", mois).is("notifie_le", null).select("mois").maybeSingle();
+    if (!reserve) continue;
+    const { data: appareils } = await admin.from("abonnements_push").select("id, endpoint, p256dh, auth").eq("cliente_id", id);
+    let parti = false;
+    for (const ap of (appareils ?? []) as AbonnementPush[]) {
+      const r = await envoyerPush(ap, { titre: "Ton bilan du mois 📊", texte: texteNotificationBilan(mois), url: "/espace/bilan-du-mois" });
+      if (r === "ok") parti = true;
+      else if (r === "expire") await admin.from("abonnements_push").delete().eq("id", ap.id);
+      else bilan.erreurs++;
+    }
+    if (parti) bilan.notifications++;
+  }
+  return bilan;
+}
+
 /** Tâche du matin complète : rappels de bilan, rappels de paiement, puis effacement des anciennes abonnées. */
 export async function executerTachesDuMatin(admin: SupabaseClient, aujourdhui = aujourdhuiParis()) {
   const bilans = await executerRappels(admin, aujourdhui);
@@ -374,7 +422,9 @@ export async function executerTachesDuMatin(admin: SupabaseClient, aujourdhui = 
   const abonneesEffacees = await effacerAnciennesAbonnees(admin, aujourdhui).catch(() => 0);
   // Thème du mois automatique (si la coach n'en a pas prévu).
   await assurerTheme(admin, moisDe(aujourdhui)).catch(() => undefined);
-  return { ...bilans, paiements, abonneesEffacees };
+  // Bilan du mois des abonnées (les 7 premiers jours du mois).
+  const bilansMois = await executerBilansMois(admin, aujourdhui).catch(() => ({ bilans: 0, notifications: 0, erreurs: 1 }));
+  return { ...bilans, paiements, abonneesEffacees, bilansMois };
 }
 
 // ---------------------------------------------------------------- Rappel du journal (toutes les 15 min)
@@ -608,8 +658,9 @@ export async function executerDefis(admin: SupabaseClient, maintenant = new Date
     if (d.pour_abonnees) {
       const { data: abonnees } = await admin.from("clientes").select("id").eq("formule", "abonnement").eq("statut", "active").eq("defis_notif", true);
       const dejaPrevenues = new Set(ids);
+      const enPause = await idsAbonneesEnPause(admin);
       for (const a of abonnees ?? []) {
-        if (dejaPrevenues.has(a.id as string)) continue;
+        if (dejaPrevenues.has(a.id as string) || enPause.has(a.id as string)) continue;
         if (await envoyer(a.id as string, { titre: "Défi du mois 🎯", texte: texteAnnonceDefi(d), url: "/espace/bouger" })) bilan.annonces++;
       }
     }
@@ -658,7 +709,8 @@ export async function executerMenus(admin: SupabaseClient, maintenant = new Date
     const { data: reserve } = await admin.from("menus_semaine").update({ annonce_le: new Date().toISOString() }).eq("id", m.id).is("annonce_le", null).select("id").maybeSingle();
     if (!reserve) continue;
     const { data: abonnees } = await admin.from("clientes").select("id").eq("formule", "abonnement").eq("statut", "active");
-    const ids = (abonnees ?? []).map((a) => a.id as string);
+    const enPause = await idsAbonneesEnPause(admin, aujourdhui);
+    const ids = (abonnees ?? []).map((a) => a.id as string).filter((id) => !enPause.has(id));
     if (!ids.length) continue;
     const { data: appareils } = await admin.from("abonnements_push").select("id, cliente_id, endpoint, p256dh, auth").in("cliente_id", ids);
     const prevenues = new Set<string>();
@@ -702,9 +754,10 @@ export async function executerVisios(admin: SupabaseClient, maintenant = new Dat
     const { data: reserve } = await admin.from("visios").update({ [colonne]: new Date().toISOString() }).eq("id", v.id).is(colonne, null).select("id").maybeSingle();
     if (!reserve) continue;
     const { data: clientes } = await admin.from("clientes").select("id, formule, statut").neq("statut", "fermee");
+    const enPause = await idsAbonneesEnPause(admin);
     const cibles = new Map(
       ((clientes ?? []) as { id: string; formule: string; statut: string }[])
-        .filter((c) => c.formule !== "abonnement" || c.statut === "active")
+        .filter((c) => c.formule !== "abonnement" || (c.statut === "active" && !enPause.has(c.id)))
         .map((c) => [c.id, c.formule === "abonnement" ? "/espace/avec-cindy" : "/avec-cindy"]),
     );
     if (!cibles.size) continue;

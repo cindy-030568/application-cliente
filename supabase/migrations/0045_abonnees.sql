@@ -111,7 +111,11 @@ create policy clientes_ajout_coach on public.clientes
   with check ((select public.est_coach()) and formule = 'coaching');
 
 -- Pour la coach : la liste de ses abonnées (sans aucune donnée personnelle de suivi).
-create or replace function public.liste_abonnees()
+-- Créée seulement si elle n'existe pas : une mise à jour plus récente (0052) l'enrichit, la relance de ce fichier ne l'écrase pas.
+do $do$ begin
+  if to_regprocedure('public.liste_abonnees()') is null then
+    execute $sql$
+create function public.liste_abonnees()
 returns table (
   id uuid, prenom text, nom text, email text, statut text, depuis date, ferme_le date,
   abonnement_statut text, abonnement_formule text, abonnement_fin_periode date, abonnement_resilie boolean
@@ -120,12 +124,15 @@ language sql
 stable
 security definer
 set search_path = ''
-as $$
+as $f$
   select c.id, p.prenom, p.nom, p.email, c.statut::text, c.date_debut, c.ferme_le,
          c.abonnement_statut, c.abonnement_formule, c.abonnement_fin_periode, c.abonnement_resilie
   from public.clientes c join public.profils p on p.id = c.id
   where c.formule = 'abonnement' and public.est_coach()
   order by c.statut::text = 'fermee', p.prenom, p.nom;
-$$;
+$f$;
+    $sql$;
+  end if;
+end $do$;
 revoke execute on function public.liste_abonnees() from public, anon;
 grant execute on function public.liste_abonnees() to authenticated;

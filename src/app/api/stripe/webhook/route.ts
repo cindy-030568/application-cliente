@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { aujourdhuiParis } from "@/lib/bilan";
 import { etatDepuisStripe, signatureStripeValide, type AbonnementStripe } from "@/lib/abonnement";
-import { appliquerEtat } from "@/lib/abonnees-serveur";
+import { appliquerEtat, appliquerPause } from "@/lib/abonnees-serveur";
 import { SITE_URL } from "@/lib/env";
 import { lireAbonnementStripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -73,7 +73,8 @@ async function paiementTermine(admin: SupabaseClient, s: Record<string, unknown>
   const client = texte(s.customer);
   const abonnement = texte(s.subscription);
   if (!abonnement || !client) return;
-  const etat = etatDepuisStripe(await lireAbonnementStripe(abonnement));
+  const sub = await lireAbonnementStripe(abonnement);
+  const etat = etatDepuisStripe(sub);
 
   const fiche = await trouverFiche(admin, { client, abonnement, email });
   if (fiche && fiche.formule !== "abonnement") {
@@ -109,6 +110,7 @@ async function paiementTermine(admin: SupabaseClient, s: Record<string, unknown>
   if (etat) {
     const { error } = await appliquerEtat(admin, id, etat, { client, abonnement });
     if (error) throw new Error("mise à jour de l’abonnement impossible");
+    await appliquerPause(admin, id, sub);
   }
   if ((nouveau || fiche?.statut === "fermee") && email) await envoyerConnexion(email).catch(() => {});
 }
@@ -120,4 +122,5 @@ async function abonnementModifie(admin: SupabaseClient, a: AbonnementStripe) {
   if (!fiche || fiche.formule !== "abonnement") return;
   const { error } = await appliquerEtat(admin, fiche.id, etat, { client: a.customer, abonnement: a.id });
   if (error) throw new Error("mise à jour de l’abonnement impossible");
+  await appliquerPause(admin, fiche.id, a);
 }

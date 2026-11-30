@@ -19,7 +19,7 @@ export function BoutonGerer() {
           })
         }
       >
-        {enCours ? "Ouverture…" : "Gérer mon abonnement"}
+        {enCours ? "Ouverture…" : "Ma carte et mes factures"}
       </Bouton>
       {erreur && <Message ton="erreur">{erreur}</Message>}
     </div>

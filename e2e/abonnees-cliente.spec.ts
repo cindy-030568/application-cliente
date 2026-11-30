@@ -49,14 +49,14 @@ test("abonnée : inscription, paiement Stripe, compte créé, son espace (rien d
   await expect(page.getByText(/Abonnement à l’année, prochain renouvellement le/)).toBeVisible();
 
   // Elle arrête son abonnement (espace de gestion Stripe) : accès gardé jusqu'à la fin de la période.
-  await page.getByRole("button", { name: "Gérer mon abonnement" }).click();
+  await page.getByRole("button", { name: "Ma carte et mes factures" }).click();
   await page.waitForURL(/\/stripe\/portail\//);
   await page.getByRole("button", { name: "Annuler l'abonnement" }).click();
   await page.waitForURL(/\/espace\/profil$/);
   await expect(page.getByText(/Abonnement à l’année arrêté : tu gardes ton accès jusqu’au/)).toBeVisible();
 
   // L'abonnement se termine : espace fermé, données gardées 6 mois, reprise possible.
-  await page.getByRole("button", { name: "Gérer mon abonnement" }).click();
+  await page.getByRole("button", { name: "Ma carte et mes factures" }).click();
   await page.waitForURL(/\/stripe\/portail\//);
   await page.getByRole("button", { name: "Terminer maintenant" }).click();
   await page.goto("/espace");

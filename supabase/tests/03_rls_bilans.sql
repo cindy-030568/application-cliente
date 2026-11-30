@@ -24,7 +24,7 @@ insert into storage.objects (bucket_id, name) values
   ('photos', '00000000-0000-0000-0000-0000000000b3/x/face.jpg'),
   ('photos', '00000000-0000-0000-0000-0000000000f3/x/face.jpg');
 
-select test.verifier((select count(*) from public.champs_mesure where actif) = 21, 'les 21 champs de départ sont actifs (15 questions de la trame, 6 mesures)');
+select test.verifier((select count(*) from public.champs_mesure where actif) = 22, 'les 22 champs de départ sont actifs (15 questions de la trame, 7 mesures dont le tour de fesses)');
 select test.verifier((select public from storage.buckets where id = 'photos') = false, 'le bucket des photos est privé');
 
 -- ===================== Cliente A =====================

@@ -3,7 +3,9 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { COLONNES_FICHE, type FicheCliente, type Profil, type Reglages } from "@/lib/types";
-import { COLONNES_ABONNEE, lireFormule, type FicheAbonnee } from "@/lib/abonnees-serveur";
+import { lireFicheAbonnee, lireFormule } from "@/lib/abonnees-serveur";
+import { aujourdhuiParis } from "@/lib/bilan";
+import { enPause } from "@/lib/fidelite";
 
 /** Lit la session et le profil (une seule fois par requête). */
 export const lireSession = cache(async () => {
@@ -102,13 +104,11 @@ export const exigerCliente = cache(async (
 export const exigerAbonnee = cache(async (verifierConsentement: boolean = true) => {
   const session = await exigerConnexion();
   if (session.profil.role === "coach") redirect("/coach");
-  const { data: fiche, error } = await session.supabase
-    .from("clientes")
-    .select(COLONNES_ABONNEE)
-    .eq("id", session.profil.id)
-    .maybeSingle<FicheAbonnee>();
+  const { data: fiche, error } = await lireFicheAbonnee(session.supabase, session.profil.id);
   if (error || !fiche || fiche.formule !== "abonnement") redirect("/");
   if (fiche.statut === "fermee") redirect("/acces-ferme");
+  // En pause : l'espace est fermé jusqu'à la reprise (tout est gardé).
+  if (enPause(fiche, aujourdhuiParis())) redirect("/espace/pause");
   const reglages = await lireReglages();
   if (verifierConsentement) {
     const { data: consentement } = await session.supabase

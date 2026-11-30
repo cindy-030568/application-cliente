@@ -7,8 +7,10 @@ import { CarteInstallation } from "@/components/pwa";
 import { texteMonAbonnement } from "@/lib/abonnement";
 import { lireReglagesAbonnement } from "@/lib/abonnees-serveur";
 import { exigerAbonnee } from "@/lib/auth";
-import { formaterDate } from "@/lib/bilan";
+import { aujourdhuiParis, formaterDate } from "@/lib/bilan";
+import { pausePrevue } from "@/lib/fidelite";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { BoutonAbonnement } from "../../boutons-abonnement";
 import { BoutonGerer } from "../../bouton-gerer";
 import { InterrupteurSansChiffres } from "../../sans-chiffres";
 
@@ -17,6 +19,7 @@ export const metadata: Metadata = { title: "Mon profil" };
 export default async function ProfilAbonnee() {
   const { profil, fiche } = await exigerAbonnee();
   const reglages = await lireReglagesAbonnement(createAdminClient()).catch(() => null);
+  const prevue = pausePrevue(fiche, aujourdhuiParis());
   return (
     <div className="pt-encoche flex flex-col gap-5 px-5 pb-6">
       <Link href="/espace" className="inline-flex items-center gap-1 text-[15px] text-texte-2">
@@ -30,9 +33,31 @@ export default async function ProfilAbonnee() {
       <Carte className="flex flex-col gap-3">
         <h2 className="font-titre text-xl font-bold">Mon abonnement</h2>
         <p className="text-[15px]">{texteMonAbonnement(fiche, (d) => formaterDate(d))}</p>
+        {prevue && fiche.abonnement_pause_des && fiche.abonnement_pause_jusqu_au && (
+          <>
+            <p className="rounded-xl bg-sable/60 px-4 py-3 text-[14px]">
+              🌿 Pause prévue du {formaterDate(fiche.abonnement_pause_des)} au {formaterDate(fiche.abonnement_pause_jusqu_au)} : tu ne paies rien pendant la pause, et tu retrouves
+              tout à ton retour.
+            </p>
+            <BoutonAbonnement action="annuler_pause" />
+          </>
+        )}
+        {fiche.abonnement_resilie && <BoutonAbonnement action="rester" />}
         <BoutonGerer />
-        <p className="text-[13px] text-texte-2">Carte bancaire, factures, formule, arrêt : tout se gère dans l’espace sécurisé de Stripe.</p>
+        <p className="text-[13px] text-texte-2">Carte bancaire et factures : dans l’espace sécurisé de Stripe.</p>
+        {!fiche.abonnement_resilie && (
+          <Link href="/espace/profil/arreter" className="w-fit text-[14px] text-texte-2 underline underline-offset-4">
+            Arrêter mon abonnement
+          </Link>
+        )}
       </Carte>
+      <Link href="/espace/bilan-du-mois" className="flex items-center justify-between rounded-carte bg-blanc-casse p-4 shadow-douce">
+        <span className="flex flex-col">
+          <span className="font-medium">📊 Mes bilans du mois</span>
+          <span className="text-[13.5px] text-texte-2">Mon mois en un coup d’œil, et mon objectif</span>
+        </span>
+        <IconeFleche className="size-5 text-texte-2" />
+      </Link>
       <Link href="/espace/metabolisme" className="flex items-center justify-between rounded-carte bg-blanc-casse p-4 shadow-douce">
         <span className="flex flex-col">
           <span className="font-medium">🔥 Mon métabolisme</span>

@@ -12,10 +12,17 @@
 -- =====================================================================
 
 -- ---------- Qui est qui ----------
-create or replace function public.est_abonnee_active()
-returns boolean language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.clientes where id = (select auth.uid()) and formule = 'abonnement' and statut = 'active');
-$$;
+-- Créée seulement si elle n'existe pas : la mise à jour 0052 y ajoute la pause, la relance de ce fichier ne l'écrase pas.
+do $do$ begin
+  if to_regprocedure('public.est_abonnee_active()') is null then
+    execute $sql$
+      create function public.est_abonnee_active()
+      returns boolean language sql stable security definer set search_path = '' as $f$
+        select exists (select 1 from public.clientes where id = (select auth.uid()) and formule = 'abonnement' and statut = 'active');
+      $f$
+    $sql$;
+  end if;
+end $do$;
 -- Accès à l'application : cliente coachée non fermée, abonnée active, ou coach.
 create or replace function public.acces_appli()
 returns boolean language sql stable security definer set search_path = '' as $$

@@ -36,6 +36,8 @@ export const TABLES_SAUVEGARDEES = [
   "demandes_suite", "avis",
   // Formules, paiements, revenus
   "paiements_clientes", "echeances_paiement", "revenus_divers",
+  // Abonnées : arrêts, pauses et passages à l'année, avec la raison (0052)
+  "arrets_abonnement",
   // Messages, annonces, rappels
   "messages_cliente", "annonces", "rappels_envoyes", "taches_du_matin",
   // Communauté
@@ -61,6 +63,8 @@ export const EXCLUSIONS: Record<string, string> = {
   abonnements_coach: "abonnements aux notifications de la coach",
   // Actions du thème du mois cochées par chacune : privées, la coach n'y a pas accès (RLS, 0050).
   themes_actions_faites: "actions du thème du mois cochées (privées)",
+  // Bilans du mois des abonnées : privés, la coach n'y a pas accès (RLS, 0052) ; recalculés depuis leur journal.
+  bilans_mois: "bilans du mois des abonnées (privés)",
 };
 
 /** Noms des tables créées par un fichier SQL (« create table [if not exists] [public.]nom »). */

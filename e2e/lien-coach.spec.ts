@@ -61,7 +61,9 @@ test("rendez-vous : la coach prépare le thème du mois, programme une visio ave
   await question.getByRole("button", { name: "Répondre" }).click();
   // Elle passe dans « Déjà répondues », avec l'étiquette « Réponse publiée ».
   await expect(page.locator("div.rounded-carte", { hasText: "Quel petit-déjeuner avant ma séance du matin ?" })).toContainText("Réponse publiée");
-  const q = (await (await request.get(`${SIMULE}/__test/lien`)).json()).questions.find((x: { question: string }) => x.question.startsWith("Quel petit-déjeuner"));
-  expect(q).toMatchObject({ statut: "publiee", reponse: "Une banane et un yaourt 30 min avant, ça suffit 💪" });
+  // L'enregistrement peut finir juste après l'affichage : on attend qu'il soit fait.
+  await expect
+    .poll(async () => (await (await request.get(`${SIMULE}/__test/lien`)).json()).questions.find((x: { question: string }) => x.question.startsWith("Quel petit-déjeuner")))
+    .toMatchObject({ statut: "publiee", reponse: "Une banane et un yaourt 30 min avant, ça suffit 💪" });
   await page.screenshot({ path: "test-results/lien-coach-questions.png", fullPage: true });
 });

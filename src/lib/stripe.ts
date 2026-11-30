@@ -86,3 +86,30 @@ export async function creerSessionPortail(client: string, retour: string): Promi
 export async function lireAbonnementStripe(id: string): Promise<AbonnementStripe> {
   return appel<AbonnementStripe>("GET", `subscriptions/${encodeURIComponent(id)}`);
 }
+
+/** Pause : les prélèvements créés d'ici la reprise sont annulés ; l'abonnement reprend tout seul. */
+export async function mettreEnPauseStripe(id: string, repriseS: number): Promise<AbonnementStripe> {
+  return appel<AbonnementStripe>("POST", `subscriptions/${encodeURIComponent(id)}`, { pause_collection: { behavior: "void", resumes_at: repriseS } });
+}
+
+/** Annule une pause prévue (les prélèvements reprennent normalement). */
+export async function annulerPauseStripe(id: string): Promise<AbonnementStripe> {
+  return appel<AbonnementStripe>("POST", `subscriptions/${encodeURIComponent(id)}`, { pause_collection: "" });
+}
+
+/** Arrêt à la fin de la période payée (true), ou elle revient sur sa décision (false). */
+export async function arretFinPeriodeStripe(id: string, arreter: boolean): Promise<AbonnementStripe> {
+  return appel<AbonnementStripe>("POST", `subscriptions/${encodeURIComponent(id)}`, { cancel_at_period_end: arreter ? "true" : "false" });
+}
+
+/**
+ * Passage à l'année : le prix annuel remplace le prix mensuel, payé tout de suite (moins ce qui reste du mois).
+ * Si le paiement ne passe pas, rien ne change (« pending_if_incomplete ») : Stripe renvoie alors « pending_update ».
+ */
+export async function passerAnnuelStripe(id: string, article: string, prixAnnuel: string): Promise<AbonnementStripe & { pending_update?: unknown }> {
+  return appel("POST", `subscriptions/${encodeURIComponent(id)}`, {
+    items: [{ id: article, price: prixAnnuel }],
+    proration_behavior: "always_invoice",
+    payment_behavior: "pending_if_incomplete",
+  });
+}

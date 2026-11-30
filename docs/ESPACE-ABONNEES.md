@@ -39,7 +39,7 @@ Deux publics dans la même application :
 3. ✅ Espace abonnées : métabolisme, recettes sans macros, ressources « pour les abonnées », journal simple, séances express, défis, communauté commune + salon coachées.
 4. ✅ Cuisine : menu de la semaine, batch cooking du dimanche, « Avec ce que j'ai ».
 5. ✅ Lien avec la coach : thème du mois, visio mensuelle + replays, « Ma question à Cindy ».
-6. Fidélité : « Mon bilan du mois », pause proposée avant de résilier.
+6. ✅ Fidélité : « Mon bilan du mois » (abonnées), pause d'un mois ou passage à l'année proposés avant de résilier, arrêt en 3 clics dans l'appli.
 
 ## À faire par la coach (avant l'étape 2)
 

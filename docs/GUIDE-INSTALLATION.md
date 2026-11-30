@@ -1818,3 +1818,49 @@ Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** →
 2. Le jour de la visio, 15 minutes avant : « Rejoindre la visio » apparaît.
 3. Pose une question → elle arrive dans **Rendez-vous → Questions** → réponds « pour toutes » → elle apparaît dans « Vos questions, mes réponses ».
 4. Avec ton **abonnée de test** : même page, dans son espace.
+
+---
+
+## Étape 6 : la fidélité (pause avant d'arrêter, « Mon bilan du mois »)
+
+Ce que ça change pour tes abonnées :
+
+- **« Arrêter mon abonnement »**, dans leur profil. Un seul écran, avec :
+  - une raison facultative (« pas le temps », « trop cher »…) et un mot pour toi ;
+  - pour l'abonnement au mois : **une pause d'un mois**. Elle commence à la fin de la période déjà payée. Pendant la pause, l'espace est fermé, elle ne paie rien et tout est gardé. L'abonnement reprend tout seul. Une pause par an au plus ;
+  - pour l'abonnement au mois : **le passage à l'année**, avec l'économie affichée ;
+  - le bouton **« Confirmer l'arrêt »** : l'arrêt est fait tout de suite, à la fin de la période payée. C'est la résiliation « en 3 clics » demandée par la loi : profil → « Arrêter mon abonnement » → « Confirmer l'arrêt ».
+- **« Je reste finalement »** : elle peut revenir sur l'arrêt tant que la période payée court.
+- **« Mon bilan du mois »** (abonnées seulement) : le 1er du mois, une notification et une carte sur l'accueil pendant 7 jours. Le bilan compare énergie, sommeil, pas, eau, séances, défis et jours de journal au mois d'avant, avec un petit mot écrit avec ta voix. Elle choisit ensuite son **objectif du mois**, qui reste affiché sur son accueil. Ses anciens bilans restent consultables. Le mode sans chiffres affiche des mots (« En hausse ↗ ») à la place des nombres.
+- Tu ne vois **jamais** leurs bilans du mois : ils sont privés.
+
+Ce que tu vois, dans **Abonnées** :
+
+- qui est en pause, et jusqu'à quand ;
+- la raison de chaque arrêt ;
+- la carte **« Avant de partir »** : le nombre de pauses, de passages à l'année et d'arrêts sur 12 mois, et les raisons les plus fréquentes.
+
+Tu reçois aussi une notification à chaque pause, passage à l'année, arrêt ou « je reste ». Tu peux la couper dans **Réglages → Notifications**, avec la case des inscriptions.
+
+### 1. Mettre à jour la base de données (une seule fois)
+
+Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** → efface tout → colle → **Run** → « Success » :
+
+1. [`0052_fidelite.sql`](../supabase/migrations/0052_fidelite.sql)
+2. [`0053_tour_de_hanches.sql`](../supabase/migrations/0053_tour_de_hanches.sql) : dans le bilan des clientes coachées, le **tour de hanches** se mesure maintenant au niveau des os du bassin, et un **tour de fesses** est ajouté juste après (au plus large des fesses). Les anciens bilans ne changent pas.
+
+Ces deux fichiers peuvent être relancés sans risque. En cas de doute, lance d'abord la vérification (`supabase/outils/verifier-mises-a-jour.sql`) : tout doit être en ✅.
+
+### 2. Dans Stripe (une seule fois)
+
+Rien d'obligatoire. Si tu veux que toutes tes abonnées voient la proposition de pause avant de partir, tu peux retirer l'annulation de l'espace client de Stripe : **Paramètres → Facturation → Portail client → Annulations → désactiver**. L'arrêt reste possible en 3 clics dans l'appli.
+
+### 3. Tester (en mode test Stripe)
+
+1. Avec ton **abonnée de test au mois** : profil → **Arrêter mon abonnement** → choisis une raison → **Faire une pause d'un mois**. Le profil affiche « Pause prévue du … au … », avec **Annuler ma pause**.
+2. Dans Stripe (mode test) → **Abonnements** : l'abonnement est marqué « en pause » à partir de la date prévue.
+3. Annule la pause, puis **Arrêter mon abonnement → Confirmer l'arrêt** → la confirmation s'affiche → **Je reste finalement**.
+4. **Passer à l'année** : l'économie s'affiche → **Oui, je passe à l'année** (carte de test 4242 4242 4242 4242).
+5. Dans ton dashboard → **Abonnées** : la carte « Avant de partir » compte la pause et le passage à l'année.
+6. « Mon bilan du mois » : le premier arrive le 1er du mois prochain pour les abonnées qui remplissent leur journal. Elles le trouvent aussi dans leur profil → **Mes bilans du mois**.
+7. Avec ta **cliente test coachée** : ouvre un bilan → les mesures montrent « Tour de hanches » (os du bassin) puis « Tour de fesses ».

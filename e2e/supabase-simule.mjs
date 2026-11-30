@@ -342,7 +342,12 @@ const reussitesDefi = (d, cid) => {
   return journal.filter((j) => j.cliente_id === cid && j.jour >= d.debut && j.jour <= fin && (d.type === "journal" || (j[d.type] ?? 0) >= d.seuil)).length;
 };
 // Espace abonnées (0046) : une abonnée active voit ce qui est coché « pour les abonnées » ; le coaching reste aux coachées.
-const estAbonneeActive = (uid) => clientes.some((c) => c.id === uid && c.formule === "abonnement" && c.statut === "active");
+// En pause (0052) : l'espace est fermé.
+const enPauseSimule = (c) => { const auj = iso(new Date()); return Boolean(c.abonnement_pause_jusqu_au) && auj < c.abonnement_pause_jusqu_au && (!c.abonnement_pause_des || auj >= c.abonnement_pause_des); };
+const estAbonneeActive = (uid) => clientes.some((c) => c.id === uid && c.formule === "abonnement" && c.statut === "active" && !enPauseSimule(c));
+// Fidélité (0052) : bilans du mois (privés) et arrêts (pour la coach).
+const bilansMois = [];
+const arretsAbonnement = [];
 const estCoachee = (uid) => clientes.some((c) => c.id === uid && c.formule !== "abonnement" && c.statut !== "fermee");
 const defiPourMoi = (d, uid) => {
   const c = clientes.find((x) => x.id === uid);
@@ -531,6 +536,24 @@ async function routeTest(req, res, u) {
   if (u.pathname === "/__test/oauth") return json({ clients: oauthClients, codes: oauthCodes, jetons: oauthJetons });
   if (u.pathname === "/__test/menus") { if (u.searchParams.get("demo")) menuDemo(); return json({ menus: menusSemaine, repas: menusRepas }); }
   if (u.pathname === "/__test/espace") return json({ metabolismes, messages, defis, journal });
+  if (u.pathname === "/__test/bilan-mois") {
+    const b = await corpsJson(req);
+    const p = Object.values(profils).find((x) => x?.email === b.email);
+    if (!p) return json({ erreur: "inconnue" });
+    const i = bilansMois.findIndex((x) => x.cliente_id === p.id && x.mois === b.mois);
+    if (i >= 0) bilansMois.splice(i, 1);
+    bilansMois.push({ cliente_id: p.id, mois: b.mois, donnees: b.donnees, mot: b.mot, objectif: null, objectif_le: null, vu_le: null, notifie_le: null, cree_le: new Date().toISOString() });
+    return json({ ok: true });
+  }
+  if (u.pathname === "/__test/client-maj") {
+    const b = await corpsJson(req);
+    const p = Object.values(profils).find((x) => x?.email === b.email);
+    const c = p && clientes.find((x) => x.id === p.id);
+    if (!c) return json({ erreur: "inconnue" });
+    Object.assign(c, b.maj);
+    return json({ ok: true });
+  }
+  if (u.pathname === "/__test/fidelite") return json({ arrets: arretsAbonnement, bilans: bilansMois });
   if (u.pathname === "/__test/abonnees") return json({ abonnees: clientes.filter((c) => c.formule === "abonnement").map((c) => ({ ...c, email: profils[c.id]?.email, prenom: profils[c.id]?.prenom })), abonnements: [...stripe.abonnements.values()] });
   if (u.pathname === "/__test/stripe-webhook") { const b = await corpsJson(req); return json({ statut: await envoyerWebhook(b.type, b.objet) }); }
   if (u.pathname === "/__test/ressources") return json({ ressources, favoris: ressourcesFavoris, ecoutes: ressourcesEcoutes, audios: [...fichiersAudio.keys()] });
@@ -651,7 +674,24 @@ async function routeStripe(req, res, u) {
     stripe.sessions.set(id, { id, prix: f.get("line_items[0][price]"), email: f.get("customer_email"), client: f.get("customer"), prenom: f.get("metadata[prenom]"), succes: f.get("success_url"), annulation: f.get("cancel_url") });
     return json(200, { id, url: `http://127.0.0.1:54321/stripe/paiement/${id}` });
   }
-  if (chemin.startsWith("/v1/subscriptions/")) { const a = stripe.abonnements.get(chemin.split("/").pop()); return a ? json(200, a) : json(404, { error: { message: "No such subscription" } }); }
+  if (chemin.startsWith("/v1/subscriptions/")) {
+    const a = stripe.abonnements.get(chemin.split("/").pop());
+    if (!a) return json(404, { error: { message: "No such subscription" } });
+    if (req.method === "POST") {
+      const f = await lireForm();
+      if (f.has("pause_collection")) a.pause_collection = null;
+      if (f.has("pause_collection[behavior]")) a.pause_collection = { behavior: f.get("pause_collection[behavior]"), resumes_at: Number(f.get("pause_collection[resumes_at]")) || null };
+      if (f.has("cancel_at_period_end")) a.cancel_at_period_end = f.get("cancel_at_period_end") === "true";
+      if (f.has("items[0][price]")) {
+        if (f.get("items[0][id]") !== a.items.data[0].id) return json(400, { error: { message: "No such subscription item" } });
+        a.items.data[0].price = prixStripe(f.get("items[0][price]"));
+        a.items.data[0].current_period_end = finPeriode(a);
+      }
+      stripe.modifs = [...(stripe.modifs ?? []), Object.fromEntries(f)];
+      await envoyerWebhook("customer.subscription.updated", a);
+    }
+    return json(200, a);
+  }
   if (chemin === "/v1/billing_portal/sessions" && req.method === "POST") {
     const f = await lireForm();
     return json(200, { url: `http://127.0.0.1:54321/stripe/portail/${f.get("customer")}?retour=${encodeURIComponent(f.get("return_url") ?? "")}` });
@@ -662,7 +702,7 @@ async function routeStripe(req, res, u) {
     if (!s) return html("Session inconnue");
     if (req.method === "GET") return html(`<h1>Paiement (Stripe simulé)</h1><p>${s.email ?? s.client} · ${s.prix}</p><form method="post"><button>Payer</button></form><a href="${s.annulation}">Retour</a>`);
     const client = s.client || "cus_test" + ++stripe.n;
-    const sub = { id: "sub_test" + ++stripe.n, object: "subscription", customer: client, status: "active", cancel_at_period_end: false, metadata: { prenom: s.prenom }, items: { data: [{ price: prixStripe(s.prix) }] } };
+    const sub = { id: "sub_test" + ++stripe.n, object: "subscription", customer: client, status: "active", cancel_at_period_end: false, pause_collection: null, metadata: { prenom: s.prenom }, items: { data: [{ id: "si_test" + ++stripe.n, price: prixStripe(s.prix) }] } };
     sub.items.data[0].current_period_end = finPeriode(sub);
     stripe.abonnements.set(sub.id, sub);
     await envoyerWebhook("checkout.session.completed", { id: s.id, object: "checkout.session", mode: "subscription", customer: client, subscription: sub.id, customer_email: s.email, customer_details: { email: s.email }, metadata: { prenom: s.prenom } });
@@ -892,7 +932,7 @@ http.createServer((req, res) => {
   });
   if (u.pathname === "/rest/v1/rpc/liste_abonnees") {
     if (profils[uid]?.role !== "coach") return send([]);
-    return send(clientes.filter((c) => c.formule === "abonnement").map((c) => ({ id: c.id, prenom: profils[c.id]?.prenom ?? "", nom: profils[c.id]?.nom ?? "", email: profils[c.id]?.email ?? "", statut: c.statut, depuis: c.date_debut, ferme_le: c.ferme_le, abonnement_statut: c.abonnement_statut ?? null, abonnement_formule: c.abonnement_formule ?? null, abonnement_fin_periode: c.abonnement_fin_periode ?? null, abonnement_resilie: Boolean(c.abonnement_resilie) })));
+    return send(clientes.filter((c) => c.formule === "abonnement").map((c) => ({ id: c.id, prenom: profils[c.id]?.prenom ?? "", nom: profils[c.id]?.nom ?? "", email: profils[c.id]?.email ?? "", statut: c.statut, depuis: c.date_debut, ferme_le: c.ferme_le, abonnement_statut: c.abonnement_statut ?? null, abonnement_formule: c.abonnement_formule ?? null, abonnement_fin_periode: c.abonnement_fin_periode ?? null, abonnement_resilie: Boolean(c.abonnement_resilie), pause_des: c.abonnement_pause_des ?? null, pause_jusqu_au: c.abonnement_pause_jusqu_au ?? null, ...(() => { const a = (c.abonnement_resilie || c.statut === "fermee") ? arretsAbonnement.filter((x) => x.cliente_id === c.id && x.issue === "arret" && !x.annule_le).at(-1) : null; return { arret_raison: a?.raison ?? null, arret_commentaire: a?.commentaire ?? null }; })() })));
   }
   if (u.pathname === "/rest/v1/rpc/questions_publiees") {
     if (profils[uid]?.role !== "coach" && !accesAppli(uid)) return send([]);
@@ -1056,6 +1096,14 @@ http.createServer((req, res) => {
       if (themesActions.some((x) => x.cliente_id === uid && x.theme_id === b.theme_id && x.action === b.action)) return { remplace: true };
       return { fait_le: new Date().toISOString(), ...b, cliente_id: uid };
     },
+  });
+  if (u.pathname === "/rest/v1/bilans_mois") return tableCommu(req, res, u, bilansMois, {
+    visibles: admin ? bilansMois : coach ? [] : estAbonneeActive(uid) ? bilansMois.filter((b) => b.cliente_id === uid) : [],
+    creer: (b) => (!admin ? { erreur: "interdit" } : bilansMois.some((x) => x.cliente_id === b.cliente_id && x.mois === b.mois) ? { remplace: true } : { objectif: null, objectif_le: null, vu_le: null, notifie_le: null, cree_le: new Date().toISOString(), ...b }),
+  });
+  if (u.pathname === "/rest/v1/arrets_abonnement") return tableCommu(req, res, u, arretsAbonnement, {
+    visibles: admin || coach ? arretsAbonnement : [],
+    creer: (b) => (admin ? { id: crypto.randomUUID(), raison: null, commentaire: null, annule_le: null, cree_le: new Date().toISOString(), ...b } : { erreur: "interdit" }),
   });
   if (u.pathname === "/rest/v1/questions_cindy") return tableCommu(req, res, u, questionsCindy, {
     visibles: coach ? questionsCindy : questionsCindy.filter((q) => q.cliente_id === uid),

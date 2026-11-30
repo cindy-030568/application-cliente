@@ -4,6 +4,7 @@ import {
   dateParisDe,
   etatDepuisStripe,
   lireInscription,
+  pauseDepuisStripe,
   signatureStripeValide,
   signerCommeStripe,
   textePrix,
@@ -73,5 +74,15 @@ describe("abonnement : page publique et espace", () => {
     expect(texteMonAbonnement({ ...base, abonnement_resilie: true }, f)).toMatch(/tu gardes ton accès jusqu’au 2026-12-26/);
     expect(texteMonAbonnement({ ...base, abonnement_statut: "past_due" }, f)).toMatch(/carte/);
     expect(texteMonAbonnement({ ...base, statut: "fermee" }, f)).toBe("Ton abonnement est terminé.");
+  });
+});
+
+describe("abonnement : pause vue par Stripe", () => {
+  it("fin de pause = lendemain de la reprise des prélèvements", () => {
+    const a = { id: "sub_1", customer: "cus_1", status: "active" };
+    expect(pauseDepuisStripe(a)).toBeNull();
+    expect(pauseDepuisStripe({ ...a, pause_collection: null })).toBeNull();
+    expect(pauseDepuisStripe({ ...a, pause_collection: { behavior: "void", resumes_at: Date.parse("2031-02-19T11:00:00Z") / 1000 } })).toEqual({ jusquAu: "2031-02-20" });
+    expect(pauseDepuisStripe({ ...a, pause_collection: { behavior: "void", resumes_at: null } })).toEqual({ jusquAu: "2999-12-31" });
   });
 });

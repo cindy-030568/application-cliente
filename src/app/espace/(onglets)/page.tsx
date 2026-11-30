@@ -9,6 +9,8 @@ import { aujourdhuiParis } from "@/lib/bilan";
 import { lireEtatCommunaute } from "@/lib/communaute-serveur";
 import { defisDeLaCliente } from "@/lib/defis-serveur";
 import { encouragementDuJour } from "@/lib/encouragements";
+import { JOURS_CARTE_BILAN, moisPrecedent, nomMois } from "@/lib/bilan-mois";
+import { lireBilansMois } from "@/lib/bilan-mois-serveur";
 import { besoinsQuotidiens, formaterKcal, metabolismeDeBase, type DonneesMetabolisme } from "@/lib/metabolisme";
 import { LIBELLES_REPAS_MENU, REPAS_MENU, jourDuMenu } from "@/lib/menus";
 import { lireMenuPublie } from "@/lib/menus-serveur";
@@ -29,7 +31,7 @@ function indiceDuJour(jour: string, n: number) {
 export default async function AccueilAbonnee() {
   const { supabase, profil, fiche } = await exigerAbonnee();
   const auj = aujourdhuiParis();
-  const [defis, communaute, { data: journee }, { data: meta }, { data: recettes }, offre, menu] = await Promise.all([
+  const [defis, communaute, { data: journee }, { data: meta }, { data: recettes }, offre, menu, bilansMois] = await Promise.all([
     defisDeLaCliente(supabase, profil.id, auj),
     lireEtatCommunaute(supabase),
     supabase.from("journal_quotidien").select("jour").eq("cliente_id", profil.id).eq("jour", auj).maybeSingle(),
@@ -37,7 +39,11 @@ export default async function AccueilAbonnee() {
     supabase.from("recettes").select("id, titre, photo_path").order("titre").returns<{ id: string; titre: string; photo_path: string | null }[]>(),
     lireReglagesAbonnement(createAdminClient()).catch(() => null),
     lireMenuPublie(supabase, auj).catch(() => null),
+    lireBilansMois(supabase, profil.id).catch(() => null),
   ]);
+  // Mon bilan du mois : la carte « prêt » les 7 premiers jours, puis son objectif du mois.
+  const dernierBilan = bilansMois?.[0]?.mois === moisPrecedent(auj) ? bilansMois[0] : null;
+  const bilanRecent = dernierBilan && Number(auj.slice(8, 10)) <= JOURS_CARTE_BILAN ? dernierBilan : null;
   // Le menu du jour, s'il y en a un (sinon l'idée recette du jour).
   const jourMenu = menu ? jourDuMenu(menu.lundi, auj) : null;
   const titres = new Map((recettes ?? []).map((r) => [r.id, r.titre]));
@@ -80,6 +86,27 @@ export default async function AccueilAbonnee() {
         </span>
         <IconeFleche className="size-5 shrink-0" />
       </Link>
+
+      {bilanRecent ? (
+        <Link href="/espace/bilan-du-mois" className="flex items-center justify-between gap-3 rounded-carte bg-accent-pale/70 p-5">
+          <span className="flex flex-col gap-0.5">
+            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-caramel-texte">{bilanRecent.vu_le ? "Mon bilan du mois" : "Nouveau ✨"}</span>
+            <span className="font-titre text-[20px] font-bold">📊 Ton bilan de {nomMois(bilanRecent.mois)} est prêt</span>
+            <span className="text-[14px] text-texte-2">{bilanRecent.objectif ? `🎯 ${bilanRecent.objectif}` : "Viens voir ton mois et choisir ton objectif."}</span>
+          </span>
+          <IconeFleche className="size-5 shrink-0" />
+        </Link>
+      ) : (
+        dernierBilan?.objectif && (
+          <Link href="/espace/bilan-du-mois" className="flex items-center justify-between gap-3 rounded-carte bg-blanc-casse p-4 shadow-douce">
+            <span className="flex flex-col gap-0.5">
+              <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-caramel-texte">Mon objectif de {nomMois(auj)}</span>
+              <span className="font-medium leading-snug">🎯 {dernierBilan.objectif}</span>
+            </span>
+            <IconeFleche className="size-5 shrink-0 text-texte-2" />
+          </Link>
+        )
+      )}
 
       {defis.slice(0, 1).map((d) => (
         <CarteDefiCliente key={d.id} d={d} auj={auj} sansChiffres={fiche.mode_sans_chiffres} communaute={Boolean(communaute?.ouverte)} />

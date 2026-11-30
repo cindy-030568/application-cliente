@@ -62,13 +62,23 @@ export type EvenementCoach =
   | { type: "inscription"; prenom: string; marraine?: string }
   | { type: "avis"; clienteId: string; publiable: boolean }
   | { type: "questionnaire"; clienteId: string; prenom: string }
-  | { type: "suite"; clienteId: string; offre: string };
+  | { type: "suite"; clienteId: string; offre: string }
+  | { type: "abonnement"; clienteId: string; choix: "arret" | "pause" | "annuel" | "reste" };
 
 /** Contenu de la notification (pur : utilisé aussi pour l'envoi de test). Jamais le texte de la cliente (données de santé). */
 export function contenuNotifCoach(e: EvenementCoach, prenom: string) {
   const qui = prenom.trim() || "Une cliente";
   if (e.type === "bilan")
     return { titre: "Nouveau bilan 📝", texte: `${qui} vient d’envoyer son bilan.`, url: `/coach/bilans/${e.bilanId}`, bouton: "Voir le bilan", sujet: `${qui} a envoyé son bilan` };
+  if (e.type === "abonnement") {
+    const t = {
+      arret: { titre: "Arrêt d’abonnement", texte: `${qui} a arrêté son abonnement (fin de la période payée).`, sujet: `${qui} a arrêté son abonnement` },
+      pause: { titre: "Pause d’abonnement 🌿", texte: `${qui} a choisi une pause d’un mois plutôt que d’arrêter.`, sujet: `${qui} fait une pause` },
+      annuel: { titre: "Passage à l’année 🎉", texte: `${qui} est passée à l’abonnement à l’année.`, sujet: `${qui} passe à l’année` },
+      reste: { titre: "Elle reste 💛", texte: `${qui} est revenue sur l’arrêt de son abonnement.`, sujet: `${qui} reste abonnée` },
+    }[e.choix];
+    return { ...t, url: "/coach/abonnees", bouton: "Voir mes abonnées" };
+  }
   if (e.type === "question")
     return { titre: "Nouvelle question 💬", texte: "Une membre t’a posé sa question du mois.", url: "/coach/lien/questions", bouton: "Voir les questions", sujet: "Nouvelle question du mois" };
   if (e.type === "bilan_complete")
@@ -144,6 +154,7 @@ const CASE: Record<EvenementCoach["type"], keyof PrefsNotifCoach> = {
   questionnaire: "notif_coach_bilans",
   suite: "notif_coach_inscriptions",
   avis: "notif_coach_inscriptions",
+  abonnement: "notif_coach_inscriptions",
 };
 /** Trop fréquents pour un email : notification seulement. */
 const SANS_EMAIL: EvenementCoach["type"][] = ["message", "journal", "seance"];

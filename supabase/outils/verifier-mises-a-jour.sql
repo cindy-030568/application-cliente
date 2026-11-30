@@ -52,12 +52,15 @@ with reperes(fichier, sorte, tbl, col) as (values
   ('0048_bilan_rouvert',            'colonne',  'bilans',               'rouvert_le'),
   ('0049_connecteur_claude',        'table',    'oauth_clients',        null),
   ('0050_lien_coach',               'table',    'themes_mois',          null),
-  ('0051_themes_automatiques',      'colonne',  'themes_mois',          'auto')
+  ('0051_themes_automatiques',      'colonne',  'themes_mois',          'auto'),
+  ('0052_fidelite',                 'table',    'bilans_mois',          null),
+  ('0053_tour_de_hanches',          'fesses',   null,                   null)
 )
 select fichier,
   case when (case sorte
     when 'table'    then exists (select 1 from information_schema.tables  where table_schema = 'public' and table_name = tbl)
     when 'colonne'  then exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = tbl and column_name = col)
+    when 'fesses'   then exists (select 1 from public.champs_mesure where libelle = 'Tour de fesses')
     else                 exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = tbl)
   end) then '✅ faite' else '❌ à faire' end as etat
 from reperes

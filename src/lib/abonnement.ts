@@ -45,8 +45,25 @@ export type AbonnementStripe = {
   cancel_at_period_end?: boolean;
   current_period_end?: number;
   metadata?: Record<string, string>;
-  items?: { data?: { current_period_end?: number; price?: { id?: string; recurring?: { interval?: string } | null } }[] };
+  /** Pause (« pause_collection ») : null quand il n'y en a pas. */
+  pause_collection?: { behavior?: string; resumes_at?: number | null } | null;
+  items?: { data?: { id?: string; current_period_end?: number; price?: { id?: string; unit_amount?: number | null; recurring?: { interval?: string } | null } }[] };
 };
+
+/**
+ * La pause vue par Stripe : null si aucune pause ; sinon la date (Paris) de fin de pause.
+ * Stripe reprend la veille de la fin (vers midi) : la fin de pause est donc le lendemain de la reprise.
+ * Sans date de reprise (pause posée à la main dans Stripe), la pause dure jusqu'à nouvel ordre.
+ */
+export function pauseDepuisStripe(a: AbonnementStripe): { jusquAu: string } | null {
+  const p = a.pause_collection;
+  if (!p) return null;
+  if (!p.resumes_at) return { jusquAu: "2999-12-31" };
+  const veille = dateParisDe(p.resumes_at);
+  const d = new Date(`${veille}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return { jusquAu: d.toISOString().slice(0, 10) };
+}
 
 export type EtatAbonnement = {
   /** Accès à l'application : « active » tant que l'abonnement court (même pendant une relance de paiement). */
