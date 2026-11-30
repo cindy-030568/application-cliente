@@ -35,7 +35,7 @@ revoke execute on function public.est_abonnee_active(), public.acces_appli(), pu
 grant execute on function public.est_abonnee_active(), public.acces_appli(), public.est_coachee(uuid), public.voit_salon_coachees() to authenticated;
 
 -- ---------- Recettes : publiées, pour les coachées et les abonnées ----------
-drop policy recettes_lecture on public.recettes;
+drop policy if exists recettes_lecture on public.recettes;
 create policy recettes_lecture on public.recettes for select to authenticated
   using ((select public.est_coach()) or (publiee and (select public.acces_appli())));
 create or replace function public.recette_visible(p_recette uuid)
@@ -44,14 +44,14 @@ returns boolean language sql stable security definer set search_path = '' as $$
     public.acces_appli() and exists (select 1 from public.recettes r where r.id = p_recette and r.publiee)
   );
 $$;
-drop policy tags_lecture on public.tags;
+drop policy if exists tags_lecture on public.tags;
 create policy tags_lecture on public.tags for select to authenticated using ((select public.acces_appli()));
-drop policy aliments_lecture on public.aliments;
+drop policy if exists aliments_lecture on public.aliments;
 create policy aliments_lecture on public.aliments for select to authenticated using ((select public.acces_appli()));
-drop policy favoris_lecture on public.favoris;
+drop policy if exists favoris_lecture on public.favoris;
 create policy favoris_lecture on public.favoris for select to authenticated
   using (((select public.est_coach()) and public.est_coachee(cliente_id)) or cliente_id = (select auth.uid()));
-drop policy favoris_ajout on public.favoris;
+drop policy if exists favoris_ajout on public.favoris;
 create policy favoris_ajout on public.favoris for insert to authenticated
   with check (cliente_id = (select auth.uid()) and (select public.acces_appli()) and public.recette_visible(recette_id));
 
@@ -63,59 +63,59 @@ returns boolean language sql stable security definer set search_path = '' as $$
      where id = (select auth.uid()) and statut in ('active', 'terminee') and formule = 'coaching'
   );
 $$;
-drop policy seances_express_favoris_coach on public.seances_express_favoris;
+drop policy if exists seances_express_favoris_coach on public.seances_express_favoris;
 create policy seances_express_favoris_coach on public.seances_express_favoris for select to authenticated
   using ((select public.est_coach()) and public.est_coachee(cliente_id));
 
-drop policy seances_faites_lecture on public.seances_faites;
+drop policy if exists seances_faites_lecture on public.seances_faites;
 create policy seances_faites_lecture on public.seances_faites for select to authenticated
   using (((select public.est_coach()) and public.est_coachee(cliente_id)) or (cliente_id = (select auth.uid()) and (select public.acces_appli())));
-drop policy seances_faites_ajout on public.seances_faites;
+drop policy if exists seances_faites_ajout on public.seances_faites;
 create policy seances_faites_ajout on public.seances_faites for insert to authenticated
   with check (cliente_id = (select auth.uid()) and not (select public.est_coach()) and (select public.acces_appli()));
-drop policy seances_faites_suppr on public.seances_faites;
+drop policy if exists seances_faites_suppr on public.seances_faites;
 create policy seances_faites_suppr on public.seances_faites for delete to authenticated
   using (((select public.est_coach()) and public.est_coachee(cliente_id)) or (cliente_id = (select auth.uid()) and (select public.acces_appli())));
 
-drop policy charges_lecture on public.charges_series;
+drop policy if exists charges_lecture on public.charges_series;
 create policy charges_lecture on public.charges_series for select to authenticated
   using (((select public.est_coach()) and public.est_coachee(cliente_id)) or (cliente_id = (select auth.uid()) and (select public.acces_appli())));
-drop policy charges_ajout on public.charges_series;
+drop policy if exists charges_ajout on public.charges_series;
 create policy charges_ajout on public.charges_series for insert to authenticated
   with check (cliente_id = (select auth.uid()) and not (select public.est_coach()) and (select public.acces_appli()));
-drop policy charges_modif on public.charges_series;
+drop policy if exists charges_modif on public.charges_series;
 create policy charges_modif on public.charges_series for update to authenticated
   using (cliente_id = (select auth.uid()) and (select public.acces_appli()))
   with check (cliente_id = (select auth.uid()) and (select public.acces_appli()));
-drop policy charges_suppr on public.charges_series;
+drop policy if exists charges_suppr on public.charges_series;
 create policy charges_suppr on public.charges_series for delete to authenticated
   using (((select public.est_coach()) and public.est_coachee(cliente_id)) or (cliente_id = (select auth.uid()) and (select public.acces_appli())));
 
 -- ---------- Journal : le sien (+ énergie) ; la coach seulement pour ses coachées ----------
 alter table public.journal_quotidien add column if not exists energie smallint check (energie between 1 and 5);
-drop policy journal_lecture on public.journal_quotidien;
+drop policy if exists journal_lecture on public.journal_quotidien;
 create policy journal_lecture on public.journal_quotidien for select to authenticated
   using (((select public.est_coach()) and public.est_coachee(cliente_id)) or (cliente_id = (select auth.uid()) and (select public.acces_appli())));
-drop policy journal_ajout on public.journal_quotidien;
+drop policy if exists journal_ajout on public.journal_quotidien;
 create policy journal_ajout on public.journal_quotidien for insert to authenticated
   with check (
     ((select public.est_coach()) and public.est_coachee(cliente_id))
     or (cliente_id = (select auth.uid()) and (select public.acces_appli()) and jour <= (now() at time zone 'Europe/Paris')::date)
   );
-drop policy journal_modif on public.journal_quotidien;
+drop policy if exists journal_modif on public.journal_quotidien;
 create policy journal_modif on public.journal_quotidien for update to authenticated
   using (((select public.est_coach()) and public.est_coachee(cliente_id)) or (cliente_id = (select auth.uid()) and (select public.acces_appli())))
   with check (
     ((select public.est_coach()) and public.est_coachee(cliente_id))
     or (cliente_id = (select auth.uid()) and (select public.acces_appli()) and jour <= (now() at time zone 'Europe/Paris')::date)
   );
-drop policy journal_suppr on public.journal_quotidien;
+drop policy if exists journal_suppr on public.journal_quotidien;
 create policy journal_suppr on public.journal_quotidien for delete to authenticated
   using (((select public.est_coach()) and public.est_coachee(cliente_id)) or (cliente_id = (select auth.uid()) and (select public.acces_appli())));
 
 -- ---------- Ressources : celles cochées « pour les abonnées » ----------
 alter table public.ressources add column if not exists pour_abonnees boolean not null default false;
-drop policy ressources_lecture on public.ressources;
+drop policy if exists ressources_lecture on public.ressources;
 create policy ressources_lecture on public.ressources for select to authenticated
   using (
     (select public.est_coach())
@@ -129,12 +129,12 @@ create policy ressources_lecture on public.ressources for select to authenticate
       )
     )
   );
-drop policy categories_ressource_lecture on public.categories_ressource;
+drop policy if exists categories_ressource_lecture on public.categories_ressource;
 create policy categories_ressource_lecture on public.categories_ressource for select to authenticated using ((select public.acces_appli()));
-drop policy ressources_favoris_lecture on public.ressources_favoris;
+drop policy if exists ressources_favoris_lecture on public.ressources_favoris;
 create policy ressources_favoris_lecture on public.ressources_favoris for select to authenticated
   using ((cliente_id = (select auth.uid()) and (select public.acces_appli())) or ((select public.est_coach()) and public.est_coachee(cliente_id)));
-drop policy ressources_ecoutes_lecture on public.ressources_ecoutes;
+drop policy if exists ressources_ecoutes_lecture on public.ressources_ecoutes;
 create policy ressources_ecoutes_lecture on public.ressources_ecoutes for select to authenticated
   using ((cliente_id = (select auth.uid()) and (select public.acces_appli())) or ((select public.est_coach()) and public.est_coachee(cliente_id)));
 
@@ -156,10 +156,10 @@ $$;
 revoke execute on function public.defi_visible(text, boolean) from public, anon;
 grant execute on function public.defi_visible(text, boolean) to authenticated;
 
-drop policy defis_lecture on public.defis;
+drop policy if exists defis_lecture on public.defis;
 create policy defis_lecture on public.defis for select to authenticated
   using (publie and public.defi_visible(audience, pour_abonnees));
-drop policy participations_ajout on public.defis_participations;
+drop policy if exists participations_ajout on public.defis_participations;
 create policy participations_ajout on public.defis_participations for insert to authenticated
   with check (
     cliente_id = (select auth.uid())
@@ -214,9 +214,14 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 -- ---------- Communauté : un espace commun et un salon réservé aux coachées ----------
-alter table public.messages_communaute add column if not exists salon text not null default 'commun' check (salon in ('commun', 'coachees'));
 -- Tout ce qui a été écrit avant : entre coachées, ça reste entre coachées.
-update public.messages_communaute set salon = 'coachees';
+-- (Seulement la première fois : relancer ce fichier ne déplace pas les messages de l'espace commun.)
+do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'messages_communaute' and column_name = 'salon') then
+    alter table public.messages_communaute add column salon text not null default 'commun' check (salon in ('commun', 'coachees'));
+    update public.messages_communaute set salon = 'coachees';
+  end if;
+end $$;
 
 -- Membre : cliente coachée non fermée, ou abonnée active (une abonnée terminée est « fermée »).
 create or replace function public.est_membre_communaute()
@@ -230,20 +235,20 @@ returns boolean language sql stable security definer set search_path = '' as $$
     )
   );
 $$;
-drop policy messages_lecture on public.messages_communaute;
+drop policy if exists messages_lecture on public.messages_communaute;
 create policy messages_lecture on public.messages_communaute for select to authenticated
   using ((select public.est_membre_communaute()) and (salon = 'commun' or (select public.voit_salon_coachees())));
-drop policy messages_ajout on public.messages_communaute;
+drop policy if exists messages_ajout on public.messages_communaute;
 create policy messages_ajout on public.messages_communaute for insert to authenticated
   with check (auteur_id = (select auth.uid()) and (select public.est_membre_communaute()) and (salon = 'commun' or (select public.voit_salon_coachees())));
 -- Réactions et photos : seulement sur les messages qu'elle voit.
-drop policy reactions_lecture on public.reactions_communaute;
+drop policy if exists reactions_lecture on public.reactions_communaute;
 create policy reactions_lecture on public.reactions_communaute for select to authenticated
   using ((select public.est_membre_communaute()) and exists (select 1 from public.messages_communaute m where m.id = message_id));
-drop policy reactions_ajout on public.reactions_communaute;
+drop policy if exists reactions_ajout on public.reactions_communaute;
 create policy reactions_ajout on public.reactions_communaute for insert to authenticated
   with check (auteur_id = (select auth.uid()) and (select public.est_membre_communaute()) and exists (select 1 from public.messages_communaute m where m.id = message_id));
-drop policy communaute_fichiers_lecture on storage.objects;
+drop policy if exists communaute_fichiers_lecture on storage.objects;
 create policy communaute_fichiers_lecture on storage.objects for select to authenticated
   using (
     bucket_id = 'communaute' and (select public.est_membre_communaute())
@@ -252,7 +257,7 @@ create policy communaute_fichiers_lecture on storage.objects for select to authe
       or exists (select 1 from public.messages_communaute m where m.photo_path = storage.objects.name)
     )
   );
-drop policy membres_ajout on public.membres_communaute;
+drop policy if exists membres_ajout on public.membres_communaute;
 create policy membres_ajout on public.membres_communaute for insert to authenticated
   with check (
     cliente_id = (select auth.uid()) and statut = 'membre'
@@ -286,7 +291,7 @@ $$;
 revoke execute on function public.celebrer_defi(uuid, uuid) from public, anon, authenticated;
 
 -- ---------- Mon métabolisme (abonnées) ----------
-create table public.metabolisme (
+create table if not exists public.metabolisme (
   cliente_id      uuid primary key default auth.uid() references public.clientes (id) on delete cascade,
   annee_naissance smallint not null check (annee_naissance between 1920 and 2015),
   taille_cm       numeric(5, 1) not null check (taille_cm between 120 and 220),
@@ -297,13 +302,17 @@ create table public.metabolisme (
 alter table public.metabolisme enable row level security;
 revoke all on public.metabolisme from anon;
 -- Privé : seulement elle (pas la coach).
+drop policy if exists metabolisme_lecture on public.metabolisme;
 create policy metabolisme_lecture on public.metabolisme for select to authenticated
   using (cliente_id = (select auth.uid()) and (select public.acces_appli()));
+drop policy if exists metabolisme_ajout on public.metabolisme;
 create policy metabolisme_ajout on public.metabolisme for insert to authenticated
   with check (cliente_id = (select auth.uid()) and (select public.acces_appli()) and not (select public.est_coach()));
+drop policy if exists metabolisme_modif on public.metabolisme;
 create policy metabolisme_modif on public.metabolisme for update to authenticated
   using (cliente_id = (select auth.uid()) and (select public.acces_appli()))
   with check (cliente_id = (select auth.uid()) and (select public.acces_appli()));
+drop policy if exists metabolisme_suppr on public.metabolisme;
 create policy metabolisme_suppr on public.metabolisme for delete to authenticated
   using (cliente_id = (select auth.uid()));
 

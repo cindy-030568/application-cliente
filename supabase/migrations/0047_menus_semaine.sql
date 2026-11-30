@@ -33,24 +33,32 @@ alter table public.menus_semaine enable row level security;
 alter table public.menus_repas enable row level security;
 revoke all on public.menus_semaine, public.menus_repas from anon;
 
+drop policy if exists menus_lecture on public.menus_semaine;
 create policy menus_lecture on public.menus_semaine for select to authenticated
   using ((select public.est_coach()) or (publie and (select public.est_abonnee_active())));
+drop policy if exists menus_ajout on public.menus_semaine;
 create policy menus_ajout on public.menus_semaine for insert to authenticated
   with check ((select public.est_coach()));
+drop policy if exists menus_modif on public.menus_semaine;
 create policy menus_modif on public.menus_semaine for update to authenticated
   using ((select public.est_coach())) with check ((select public.est_coach()));
+drop policy if exists menus_suppr on public.menus_semaine;
 create policy menus_suppr on public.menus_semaine for delete to authenticated
   using ((select public.est_coach()));
 
+drop policy if exists menus_repas_lecture on public.menus_repas;
 create policy menus_repas_lecture on public.menus_repas for select to authenticated
   using (
     (select public.est_coach())
     or ((select public.est_abonnee_active()) and exists (select 1 from public.menus_semaine m where m.id = menu_id and m.publie))
   );
+drop policy if exists menus_repas_ajout on public.menus_repas;
 create policy menus_repas_ajout on public.menus_repas for insert to authenticated
   with check ((select public.est_coach()));
+drop policy if exists menus_repas_modif on public.menus_repas;
 create policy menus_repas_modif on public.menus_repas for update to authenticated
   using ((select public.est_coach())) with check ((select public.est_coach()));
+drop policy if exists menus_repas_suppr on public.menus_repas;
 create policy menus_repas_suppr on public.menus_repas for delete to authenticated
   using ((select public.est_coach()));
 

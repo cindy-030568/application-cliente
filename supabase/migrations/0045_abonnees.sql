@@ -96,16 +96,16 @@ as $$
 $$;
 
 -- La coach voit ses clientes coachées ; une abonnée voit sa propre fiche.
-drop policy clientes_lecture on public.clientes;
+drop policy if exists clientes_lecture on public.clientes;
 create policy clientes_lecture on public.clientes
   for select to authenticated
   using (id = (select auth.uid()) or ((select public.est_coach()) and formule = 'coaching'));
-drop policy clientes_modif_coach on public.clientes;
+drop policy if exists clientes_modif_coach on public.clientes;
 create policy clientes_modif_coach on public.clientes
   for update to authenticated
   using ((select public.est_coach()) and formule = 'coaching')
   with check ((select public.est_coach()) and formule = 'coaching');
-drop policy clientes_ajout_coach on public.clientes;
+drop policy if exists clientes_ajout_coach on public.clientes;
 create policy clientes_ajout_coach on public.clientes
   for insert to authenticated
   with check ((select public.est_coach()) and formule = 'coaching');

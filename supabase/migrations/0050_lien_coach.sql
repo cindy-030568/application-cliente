@@ -28,8 +28,10 @@ create table if not exists public.themes_mois (
 );
 alter table public.themes_mois enable row level security;
 revoke all on public.themes_mois from anon;
+drop policy if exists themes_lecture on public.themes_mois;
 create policy themes_lecture on public.themes_mois for select to authenticated
   using ((select public.est_coach()) or (publie and (select public.acces_appli())));
+drop policy if exists themes_coach on public.themes_mois;
 create policy themes_coach on public.themes_mois for all to authenticated
   using ((select public.est_coach())) with check ((select public.est_coach()));
 
@@ -43,13 +45,16 @@ create table if not exists public.themes_actions_faites (
 );
 alter table public.themes_actions_faites enable row level security;
 revoke all on public.themes_actions_faites from anon;
+drop policy if exists themes_actions_lecture on public.themes_actions_faites;
 create policy themes_actions_lecture on public.themes_actions_faites for select to authenticated
   using (cliente_id = (select auth.uid()));
+drop policy if exists themes_actions_ajout on public.themes_actions_faites;
 create policy themes_actions_ajout on public.themes_actions_faites for insert to authenticated
   with check (
     cliente_id = (select auth.uid()) and (select public.acces_appli()) and not (select public.est_coach())
     and exists (select 1 from public.themes_mois t where t.id = theme_id and t.publie)
   );
+drop policy if exists themes_actions_suppr on public.themes_actions_faites;
 create policy themes_actions_suppr on public.themes_actions_faites for delete to authenticated
   using (cliente_id = (select auth.uid()));
 
@@ -70,8 +75,10 @@ create table if not exists public.visios (
 create index if not exists visios_debut_idx on public.visios (debut desc);
 alter table public.visios enable row level security;
 revoke all on public.visios from anon;
+drop policy if exists visios_lecture on public.visios;
 create policy visios_lecture on public.visios for select to authenticated
   using ((select public.est_coach()) or (publie and (select public.acces_appli())));
+drop policy if exists visios_coach on public.visios;
 create policy visios_coach on public.visios for all to authenticated
   using ((select public.est_coach())) with check ((select public.est_coach()));
 
@@ -91,9 +98,11 @@ create table if not exists public.questions_cindy (
 alter table public.questions_cindy enable row level security;
 revoke all on public.questions_cindy from anon;
 -- Chacune voit ses propres questions ; la coach voit tout (pour répondre).
+drop policy if exists questions_lecture on public.questions_cindy;
 create policy questions_lecture on public.questions_cindy for select to authenticated
   using (cliente_id = (select auth.uid()) or (select public.est_coach()));
 -- Une question par mois, pour le mois en cours seulement.
+drop policy if exists questions_ajout on public.questions_cindy;
 create policy questions_ajout on public.questions_cindy for insert to authenticated
   with check (
     cliente_id = (select auth.uid()) and (select public.acces_appli()) and not (select public.est_coach())
@@ -101,8 +110,10 @@ create policy questions_ajout on public.questions_cindy for insert to authentica
     and statut = 'en_attente' and reponse is null and repondu_le is null
   );
 -- Elle peut retirer sa question tant que la coach n'y a pas répondu.
+drop policy if exists questions_suppr on public.questions_cindy;
 create policy questions_suppr on public.questions_cindy for delete to authenticated
   using ((cliente_id = (select auth.uid()) and statut = 'en_attente') or (select public.est_coach()));
+drop policy if exists questions_coach on public.questions_cindy;
 create policy questions_coach on public.questions_cindy for update to authenticated
   using ((select public.est_coach())) with check ((select public.est_coach()));
 
