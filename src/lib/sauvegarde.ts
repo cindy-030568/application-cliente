@@ -46,6 +46,10 @@ export const TABLES_SAUVEGARDEES = [
 
 /** Exclusions volontaires (et pourquoi). */
 export const EXCLUSIONS: Record<string, string> = {
+  // Connecteur Claude (0049) : empreintes de jetons, sans valeur de suivi ; à refaire en se reconnectant.
+  oauth_clients: "inscriptions techniques du connecteur Claude",
+  oauth_codes: "codes d’autorisation du connecteur Claude (usage unique)",
+  oauth_jetons: "jetons du connecteur Claude (secrets)",
   // Listes de courses : privées, la coach n'y a pas accès (RLS) et elles n'ont pas de valeur de suivi.
   courses: "listes de courses privées des clientes",
   // Métabolisme des abonnées : privé, la coach n'y a pas accès (RLS, 0046) ; l'abonnée le refait en un instant.

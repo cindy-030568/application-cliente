@@ -15,7 +15,7 @@ const profils = {
 const fiche = (id, statut, prenom, nom, email, d, formation) => ({ id, statut, date_debut: d, date_fin: null,
   acces_formation: formation, masquer_graph_poids: false, frequence_bilan_jours: 14, ferme_le: statut === "fermee" ? iso(today) : null,
   created_at: "2026-09-01T08:00:00Z", profils: { prenom, nom, email }, rappels_email: true, recap_notif: true, recap_envoye: null, suivi_cycle: id.endsWith("b2") ? "perimenopause" : "aucun", cycle_duree: 28, rappel_complements_heure: null, code_parrainage: "CODE" + id.slice(-2).toUpperCase(), express_jusqu_au: null, defis_notif: true,
-  mode_sans_chiffres: false, formule: "coaching", journal_actif: true, rappel_journal_heure: "20:30:00", suivi_sport: !(process.env.SANS_SPORT && id.endsWith("0a")), prochain_rdv: new Date(Date.now() + 3 * 86400000).toISOString(), lien_rdv: "https://meet.google.com/abc-defg-hij",
+  mode_sans_chiffres: false, formule: "coaching", code_anonyme: "C" + id.slice(-6).toUpperCase(), journal_actif: true, rappel_journal_heure: "20:30:00", suivi_sport: !(process.env.SANS_SPORT && id.endsWith("0a")), prochain_rdv: new Date(Date.now() + 3 * 86400000).toISOString(), lien_rdv: "https://meet.google.com/abc-defg-hij",
   derniere_visite: new Date(Date.now() - (id.endsWith("b3") ? 14 : 0) * 86400000).toISOString(), clientes: { statut } });
 const clientes = [
   fiche(ALICE, "active", "Sophie", "Martin", "sophie@exemple.fr", iso(debut), false),
@@ -362,6 +362,10 @@ const seancesExpressFavoris = [];
 const accesExpress = (uid) => { const c = clientes.find((x) => x.id === uid); return Boolean(c) && (c.formule === "abonnement" ? c.statut === "active" : c.statut === "active" || c.statut === "terminee"); };
 // Métabolisme (0046) : privé, à l'abonnée seulement.
 const metabolismes = [];
+// Connecteur Claude (0049)
+const oauthClients = [];
+const oauthCodes = [];
+const oauthJetons = [];
 // Menus de la semaine (0047) : la coach prépare, l'abonnée active lit les menus publiés.
 const menusSemaine = [];
 const menusRepas = [];
@@ -496,6 +500,8 @@ async function routeTest(req, res, u) {
   if (u.pathname === "/__test/claude") return json(derniereRequeteClaude);
   if (u.pathname === "/__test/demandes") return json(demandes);
   if (u.pathname === "/__test/seances") return json(seancesFaites);
+  if (u.pathname === "/__test/retour-claude") return json({ ok: true });
+  if (u.pathname === "/__test/oauth") return json({ clients: oauthClients, codes: oauthCodes, jetons: oauthJetons });
   if (u.pathname === "/__test/menus") { if (u.searchParams.get("demo")) menuDemo(); return json({ menus: menusSemaine, repas: menusRepas }); }
   if (u.pathname === "/__test/espace") return json({ metabolismes, messages, defis, journal });
   if (u.pathname === "/__test/abonnees") return json({ abonnees: clientes.filter((c) => c.formule === "abonnement").map((c) => ({ ...c, email: profils[c.id]?.email, prenom: profils[c.id]?.prenom })), abonnements: [...stripe.abonnements.values()] });
@@ -994,6 +1000,15 @@ http.createServer((req, res) => {
     visibles: coach ? complementsPris : complementsPris.filter((x) => x.cliente_id === uid),
     creer: (b) => (complementsPris.some((x) => x.complement_id === b.complement_id && x.jour === b.jour) ? { remplace: true } : { pris_le: new Date().toISOString(), ...b, cliente_id: uid }),
   });
+  // Connecteur Claude (0049) : ces tables ne sont lisibles que par le serveur (clé secrète).
+  if (u.pathname === "/rest/v1/oauth_clients" || u.pathname === "/rest/v1/oauth_codes" || u.pathname === "/rest/v1/oauth_jetons") {
+    if (!admin) { res.writeHead(403, { "content-type": "application/json" }); return res.end(JSON.stringify({ code: "42501", message: "permission denied" })); }
+    const table = u.pathname.endsWith("clients") ? oauthClients : u.pathname.endsWith("codes") ? oauthCodes : oauthJetons;
+    return tableCommu(req, res, u, table, {
+      enrichir: (l) => (table === oauthJetons ? { ...l, oauth_clients: { nom: oauthClients.find((c) => c.id === l.client_id)?.nom ?? "Claude" } } : l),
+      creer: (b) => (table === oauthJetons ? { id: crypto.randomUUID(), cree_le: new Date().toISOString(), dernier_usage: null, revoque_le: null, ...b } : table === oauthCodes ? { utilise_le: null, ...b } : { cree_le: new Date().toISOString(), ...b }),
+    });
+  }
   if (u.pathname === "/rest/v1/menus_semaine" || u.pathname === "/rest/v1/menus_repas") {
     if (!coach && req.method !== "GET" && req.method !== "HEAD") { res.writeHead(403, { "content-type": "application/json" }); return res.end(JSON.stringify({ code: "42501", message: "interdit" })); }
     if (u.pathname === "/rest/v1/menus_semaine") return tableCommu(req, res, u, menusSemaine, {
@@ -1042,7 +1057,7 @@ http.createServer((req, res) => {
     return send(Object.values(profils).filter((p) => (!motif || p.email === motif) && (!role || p.role === role)));
   }
   switch (u.pathname) {
-    case "/rest/v1/profils": return send([profils[uid]]);
+    case "/rest/v1/profils": return send(admin ? filtrer(Object.values(profils), u.searchParams) : [profils[uid]]);
     case "/rest/v1/reglages": return send([reglages]);
     case "/rest/v1/consentements": return send([{ id: "c1" }]);
     case "/rest/v1/notes_coach": return send(coach ? notes : []);

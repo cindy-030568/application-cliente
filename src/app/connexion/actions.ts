@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SITE_URL } from "@/lib/env";
+import { COOKIE_RETOUR_OAUTH } from "@/lib/connecteur-claude-serveur";
 import { COOKIE_RESTER, OPTIONS_COOKIE_PREFERENCE } from "@/lib/session-preference";
 import { createClient, createEmailClient } from "@/lib/supabase/server";
 
@@ -14,6 +15,14 @@ export type EtatConnexion = {
 };
 
 const EMAIL_VALIDE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Après la connexion : retour vers l'autorisation de Claude si elle était en cours, sinon l'accueil. */
+async function apresConnexion(): Promise<string> {
+  const jar = await cookies();
+  const retour = jar.get(COOKIE_RETOUR_OAUTH)?.value;
+  if (retour) jar.delete(COOKIE_RETOUR_OAUTH);
+  return retour && retour.startsWith("/coach/claude/autoriser?") ? retour : "/";
+}
 
 async function enregistrerPreference(rester: boolean) {
   (await cookies()).set(COOKIE_RESTER, rester ? "1" : "0", OPTIONS_COOKIE_PREFERENCE);
@@ -50,7 +59,7 @@ export async function actionConnexion(_precedent: EtatConnexion, formData: FormD
             : "Email ou mot de passe incorrect. Pas encore de mot de passe ? Connecte-toi avec un code.",
       };
     }
-    redirect("/");
+    redirect(await apresConnexion());
   }
 
   if (etape === "email") {
@@ -81,5 +90,5 @@ export async function actionConnexion(_precedent: EtatConnexion, formData: FormD
   }
   // Pas encore de mot de passe : on propose d'en créer un (facultatif).
   if (!data.user?.user_metadata?.mot_de_passe_defini) redirect("/compte/mot-de-passe?bienvenue=1");
-  redirect("/");
+  redirect(await apresConnexion());
 }

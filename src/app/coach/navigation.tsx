@@ -9,6 +9,7 @@ import {
   IconeCoeur,
   IconeCommunaute,
   IconeEuro,
+  IconeLien,
   IconeNutrition,
   IconeProfil,
   IconeRecettes,
@@ -37,6 +38,7 @@ const LIENS = [
   { href: "/coach/seances-express", label: "Séances express", Icone: IconeSport },
   { href: "/coach/defis", label: "Défis du mois", Icone: IconeTrophee },
   { href: "/coach/ressources", label: "Ressources", Icone: IconeRessources },
+  { href: "/coach/claude", label: "Claude", Icone: IconeLien },
   { href: "/coach/reglages", label: "Réglages", Icone: IconeReglages },
 ];
 

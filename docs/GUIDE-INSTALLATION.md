@@ -1709,3 +1709,52 @@ Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** →
 1. Rouvre un bilan de ta cliente test, avec un mot.
 2. Avec ta cliente test : l'encadré apparaît sur l'accueil → **Renvoyer mon bilan**.
 3. Dans ta file : le bilan est dans « À traiter », avec l'étiquette « Complété ».
+
+## Connecter Claude à l'appli (lecture seule, données pseudonymisées)
+
+Tu peux demander à Claude (claude.ai, sur ordinateur ou téléphone), par exemple :
+- « Fais-moi une vue d'ensemble de mes clientes » ;
+- « Comment évolue C7F3A2 depuis 6 semaines ? » ;
+- « Aide-moi à préparer ma réponse au dernier bilan de C7F3A2 » ;
+- « Propose-moi le prochain programme de C7F3A2 d'après ses séances et ses charges ».
+
+Ce que Claude peut faire, et ce qu'il ne peut pas faire :
+- **Lecture seule** : Claude ne peut rien modifier dans l'appli, ni rien envoyer à tes clientes.
+- **Pseudonymisé** : chaque cliente apparaît sous un **code** (ex. C7F3A2). Jamais son nom, son email, son téléphone ni ses photos. Pas de date précise (« il y a 12 j »), seulement une tranche d'âge. Les prénoms, emails, téléphones et liens écrits dans les textes libres sont masqués.
+- Seulement tes **clientes coachées** dont le suivi n'est pas fermé, jamais les abonnées.
+- **Qui est qui ?** Dashboard → **Claude** : la correspondance code ↔ cliente, visible par toi seule.
+- **Couper l'accès** : Dashboard → **Claude** → **Couper**. C'est immédiat.
+
+### 1. Mettre à jour la base de données (une seule fois)
+
+Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** → efface tout → colle → **Run** → « Success » :
+
+1. [`0049_connecteur_claude.sql`](../supabase/migrations/0049_connecteur_claude.sql)
+
+Puis Vercel → **Deployments** → **Redeploy**.
+
+### 2. Ajouter le connecteur dans Claude
+
+Il faut un abonnement Claude payant (Pro ou plus).
+
+1. Sur **claude.ai** (ordinateur) : clique sur ton nom en bas à gauche → **Paramètres** → **Connecteurs** → **Ajouter un connecteur personnalisé**.
+2. Nom : `fitw_cindy` · Adresse : `https://app.fitw-cindy.fr/api/mcp` (elle est aussi affichée dans Dashboard → Claude).
+3. **Ajouter**, puis **Se connecter** : l'appli s'ouvre. Connecte-toi avec ton compte coach, puis **Autoriser Claude**.
+4. Dans une conversation : bouton des outils → active **fitw_cindy** → pose ta question.
+
+Le connecteur marche ensuite aussi dans l'application Claude sur ton téléphone.
+
+### 3. RGPD : à faire de ton côté
+
+Ce sont des données de santé, même pseudonymisées :
+- **Politique de confidentialité** : ajoute que tu peux utiliser un assistant d'intelligence artificielle (Claude, de la société Anthropic, États-Unis) pour analyser le suivi, **sous forme pseudonymisée**, sans nom ni coordonnées ni photos, et que la cliente peut s'y opposer en t'écrivant.
+- **Paramètres de Claude** : Paramètres → **Confidentialité** → désactive l'option qui permet d'utiliser tes conversations pour améliorer les modèles.
+- Si une cliente s'y oppose, ne pose simplement pas de questions sur son code.
+- Fais valider ces points par la personne qui relit tes documents juridiques.
+
+### 4. Tester
+
+1. Ajoute le connecteur (point 2) et autorise-le.
+2. Dans Claude : « Fais-moi une vue d'ensemble de mes clientes » → la liste des codes apparaît.
+3. Choisis un code, puis : « Comment évolue C… ? ». Vérifie dans Dashboard → Claude de quelle cliente il s'agit.
+4. Dashboard → Claude → **Couper** → dans Claude, la question suivante ne marche plus. Pour reprendre, reconnecte-toi depuis les paramètres du connecteur.
