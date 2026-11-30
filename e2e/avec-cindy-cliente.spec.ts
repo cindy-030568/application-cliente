@@ -64,3 +64,19 @@ test("Avec Cindy (abonnée) : le thème du mois et la visio dans son espace", as
   await expect(page.getByRole("link", { name: /Guide : bien démarrer/ })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Écouter : Respirer avant de manger/ })).toBeVisible();
 });
+
+test("thème du mois automatique : sans thème prévu par la coach, celui du mois se met en place tout seul", async ({ page, request }) => {
+  const { themePourMois } = await import("../src/lib/themes-depart");
+  await request.get(`${SIMULE}/__test/lien?vider=1`);
+  const mois = new Date().toISOString().slice(0, 7) + "-01";
+  const attendu = themePourMois(mois);
+  await seConnecter(page, "sophie@exemple.fr");
+  await fermerMotDuJour(page);
+  await page.goto("/avec-cindy");
+  await expect(page.getByRole("heading", { name: attendu.titre })).toBeVisible();
+  await expect(page.getByText(attendu.actions[0])).toBeVisible();
+  const etat = await (await request.get(`${SIMULE}/__test/lien`)).json();
+  expect(etat.themes.find((t: { mois: string }) => t.mois === mois)).toMatchObject({ auto: true, publie: true, actions: attendu.actions });
+  // On remet le thème de démonstration pour les autres tests.
+  await request.get(`${SIMULE}/__test/lien?vider=1&demo=1`);
+});

@@ -35,9 +35,10 @@ export async function enregistrerTheme(mois: string, _e: EtatLien, formData: For
   });
   if (!r.valeurs) return { erreur: r.erreur };
   const publie = formData.get("publie") === "on";
-  const { error } = await session.supabase
-    .from("themes_mois")
-    .upsert({ ...r.valeurs, publie, maj_le: new Date().toISOString() }, { onConflict: "mois" });
+  const ligne = { ...r.valeurs, publie, maj_le: new Date().toISOString() };
+  // Retouché par la coach : ce n'est plus un thème automatique.
+  let { error } = await session.supabase.from("themes_mois").upsert({ ...ligne, auto: false }, { onConflict: "mois" });
+  if (error && ["42703", "PGRST204"].includes(error.code ?? "")) ({ error } = await session.supabase.from("themes_mois").upsert(ligne, { onConflict: "mois" }));
   if (error) return { erreur: erreurBase(error.code) };
   rafraichir();
   return { succes: publie ? "Thème enregistré et publié ✓ Tes clientes le voient." : "Thème enregistré (brouillon) ✓" };

@@ -12,7 +12,8 @@ import { chargerRecaps } from "@/lib/recap-semaine-serveur";
 import { HEURES_NOTIF_DEFIS, texteAnnonceDefi, texteReussiteDefi } from "@/lib/defis";
 import { idsAbonnees } from "@/lib/abonnees-serveur";
 import { HEURES_ANNONCE_MENU, menuAAnnoncer } from "@/lib/menus";
-import { dateVisio, rappelVisioDu } from "@/lib/lien-coach";
+import { dateVisio, moisDe, rappelVisioDu } from "@/lib/lien-coach";
+import { assurerTheme } from "@/lib/lien-coach-serveur";
 import { conservationAbonneeDepassee } from "@/lib/abonnement";
 
 /** Ce qui est configuré dans Vercel (sans jamais exposer les valeurs). */
@@ -371,6 +372,8 @@ export async function executerTachesDuMatin(admin: SupabaseClient, aujourdhui = 
     console.warn("Rappels de paiement : échec", e instanceof Error ? e.message.slice(0, 120) : "");
   }
   const abonneesEffacees = await effacerAnciennesAbonnees(admin, aujourdhui).catch(() => 0);
+  // Thème du mois automatique (si la coach n'en a pas prévu).
+  await assurerTheme(admin, moisDe(aujourdhui)).catch(() => undefined);
   return { ...bilans, paiements, abonneesEffacees };
 }
 

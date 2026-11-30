@@ -1775,11 +1775,33 @@ Pour tes **clientes coachées** et tes **abonnées**, sur une page **« Avec Cin
 
 Dashboard → **Rendez-vous** : trois onglets, **Thème du mois**, **Visios** et **Questions**.
 
+**Le thème change tout seul chaque mois.** L'appli a une banque de 12 thèmes, un par mois de l'année, avec un objectif par semaine :
+
+| Mois | Thème |
+|---|---|
+| Janvier | Repartir en douceur |
+| Février | Le sommeil, ton meilleur allié |
+| Mars | Bouger plus au quotidien |
+| Avril | Les légumes de saison |
+| Mai | Apaiser le stress |
+| Juin | Prendre soin de ton ventre |
+| Juillet | Un été sans pression |
+| Août | Rester active en vacances |
+| Septembre | Une rentrée organisée |
+| Octobre | Faire le plein d'énergie |
+| Novembre | Garder le moral en hiver |
+| Décembre | Des fêtes sereines |
+
+Le 1er du mois, si tu n'as rien prévu, le thème du mois se met en place automatiquement (étiquette « Automatique »). Tu peux toujours ouvrir un mois pour le modifier, ajouter un audio, des fiches et des recettes, ou écrire ton propre thème. Dès que tu l'enregistres, c'est ta version qui compte.
+
 ### 1. Mettre à jour la base de données (une seule fois)
 
 Lien → **Copy raw file** → Supabase → **SQL Editor** → **New query** → efface tout → colle → **Run** → « Success » :
 
 1. [`0050_lien_coach.sql`](../supabase/migrations/0050_lien_coach.sql)
+2. [`0051_themes_automatiques.sql`](../supabase/migrations/0051_themes_automatiques.sql)
+
+> **Important : les mises à jour se font dans l'ordre.** Si un message parle d'une fonction qui « n'existe pas » (par exemple `acces_appli`), c'est qu'une mise à jour précédente manque. Fais-les dans l'ordre à partir de celle qui manque : 0045, 0046, 0047, 0048, 0049, 0050, 0051. Depuis 0045, tu peux relancer un fichier déjà passé sans risque.
 
 ### 2. Préparer ton premier mois
 

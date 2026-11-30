@@ -1,6 +1,8 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { etatVisio, moisDe } from "./lien-coach";
+import { createAdminClient } from "./supabase/admin";
+import { themePourMois } from "./themes-depart";
 
 export type Theme = {
   id: string;
@@ -12,6 +14,8 @@ export type Theme = {
   ressource_ids: string[];
   recette_ids: string[];
   publie: boolean;
+  /** Thème mis en place automatiquement (banque de thèmes), pas encore retouché par la coach. */
+  auto?: boolean;
 };
 export type Visio = {
   id: string;
@@ -29,10 +33,29 @@ export type MaQuestion = { id: string; mois: string; question: string; reponse: 
 export const COLONNES_THEME = "id, mois, titre, intro, actions, audio_id, ressource_ids, recette_ids, publie";
 export const COLONNES_VISIO = "id, debut, duree_minutes, titre, description, lien, replay_youtube, publie";
 
-/** Le thème publié du mois (la RLS ne montre aux membres que les thèmes publiés). null avant la mise à jour 0050. */
+/**
+ * Met en place le thème automatique du mois s'il n'y en a pas encore (jamais à la place d'un thème
+ * de la coach, même en brouillon). Clé secrète : appelé par le serveur (tâche du matin, première lecture).
+ */
+export async function assurerTheme(admin: SupabaseClient, mois: string): Promise<void> {
+  const t = themePourMois(mois);
+  const ligne = { mois, titre: t.titre, intro: t.intro, actions: t.actions, publie: true };
+  const { error } = await admin.from("themes_mois").upsert({ ...ligne, auto: true }, { onConflict: "mois", ignoreDuplicates: true });
+  // Avant la mise à jour 0051 (pas encore de colonne « auto ») : sans elle.
+  if (error && ["42703", "PGRST204"].includes(error.code ?? "")) await admin.from("themes_mois").upsert(ligne, { onConflict: "mois", ignoreDuplicates: true });
+}
+
+/**
+ * Le thème publié du mois (la RLS ne montre aux membres que les thèmes publiés). S'il n'y en a aucun,
+ * le thème automatique est mis en place. null avant la mise à jour 0050.
+ */
 export async function lireTheme(supabase: SupabaseClient, mois: string): Promise<Theme | null> {
-  const { data, error } = await supabase.from("themes_mois").select(COLONNES_THEME).eq("mois", mois).maybeSingle<Theme>();
-  return error ? null : (data ?? null);
+  const lire = () => supabase.from("themes_mois").select(COLONNES_THEME).eq("mois", mois).maybeSingle<Theme>();
+  const { data, error } = await lire();
+  if (error) return null;
+  if (data || !process.env.SUPABASE_SECRET_KEY) return data ?? null;
+  await assurerTheme(createAdminClient(), mois).catch(() => undefined);
+  return (await lire()).data ?? null;
 }
 
 /** La prochaine visio (ou celle en cours) et les replays, du plus récent au plus ancien. */

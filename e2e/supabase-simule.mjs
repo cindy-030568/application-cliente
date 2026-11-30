@@ -372,6 +372,9 @@ const accesAppli = (uid) => estCoachee(uid) || estAbonneeActive(uid);
 /** Pour les tests : un thème et une visio publiés (en cours), un replay, une question déjà répondue. */
 function lienDemo() {
   const mois = moisCourant();
+  // Le thème de démonstration remplace un éventuel thème automatique déjà créé ce mois-ci.
+  const auto = themesMois.findIndex((t) => t.mois === mois && t.id !== "50000000-0000-4000-8000-000000000001");
+  if (auto >= 0) themesMois.splice(auto, 1);
   if (!themesMois.some((t) => t.mois === mois)) themesMois.push({ id: "50000000-0000-4000-8000-000000000001", mois, titre: "Mieux dormir", intro: "Ce mois-ci, on prend soin de notre sommeil 💛", actions: ["Me coucher à heure fixe", "Pas d’écran au lit", "Une tisane le soir", "10 min de respiration"], audio_id: "eeeeeeee-0000-0000-0000-000000000005", ressource_ids: ["eeeeeeee-0000-0000-0000-000000000001"], recette_ids: [recettes[1].id], publie: true, created_at: new Date().toISOString(), maj_le: new Date().toISOString() });
   if (!visiosListe.length) {
     visiosListe.push({ id: "50000000-0000-4000-8000-000000000003", debut: new Date(Date.now() - 5 * 60000).toISOString(), duree_minutes: 60, titre: "Visio de décembre", description: "On parle sommeil et fêtes.", lien: "https://meet.google.com/abc-defg-hij", replay_youtube: null, publie: true, rappel_veille_le: null, rappel_heure_le: null, created_at: new Date().toISOString() });
@@ -519,6 +522,7 @@ async function routeTest(req, res, u) {
   if (u.pathname === "/__test/seances") return json(seancesFaites);
   if (u.pathname === "/__test/retour-claude") return json({ ok: true });
   if (u.pathname === "/__test/lien") {
+    if (u.searchParams.get("vider")) themesMois.splice(0, themesMois.length);
     if (u.searchParams.get("demo")) lienDemo();
     if (u.searchParams.get("question") && !questionsCindy.some((q) => q.cliente_id === "00000000-0000-0000-0000-0000000000b3" && q.mois === moisCourant()))
       questionsCindy.push({ id: crypto.randomUUID(), cliente_id: "00000000-0000-0000-0000-0000000000b3", mois: moisCourant(), question: "Quel petit-déjeuner avant ma séance du matin ?", reponse: null, statut: "en_attente", repondu_le: null, vu_le: null, created_at: new Date().toISOString() });
@@ -1037,7 +1041,8 @@ http.createServer((req, res) => {
       creer: (b) => {
         if (liste === themesMois) {
           const ex = themesMois.find((t) => t.mois === b.mois);
-          if (ex) { Object.assign(ex, b); return { remplace: true }; }
+          // Thème automatique : jamais à la place d'un thème existant (« ignoreDuplicates »).
+          if (ex) { if (!b.auto) Object.assign(ex, b); return { remplace: true }; }
           return { id: crypto.randomUUID(), intro: "", actions: [], audio_id: null, ressource_ids: [], recette_ids: [], publie: false, created_at: new Date().toISOString(), ...b };
         }
         return { id: crypto.randomUUID(), description: "", lien: null, replay_youtube: null, publie: false, rappel_veille_le: null, rappel_heure_le: null, created_at: new Date().toISOString(), ...b };

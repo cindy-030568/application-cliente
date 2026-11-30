@@ -9,8 +9,18 @@ test("rendez-vous : la coach prépare le thème du mois, programme une visio ave
   await page.goto("/coach/lien");
   await expect(page.getByRole("heading", { name: "Le lien avec tes clientes" })).toBeVisible();
 
+  // Les mois sans thème : automatique le 1er, et l'éditeur part du thème automatique.
+  const { themePourMois } = await import("../src/lib/themes-depart");
+  await expect(page.getByText("Automatique le 1er").first()).toBeVisible();
+  const lien = page.getByRole("link", { name: /Automatique le 1er/ }).last();
+  const mois = (await lien.getAttribute("href"))!.split("/").pop()! + "-01";
+  await lien.click();
+  await expect(page.getByLabel("Titre du thème")).toHaveValue(themePourMois(mois).titre);
+  await expect(page.getByText(/sera mis en place automatiquement le 1er du mois/)).toBeVisible();
+  await page.goto("/coach/lien");
+
   // Thème du mois suivant.
-  await page.getByRole("link", { name: /À préparer|Brouillon|Publié/ }).nth(2).click();
+  await page.getByRole("link", { name: /Automatique|Brouillon|Publié/ }).nth(2).click();
   await page.getByLabel("Titre du thème").fill("Le sucre, sans culpabilité");
   await page.getByLabel("Mon mot pour lancer le thème").fill("Ce mois-ci, on apprivoise le sucre.");
   await page.getByLabel(/Une action par semaine/).fill("- Repérer le sucre caché\n- Un dessert plaisir assumé\n- Remplacer le soda\n- Un goûter maison");
@@ -44,13 +54,13 @@ test("rendez-vous : la coach prépare le thème du mois, programme une visio ave
 
   // Une question en attente (anonyme), réponse publiée pour toutes.
   await page.goto("/coach/lien/questions");
-  const question = page.locator("div", { hasText: "Quel petit-déjeuner avant ma séance du matin ?" }).filter({ has: page.getByRole("button", { name: "Répondre" }) }).last();
+  const question = page.locator("div.rounded-carte", { hasText: "Quel petit-déjeuner avant ma séance du matin ?" });
   await expect(question.getByText("Coachée")).toBeVisible();
   await expect(page.getByText("Claire")).toHaveCount(0);
   await question.getByLabel("Ma réponse").fill("Une banane et un yaourt 30 min avant, ça suffit 💪");
   await question.getByRole("button", { name: "Répondre" }).click();
   // Elle passe dans « Déjà répondues », avec l'étiquette « Réponse publiée ».
-  await expect(page.locator("div", { hasText: "Quel petit-déjeuner avant ma séance du matin ?" }).filter({ has: page.getByRole("button", { name: "Mettre à jour" }) }).last()).toContainText("Réponse publiée");
+  await expect(page.locator("div.rounded-carte", { hasText: "Quel petit-déjeuner avant ma séance du matin ?" })).toContainText("Réponse publiée");
   const q = (await (await request.get(`${SIMULE}/__test/lien`)).json()).questions.find((x: { question: string }) => x.question.startsWith("Quel petit-déjeuner"));
   expect(q).toMatchObject({ statut: "publiee", reponse: "Une banane et un yaourt 30 min avant, ça suffit 💪" });
   await page.screenshot({ path: "test-results/lien-coach-questions.png", fullPage: true });
