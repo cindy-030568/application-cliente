@@ -126,3 +126,32 @@ test("avis et parrainage : la coach voit les témoignages, les exporte, et les i
   const { readFileSync } = await import("node:fs");
   expect(readFileSync(await csv.path(), "utf8")).toContain("Sophie Martin;Oui;S.;Fin de suivi;");
 });
+
+test("avis : la coach répond au témoignage, la cliente lit la réponse", async ({ page, browser }) => {
+  await seConnecter(page, "coach@exemple.fr");
+  await page.goto("/coach/avis");
+  await page.getByRole("button", { name: "💌 Répondre" }).first().click();
+  await page.getByLabel(/Ta réponse à/).fill("Merci Sophie, ton message me touche beaucoup 💛");
+  await page.getByRole("button", { name: "Envoyer ma réponse" }).click();
+  await expect(page.getByText("Réponse envoyée 💌")).toBeVisible();
+  await expect(page.getByText("Pas encore lue")).toBeVisible();
+
+  // Sur son téléphone : « Je t'ai répondu » dans son profil, puis la réponse sous son témoignage.
+  const tel = await browser.newContext({ ...devices["iPhone 13"], baseURL: "http://localhost:3100", locale: "fr-FR", timezoneId: "Europe/Paris" });
+  const cliente = await tel.newPage();
+  await seConnecter(cliente, "sophie@exemple.fr");
+  await cliente.goto("/profil");
+  await fermerMotDuJour(cliente);
+  await expect(cliente.getByText("Je t’ai répondu 💌")).toBeVisible();
+  await cliente.goto("/avis");
+  await expect(cliente.getByText("Merci Sophie, ton message me touche beaucoup 💛")).toBeVisible();
+  await expect(cliente.getByText("Nouveau", { exact: true })).toBeVisible();
+  await cliente.screenshot({ path: "test-results/avis-reponse-cliente.png", fullPage: true });
+  await expect.poll(async () => { await cliente.goto("/profil"); return cliente.getByText("Je t’ai répondu 💌").count(); }).toBe(0);
+  await tel.close();
+
+  // La coach voit qu'elle l'a lue.
+  await page.reload();
+  await expect(page.getByText("Lue ✓")).toBeVisible();
+  await page.screenshot({ path: "test-results/avis-reponse-coach.png", fullPage: true });
+});

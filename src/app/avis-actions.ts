@@ -61,3 +61,17 @@ export async function supprimerAvis(id: string): Promise<EtatAvis> {
   revalidatePath("/avis");
   return { succes: "Témoignage retiré." };
 }
+
+/** Elle a vu ma réponse sous ses témoignages (pour ne plus afficher « Je t’ai répondu »). */
+export async function marquerReponsesVues(ids: string[]): Promise<void> {
+  const session = await sessionCliente();
+  const valides = ids.filter((id) => UUID.test(id)).slice(0, 20);
+  if (!session || !valides.length) return;
+  await session.supabase
+    .from("avis")
+    .update({ reponse_vue_le: new Date().toISOString() })
+    .in("id", valides)
+    .eq("cliente_id", session.profil.id)
+    .is("reponse_vue_le", null);
+  revalidatePath("/profil");
+}

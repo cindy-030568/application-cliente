@@ -1864,3 +1864,21 @@ Rien d'obligatoire. Si tu veux que toutes tes abonnées voient la proposition de
 5. Dans ton dashboard → **Abonnées** : la carte « Avant de partir » compte la pause et le passage à l'année.
 6. « Mon bilan du mois » : le premier arrive le 1er du mois prochain pour les abonnées qui remplissent leur journal. Elles le trouvent aussi dans leur profil → **Mes bilans du mois**.
 7. Avec ta **cliente test coachée** : ouvre un bilan → les mesures montrent « Tour de hanches » (os du bassin) puis « Tour de fesses ».
+
+## Répondre aux témoignages de tes clientes
+
+Quand une cliente coachée te laisse un témoignage dans l'appli, tu peux lui répondre directement sous son témoignage. Ta réponse reste **entre vous deux** : elle n'est jamais publiée.
+
+- Dans ton dashboard → **Avis** : sous chaque témoignage, bouton **💌 Répondre**. Tu peux ensuite **Modifier** ou **Retirer ta réponse**. Tu vois aussi si elle l'a lue (« Lue ✓ » ou « Pas encore lue »).
+- De son côté : la **première** fois que tu lui réponds, elle reçoit une notification (« Je t'ai répondu 💌 »), si elle les a activées. Dans son profil, le lien du témoignage affiche « Je t'ai répondu 💌 », et ta réponse s'affiche sous son témoignage avec l'étiquette « Nouveau ».
+- Elle ne peut ni écrire ni modifier ta réponse. De ton côté, tu ne peux toujours pas modifier son texte ni son autorisation de publication.
+
+### 1. Mettre à jour la base de données (une seule fois)
+
+Dans Supabase → **SQL Editor**, lance [`0054_reponse_avis.sql`](../supabase/migrations/0054_reponse_avis.sql). Tu peux la relancer sans risque. Ensuite, relance la vérification (`supabase/outils/verifier-mises-a-jour.sql`) : la ligne 0054 doit être ✅.
+
+### 2. Tester
+
+1. Dashboard → **Avis** → **💌 Répondre** sous un témoignage → écris quelques mots → **Envoyer ma réponse**. Tu vois « Pas encore lue ».
+2. Avec le compte de la cliente (ta cliente test, ou la vraie) : **Profil** → le lien du témoignage affiche « Je t'ai répondu 💌 » → ouvre-le : ta réponse est sous son témoignage.
+3. Retourne dans **Avis** et recharge la page : « Lue ✓ ».

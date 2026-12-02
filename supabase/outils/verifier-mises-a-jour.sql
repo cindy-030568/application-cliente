@@ -54,7 +54,8 @@ with reperes(fichier, sorte, tbl, col) as (values
   ('0050_lien_coach',               'table',    'themes_mois',          null),
   ('0051_themes_automatiques',      'colonne',  'themes_mois',          'auto'),
   ('0052_fidelite',                 'table',    'bilans_mois',          null),
-  ('0053_tour_de_hanches',          'fesses',   null,                   null)
+  ('0053_tour_de_hanches',          'fesses',   null,                   null),
+  ('0054_reponse_avis',             'colonne',  'avis',                 'reponse')
 )
 select fichier,
   case when (case sorte

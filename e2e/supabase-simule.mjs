@@ -872,6 +872,14 @@ http.createServer((req, res) => {
       sortie.push(cand.id);
     }
     res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(sortie)); }); return; }
+  if (u.pathname === "/rest/v1/rpc/repondre_avis") return corpsJson(req).then((b) => {
+    const coach = profils[uid]?.role === "coach";
+    const a = coach && avisListe.find((x) => x.id === b?.p_avis);
+    if (!a) { res.writeHead(coach ? 404 : 403, { "content-type": "application/json" }); res.end(JSON.stringify({ code: coach ? "P0002" : "42501", message: "refusé" })); return; }
+    const r = String(b.p_reponse ?? "").trim() || null;
+    Object.assign(a, { reponse: r, repondu_le: r ? new Date().toISOString() : null, reponse_vue_le: null });
+    res.writeHead(204); res.end();
+  });
   if (u.pathname === "/rest/v1/rpc/message_cliente_lu") { corpsJson(req).then((b) => { const m = messagesCliente.find((x) => x.id === b?.p_message && x.cliente_id === uid); if (m && !m.lu_le) m.lu_le = new Date().toISOString(); res.writeHead(204); res.end(); }); return; }
   if (u.pathname === "/rest/v1/rpc/ma_prochaine_bascule") { const jour = new Date().toISOString().slice(0, 10);
     const d = programmesSportifs.filter((p) => p.cliente_id === uid && !p.publie && !p.publie_le && p.debut_le && p.debut_le > jour).map((p) => p.debut_le).sort()[0] ?? null;
@@ -1053,7 +1061,7 @@ http.createServer((req, res) => {
   if (u.pathname === "/rest/v1/avis") return tableCommu(req, res, u, avisListe, {
     visibles: coach ? avisListe : avisListe.filter((x) => x.cliente_id === uid),
     enrichir: (x) => { const c = clientes.find((y) => y.id === x.cliente_id); return { ...x, clientes: c ? { profils: { prenom: c.profils.prenom, nom: c.profils.nom } } : null }; },
-    creer: (b) => (coach ? { erreur: "interdit" } : { id: "a7000000-0000-4000-8000-" + String(avisListe.length + 1).padStart(12, "0"), cree_le: new Date().toISOString(), modifie_le: new Date().toISOString(), contexte: "libre", nom_affiche: null, ...b, cliente_id: uid }),
+    creer: (b) => (coach ? { erreur: "interdit" } : { id: "a7000000-0000-4000-8000-" + String(avisListe.length + 1).padStart(12, "0"), cree_le: new Date().toISOString(), modifie_le: new Date().toISOString(), contexte: "libre", nom_affiche: null, ...b, reponse: null, repondu_le: null, reponse_vue_le: null, cliente_id: uid }),
   });
   if (u.pathname === "/rest/v1/demandes_suite") return tableCommu(req, res, u, demandesSuite, {
     visibles: coach ? demandesSuite : demandesSuite.filter((x) => x.cliente_id === uid),

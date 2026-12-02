@@ -36,6 +36,13 @@ export default async function PageProfil() {
     .maybeSingle<{ recap_notif: boolean }>();
   // Défis du mois (0042) : lu à part, rien avant la mise à jour.
   const { data: prefDefis } = await supabase.from("clientes").select("defis_notif").eq("id", profil.id).maybeSingle<{ defis_notif: boolean }>();
+  // Ma réponse à un de ses témoignages, pas encore vue (0054 ; sans la mise à jour : rien).
+  const { count: reponsesNonVues } = await supabase
+    .from("avis")
+    .select("id", { count: "exact", head: true })
+    .eq("cliente_id", profil.id)
+    .not("reponse", "is", null)
+    .is("reponse_vue_le", null);
   const [cycle, avecJournal, { data: parrain }, { data: lien }] = await Promise.all([
     lireCycle(supabase, profil.id),
     journalActif(supabase, profil.id),
@@ -108,7 +115,11 @@ export default async function PageProfil() {
       <Link href="/avis" className="flex items-center justify-between rounded-carte bg-blanc-casse p-4 shadow-douce">
         <span className="flex flex-col">
           <span className="font-medium">Laisser un témoignage</span>
-          <span className="text-[13.5px] text-texte-2">Publié seulement si tu le souhaites</span>
+          {reponsesNonVues ? (
+            <span className="text-[13.5px] font-medium text-accent">Je t’ai répondu 💌</span>
+          ) : (
+            <span className="text-[13.5px] text-texte-2">Publié seulement si tu le souhaites</span>
+          )}
         </span>
         <IconeFleche className="size-5 text-texte-2" />
       </Link>

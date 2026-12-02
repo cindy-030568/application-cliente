@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Carte, Etiquette, Message, Surtitre, classesBouton } from "@/components/ui";
 import { exigerCoach } from "@/lib/auth";
 import { nomPublic, type NomAffiche } from "@/lib/parrainage";
-import { BoutonSupprimerAvis } from "./boutons";
+import { BoutonSupprimerAvis, ReponseAvis } from "./boutons";
 
 export const metadata: Metadata = { title: "Avis" };
 
@@ -15,6 +15,9 @@ type Avis = {
   nom_affiche: NomAffiche | null;
   contexte: string;
   cree_le: string;
+  reponse?: string | null;
+  repondu_le?: string | null;
+  reponse_vue_le?: string | null;
   clientes: { profils: { prenom: string; nom: string } } | null;
 };
 const quand = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
@@ -24,11 +27,12 @@ const MOMENT: Record<string, string> = { victoire: "après une victoire", fin: "
 export default async function PageAvis({ searchParams }: { searchParams: Promise<{ filtre?: string }> }) {
   const { supabase } = await exigerCoach();
   const filtre = (await searchParams).filtre === "publiables" ? "publiables" : "tous";
-  const { data, error } = await supabase
-    .from("avis")
-    .select("id, cliente_id, texte, publiable, nom_affiche, contexte, cree_le, clientes(profils(prenom, nom))")
-    .order("cree_le", { ascending: false })
-    .returns<Avis[]>();
+  const lire = (colonnes: string) => supabase.from("avis").select(colonnes).order("cree_le", { ascending: false }).returns<Avis[]>();
+  const base = "id, cliente_id, texte, publiable, nom_affiche, contexte, cree_le, clientes(profils(prenom, nom))";
+  // Réponses : mise à jour 0054 (sans elle, la page reste lisible, sans le bouton « Répondre »).
+  let { data, error } = await lire(`${base}, reponse, repondu_le, reponse_vue_le`);
+  const avecReponses = !error;
+  if (error) ({ data, error } = await lire(base));
   const avis = (data ?? []).filter((a) => filtre === "tous" || a.publiable);
   return (
     <div className="flex max-w-3xl flex-col gap-6">
@@ -37,7 +41,7 @@ export default async function PageAvis({ searchParams }: { searchParams: Promise
           <Surtitre>Avis</Surtitre>
           <h1 className="font-titre text-[34px] font-bold leading-tight">Témoignages de tes clientes</h1>
           <p className="mt-1 text-[15px] text-texte-2">
-            Tu ne publies un témoignage que si ta cliente l’a autorisé, et seulement sous le nom qu’elle a choisi. Elle peut changer d’avis à tout moment.
+            Tu ne publies un témoignage que si ta cliente l’a autorisé, et seulement sous le nom qu’elle a choisi. Elle peut changer d’avis à tout moment. Tu peux lui répondre sous chaque témoignage : elle seule voit ta réponse.
           </p>
         </div>
         {!error && (data ?? []).length > 0 && (
@@ -88,6 +92,11 @@ export default async function PageAvis({ searchParams }: { searchParams: Promise
                         )}
                         <BoutonSupprimerAvis id={a.id} />
                       </div>
+                      {avecReponses ? (
+                        <ReponseAvis id={a.id} prenom={prenom} reponse={a.reponse ?? null} reponduLe={a.repondu_le ?? null} vueLe={a.reponse_vue_le ?? null} />
+                      ) : (
+                        <p className="text-[13px] text-texte-2">Pour pouvoir lui répondre : fais la mise à jour 0054_reponse_avis.sql (voir le guide).</p>
+                      )}
                     </Carte>
                   </li>
                 );

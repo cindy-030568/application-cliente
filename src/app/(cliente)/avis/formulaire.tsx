@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useEffect, useState, useTransition } from "react";
 import { BoutonEnvoi } from "@/components/bouton-envoi";
 import { Bouton, Message, cx } from "@/components/ui";
-import { changerPublication, laisserAvis, supprimerAvis, type EtatAvis } from "@/app/avis-actions";
+import { changerPublication, laisserAvis, marquerReponsesVues, supprimerAvis, type EtatAvis } from "@/app/avis-actions";
 import { LIBELLE_NOM_AFFICHE, type NomAffiche } from "@/lib/parrainage";
 
 const NOMS: NomAffiche[] = ["prenom", "initiale", "anonyme"];
@@ -64,8 +64,25 @@ export function FormulaireAvis({ prenom, contexte }: { prenom: string; contexte:
   );
 }
 
+/** Note « vue » ma réponse dès qu'elle est affichée (une fois). */
+export function MarquerReponsesVues({ ids }: { ids: string[] }) {
+  const cle = ids.join(",");
+  useEffect(() => {
+    if (cle) void marquerReponsesVues(cle.split(","));
+  }, [cle]);
+  return null;
+}
+
+const quandReponse = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
+
 /** Un témoignage déjà envoyé : changer l'autorisation de publication, ou le retirer. */
-export function AvisEnvoye({ a, prenom }: { a: { id: string; texte: string; publiable: boolean; nom_affiche: NomAffiche | null; cree_le: string }; prenom: string }) {
+export function AvisEnvoye({
+  a,
+  prenom,
+}: {
+  a: { id: string; texte: string; publiable: boolean; nom_affiche: NomAffiche | null; cree_le: string; reponse?: string | null; repondu_le?: string | null; reponse_vue_le?: string | null };
+  prenom: string;
+}) {
   const [publiable, setPubliable] = useState(a.publiable);
   const [nom, setNom] = useState<NomAffiche | null>(a.nom_affiche);
   const [etat, setEtat] = useState<EtatAvis>({});
@@ -81,6 +98,15 @@ export function AvisEnvoye({ a, prenom }: { a: { id: string; texte: string; publ
   return (
     <li className="flex flex-col gap-3 rounded-carte bg-blanc-casse p-4 shadow-douce">
       <p className="whitespace-pre-line text-[15px]">« {a.texte} »</p>
+      {a.reponse && (
+        <div className="flex flex-col gap-1.5 rounded-xl bg-accent-pale/60 p-4">
+          <p className="flex flex-wrap items-center gap-2 text-[13px] font-medium">
+            💌 Ma réponse{a.repondu_le ? `, le ${quandReponse.format(new Date(a.repondu_le))}` : ""}
+            {!a.reponse_vue_le && <span className="rounded-full bg-chocolat px-2 py-0.5 text-[11px] text-creme">Nouveau</span>}
+          </p>
+          <p className="whitespace-pre-line text-[15px]">{a.reponse}</p>
+        </div>
+      )}
       <label className="flex cursor-pointer items-center gap-3 text-[14.5px]">
         <input type="checkbox" checked={publiable} disabled={enCours} onChange={(e) => enregistrer(e.target.checked, nom)} className="size-5 accent-[var(--accent)]" />
         Tu m’autorises à le publier
