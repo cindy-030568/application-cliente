@@ -60,6 +60,7 @@ export default async function PageNouveauBilan() {
         dateMax={auj}
         sansPhotos={fiche.mode_sans_chiffres}
         photos={avecPhotos ? "demandees" : "repliees"}
+        champsCaches={estBilan && ouverte ? { echeance_prevue: ouverte.echeance } : undefined}
         redirection="/suivi/{id}?envoye=1"
         libelleEnvoi={estBilan ? "Envoyer mon bilan" : "Enregistrer"}
       />

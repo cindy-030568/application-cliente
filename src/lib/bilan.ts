@@ -122,6 +122,26 @@ export function echeanceOuverte(
   return null;
 }
 
+/**
+ * Bilan ouvert au moment où la cliente a commencé à le remplir, mais envoyé un peu plus tard
+ * (elle prend son temps, ou finit le lendemain) : il reste rattaché à son échéance
+ * si elle était ouverte l'un des `grace` derniers jours.
+ */
+export function echeanceEncoreAcceptee(
+  prevue: string,
+  dateDebut: string | null,
+  frequence: number,
+  fenetre: number,
+  aujourdhui: string,
+  grace = 2,
+): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(prevue)) return false;
+  for (let i = 0; i <= grace; i++) {
+    if (echeanceOuverte(dateDebut, frequence, fenetre, ajouterJours(aujourdhui, -i))?.echeance === prevue) return true;
+  }
+  return false;
+}
+
 /** Dernière échéance strictement passée (null si aucune n'est encore passée). */
 export function derniereEcheancePassee(
   dateDebut: string | null,

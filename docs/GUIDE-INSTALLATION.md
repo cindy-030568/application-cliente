@@ -1882,3 +1882,19 @@ Dans Supabase → **SQL Editor**, lance [`0054_reponse_avis.sql`](../supabase/mi
 1. Dashboard → **Avis** → **💌 Répondre** sous un témoignage → écris quelques mots → **Envoyer ma réponse**. Tu vois « Pas encore lue ».
 2. Avec le compte de la cliente (ta cliente test, ou la vraie) : **Profil** → le lien du témoignage affiche « Je t'ai répondu 💌 » → ouvre-le : ta réponse est sous son témoignage.
 3. Retourne dans **Avis** et recharge la page : « Lue ✓ ».
+
+## Saisie plus simple du journal et du bilan (retours de clientes)
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+- **Bilan sur ordinateur** : les notes (énergie, sommeil, stress…) et les choix (« Oui », « Non »…) ne sont plus annulés par un double-clic. Avant, un double-clic choisissait puis retirait aussitôt la réponse : on avait l'impression que « rien ne se passe ». Pour retirer une réponse, il y a maintenant un petit lien « Effacer ma réponse ».
+- **Bilan commencé, envoyé un peu plus tard** : si ta cliente ouvre son bilan pendant qu'il est ouvert et l'envoie après la fermeture (jusqu'à 2 jours après), il compte bien comme son bilan, et pas comme une simple mesure.
+- **Remplir plusieurs jours d'un coup** : dans « Mon journal », un lien **📋 Remplir plusieurs jours d'un coup** ouvre les 14 derniers jours en tableau (un jour par ligne).
+  - Sur téléphone, elle choisit une mesure (Pas, Sommeil, Eau…) et la recopie pour tous les jours. « Entrée » passe au jour suivant.
+  - Sur ordinateur, tout le tableau s'affiche, comme dans Excel. Elle peut même coller une colonne copiée depuis Excel.
+  - Ce qu'elle a déjà noté est gardé. Une valeur impossible (un stress à 7 sur 5, par exemple) est signalée avant l'enregistrement.
+
+### Tester
+
+1. Avec ta cliente test, sur ordinateur : **Mon suivi → Mon bilan**, double-clique sur un chiffre d'énergie, puis sur « Oui » : ils restent choisis.
+2. **Mon suivi → Mon journal → 📋 Remplir plusieurs jours d'un coup** : remplis les pas de 3 jours (avec « Entrée »), puis le sommeil, puis **Enregistrer**. Ouvre ensuite un de ces jours dans le journal : les valeurs sont là, et le reste de la journée n'a pas bougé.

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { notifierCoach } from "@/lib/notifications-coach";
 import { lireSession } from "@/lib/auth";
-import { aujourdhuiParis, echeanceOuverte } from "@/lib/bilan";
+import { aujourdhuiParis, echeanceEncoreAcceptee, echeanceOuverte } from "@/lib/bilan";
 import { chargerChamps } from "@/lib/suivi";
 import { COLONNES_FICHE, type AnglePhoto, type FicheCliente } from "@/lib/types";
 
@@ -128,15 +128,20 @@ export async function enregistrerBilan(
     const ouverte = depart
       ? null
       : echeanceOuverte(fiche.date_debut, fiche.frequence_bilan_jours, reglages?.fenetre_bilan_jours ?? 3, aujourdhui);
+    // Le bilan ouvert quand elle a commencé à le remplir reste un bilan, même envoyé un peu après la fermeture.
+    const prevue = String(formData.get("echeance_prevue") ?? "");
+    const candidate =
+      ouverte?.echeance ??
+      (!depart && prevue && echeanceEncoreAcceptee(prevue, fiche.date_debut, fiche.frequence_bilan_jours, reglages?.fenetre_bilan_jours ?? 3, aujourdhui) ? prevue : null);
     let echeance: string | null = null;
-    if (ouverte) {
+    if (candidate) {
       const { data: existant } = await supabase
         .from("bilans")
         .select("id")
         .eq("cliente_id", clienteId)
-        .eq("echeance", ouverte.echeance)
+        .eq("echeance", candidate)
         .maybeSingle();
-      if (!existant) echeance = ouverte.echeance;
+      if (!existant) echeance = candidate;
     }
     const { data, error } = await supabase
       .from("bilans")

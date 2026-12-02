@@ -5,6 +5,7 @@ import {
   alertesCliente,
   conservationDepassee,
   derniereEcheancePassee,
+  echeanceEncoreAcceptee,
   echeanceOuverte,
   echeancesPassees,
   formaterDate,
@@ -177,5 +178,22 @@ describe("comptage comme dans un tableau (le jour du démarrage = jour 1)", () =
     expect(prochainBilan("2026-09-07", 14, "2026-11-13")).toBe("2026-11-15");
     expect(bilanAvecPhotos("2026-09-07", 14, "2026-11-15")).toBe(false);
     expect(bilanAvecPhotos("2026-09-07", 14, "2026-11-29")).toBe(true);
+  });
+});
+
+describe("echeanceEncoreAcceptee (bilan commencé quand il était ouvert, envoyé un peu après)", () => {
+  // Début le 2 nov., tous les 14 jours : échéance du 15 nov., rattrapable jusqu'au 22 nov.
+  const ok = (prevue: string, auj: string) => echeanceEncoreAcceptee(prevue, "2026-11-02", 14, 3, auj);
+  it("le jour même et pendant la période ouverte", () => {
+    expect(ok("2026-11-15", "2026-11-15")).toBe(true);
+    expect(ok("2026-11-15", "2026-11-22")).toBe(true);
+  });
+  it("encore accepté 2 jours après la fermeture, plus ensuite", () => {
+    expect(ok("2026-11-15", "2026-11-24")).toBe(true);
+    expect(ok("2026-11-15", "2026-11-25")).toBe(false);
+  });
+  it("refuse une date inventée ou mal écrite", () => {
+    expect(ok("2026-11-16", "2026-11-16")).toBe(false);
+    expect(ok("n'importe quoi", "2026-11-16")).toBe(false);
   });
 });

@@ -6,6 +6,7 @@ import { lireFormule } from "@/lib/abonnees-serveur";
 import { lireSession } from "@/lib/auth";
 import { aujourdhuiParis } from "@/lib/bilan";
 import { lireHeures, lireNombre } from "@/lib/journal";
+import { JOURS_TABLEAU, colonnesJournal, joursDuTableau, regrouperModifications, type Modification } from "@/lib/journal-colonnes";
 import { detecterAlerte } from "@/lib/alertes-notes";
 import { notifierCoach } from "@/lib/notifications-coach";
 import { ajouterJours } from "@/lib/bilan";
@@ -127,4 +128,47 @@ export async function definirRappelJournal(heure: string | null): Promise<EtatJo
   if (error) return { erreur: "Ça n’a pas fonctionné. Réessaie." };
   revalidatePath("/suivi/journal");
   return { succes: heure ? `C’est noté : rappel chaque jour à ${heure.replace(":", " h ")}.` : "Rappel quotidien coupé." };
+}
+
+/**
+ * « Remplir plusieurs jours » : enregistre d'un coup les cases changées du tableau.
+ * Seules les colonnes modifiées sont écrites : le reste de chaque journée est gardé.
+ */
+export async function enregistrerPlusieursJours(modifs: Modification[]): Promise<EtatJournal & { enregistres?: number }> {
+  const session = await lireSession();
+  if (!session || session.profil.role !== "cliente") return { erreur: "Ta session a expiré. Reconnecte-toi, puis réessaie." };
+  if (!Array.isArray(modifs) || modifs.length === 0) return { erreur: "Rien n’a changé dans le tableau." };
+  if (modifs.length > 300) return { erreur: "Trop de cases d’un coup : enregistre en deux fois." };
+  const clienteId = session.profil.id;
+  const { data: fiche } = await session.supabase
+    .from("clientes")
+    .select("date_debut, mode_sans_chiffres")
+    .eq("id", clienteId)
+    .maybeSingle<{ date_debut: string | null; mode_sans_chiffres: boolean }>();
+  const abonnee = (await lireFormule(session.supabase, clienteId)) === "abonnement";
+  const colonnes = colonnesJournal({ simple: abonnee, sansChiffres: Boolean(fiche?.mode_sans_chiffres) }).map((c) => c.cle);
+  const auj = aujourdhuiParis();
+  const debut = fiche?.date_debut && fiche.date_debut <= auj ? fiche.date_debut : null;
+  const r = regrouperModifications(modifs, joursDuTableau(auj, abonnee ? null : debut, JOURS_TABLEAU), colonnes);
+  if ("erreur" in r) return { erreur: r.erreur };
+
+  const jours = r.lignes.map((l) => l.jour);
+  const { data: existants } = await session.supabase.from("journal_quotidien").select("jour").eq("cliente_id", clienteId).in("jour", jours);
+  const dejaLa = new Set((existants ?? []).map((e) => e.jour as string));
+  for (const l of r.lignes) {
+    // Une journée à la fois : seules ses colonnes changées sont écrites (le reste de la journée est gardé).
+    const { error } = await session.supabase.from("journal_quotidien").upsert({ cliente_id: clienteId, jour: l.jour, ...l.valeurs }, { onConflict: "cliente_id,jour" });
+    if (error) return { erreur: "Le tableau n’a pas pu être enregistré en entier. Réessaie dans un instant." };
+  }
+  const nouveaux = jours.filter((j) => !dejaLa.has(j)).length;
+  if (abonnee) {
+    revalidatePath("/espace/journal");
+    revalidatePath("/espace");
+  } else {
+    if (nouveaux) after(() => notifierCoach({ type: "journal", clienteId }));
+    revalidatePath("/suivi/journal");
+    revalidatePath("/");
+  }
+  const n = r.lignes.length;
+  return { succes: `C’est enregistré ✓ (${n} jour${n > 1 ? "s" : ""})`, enregistres: n };
 }

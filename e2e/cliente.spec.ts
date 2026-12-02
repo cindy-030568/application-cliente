@@ -29,6 +29,13 @@ test("envoi d'un bilan", async ({ page }) => {
   await page.goto("/suivi/bilan");
   await page.getByLabel(/^Poids/).fill("67,4");
   await page.getByLabel("2 ou 3 victoires que tu veux célébrer").fill("3 séances faites et de belles nuits");
+  // Un double-clic (réflexe d'ordinateur) garde le choix : il ne le défait plus.
+  const energie = page.getByRole("radio", { name: /énergie : 6 sur 10/ });
+  await energie.locator("xpath=..").dblclick();
+  await expect(energie).toBeChecked();
+  const oui = page.getByRole("radio", { name: "Oui", exact: true }).first();
+  await oui.locator("xpath=..").dblclick();
+  await expect(oui).toBeChecked();
   // Pas de photos : l'app demande confirmation avant d'envoyer.
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: /Envoyer mon bilan/ }).click();

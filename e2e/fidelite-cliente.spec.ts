@@ -132,9 +132,10 @@ test.describe.serial("fidélité des abonnées", () => {
     const { bilans } = await (await request.get(`${SIMULE}/__test/fidelite`)).json();
     expect(bilans.find((b: { mois: string }) => b.mois === mois)).toMatchObject({ objectif: "Boire un grand verre d’eau à chaque repas" });
 
-    // Sur l'accueil : son objectif du mois.
+    // Sur l'accueil : son objectif du mois (dans la carte « bilan prêt » les 7 premiers jours, puis seul).
     await page.goto("/espace");
-    await expect(page.getByRole("link", { name: /Mon objectif de .*Boire un grand verre d’eau/ })).toBeVisible();
+    const debutDeMois = new Date().getDate() <= 7;
+    await expect(page.getByRole("link", { name: debutDeMois ? /bilan de .* est prêt.*Boire un grand verre d’eau/ : /Mon objectif de .*Boire un grand verre d’eau/ })).toBeVisible();
 
     // Mode sans chiffres : des mots à la place des nombres.
     await request.post(`${SIMULE}/__test/client-maj`, { data: { email: EMAIL, maj: { mode_sans_chiffres: true } } });

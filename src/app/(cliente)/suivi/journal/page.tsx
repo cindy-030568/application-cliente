@@ -64,6 +64,14 @@ export default async function PageJournal({ searchParams }: { searchParams: Prom
         <p className="text-[15px] text-texte-2">Quelques secondes par jour : c’est ce qui fait la différence 💛</p>
       </div>
 
+      <Link href="/suivi/journal/plusieurs-jours" className="flex items-center justify-between gap-3 rounded-carte bg-blanc-casse p-4 shadow-douce">
+        <span className="flex flex-col">
+          <span className="font-medium">📋 Remplir plusieurs jours d’un coup</span>
+          <span className="text-[13.5px] text-texte-2">En tableau, une mesure pour tous les jours : pratique pour recopier ta montre.</span>
+        </span>
+        <span aria-hidden className="text-texte-2">›</span>
+      </Link>
+
       <Carte className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-2">
           {veille >= debut ? (

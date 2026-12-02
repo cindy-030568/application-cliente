@@ -236,7 +236,7 @@ export function FormulaireBilan({
       );
     }
     return (
-      <div key={c.id} className="flex flex-col gap-2" role="group" aria-labelledby={`titre_${c.id}`}>
+      <div key={c.id} className="flex flex-col gap-2" role="radiogroup" aria-labelledby={`titre_${c.id}`}>
         <div>
           <p id={`titre_${c.id}`} className="text-[15px] font-medium">
             {libelle}
@@ -246,38 +246,46 @@ export function FormulaireBilan({
         {c.type === "echelle" ? (
           <div className="grid grid-cols-10 gap-1">
             {Array.from({ length: 10 }, (_, i) => String(i + 1)).map((n) => (
-              <button
-                key={n}
-                type="button"
-                aria-pressed={valeurs[c.id] === n}
-                aria-label={`${libelle} : ${n} sur 10`}
-                onClick={() => definir(c.id, valeurs[c.id] === n ? "" : n)}
-                className={cx(
-                  "flex h-10 items-center justify-center rounded-lg text-[14px] transition-colors",
-                  valeurs[c.id] === n ? "bg-accent font-medium text-white" : "bg-white text-chocolat hover:bg-accent-pale",
-                )}
-              >
-                {n}
-              </button>
+              <label key={n}>
+                {/* Vrai bouton radio : un double-clic (fréquent sur ordinateur) ne défait plus le choix. */}
+                <input
+                  type="radio"
+                  name={`choix_${c.id}`}
+                  value={n}
+                  checked={valeurs[c.id] === n}
+                  onChange={() => definir(c.id, n)}
+                  aria-label={`${libelle} : ${n} sur 10`}
+                  className="peer sr-only"
+                />
+                <span className="flex h-10 cursor-pointer select-none items-center justify-center rounded-lg bg-white text-[14px] text-chocolat transition-colors hover:bg-accent-pale peer-checked:bg-accent peer-checked:font-medium peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-accent">
+                  {n}
+                </span>
+              </label>
             ))}
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
             {(c.options ?? []).map((o) => (
-              <button
-                key={o}
-                type="button"
-                aria-pressed={valeurs[c.id] === o}
-                onClick={() => definir(c.id, valeurs[c.id] === o ? "" : o)}
-                className={cx(
-                  "rounded-full px-4 py-2 text-[14px] transition-colors",
-                  valeurs[c.id] === o ? "bg-chocolat text-creme" : "bg-white text-chocolat hover:bg-sable",
-                )}
-              >
-                {o}
-              </button>
+              <label key={o}>
+                <input
+                  type="radio"
+                  name={`choix_${c.id}`}
+                  value={o}
+                  checked={valeurs[c.id] === o}
+                  onChange={() => definir(c.id, o)}
+                  className="peer sr-only"
+                />
+                <span className="inline-flex cursor-pointer select-none rounded-full bg-white px-4 py-2 text-[14px] text-chocolat transition-colors hover:bg-sable peer-checked:bg-chocolat peer-checked:text-creme peer-focus-visible:ring-2 peer-focus-visible:ring-accent">
+                  {o}
+                </span>
+              </label>
             ))}
           </div>
+        )}
+        {valeurs[c.id] && (
+          <button type="button" onClick={() => definir(c.id, "")} className="w-fit text-[12.5px] text-texte-2 underline underline-offset-4">
+            Effacer ma réponse
+          </button>
         )}
         {precision(c)}
       </div>
