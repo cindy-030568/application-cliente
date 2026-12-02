@@ -116,3 +116,19 @@ body {
 .defilement::-webkit-scrollbar {
   display: none;
 }
+
+/* Alerte « navigateur trop ancien » : n'apparaît que si l'appli n'a pas démarré au bout de 6 secondes. */
+.alerte-sans-js {
+  opacity: 0;
+  pointer-events: none;
+  animation: alerte-tardive 0s linear 6s forwards;
+}
+html[data-appli-prete] .alerte-sans-js {
+  display: none;
+}
+/* Les clics passent au travers : le message ne bloque jamais la page. */
+@keyframes alerte-tardive {
+  to {
+    opacity: 1;
+  }
+}

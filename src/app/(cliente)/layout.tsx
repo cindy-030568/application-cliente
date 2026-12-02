@@ -7,6 +7,7 @@ import { accesCommunaute } from "@/lib/communaute-serveur";
 import { lireSuiviSport } from "@/lib/paiements-serveur";
 import { EnregistrementServiceWorker } from "@/components/pwa";
 import { BarreOnglets } from "./barre-onglets";
+import { AlerteNavigateur } from "@/components/alerte-navigateur";
 
 export default async function LayoutCliente({ children }: { children: React.ReactNode }) {
   const { supabase, profil, fiche } = await exigerCliente();
@@ -16,6 +17,7 @@ export default async function LayoutCliente({ children }: { children: React.Reac
   const jour = aujourdhuiParis();
   return (
     <>
+      <AlerteNavigateur />
       <div className="pb-onglets mx-auto min-h-dvh w-full max-w-lg">
         <div className="px-5">
           <BandeauHorsConnexion />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { IconePlus } from "@/components/icones";
 import { Bouton, Champ, Message, ZoneTexte, cx } from "@/components/ui";
 import { libelleChamp, parSection } from "@/lib/champs";
@@ -83,6 +83,12 @@ export function FormulaireBilan({
   const [erreur, setErreur] = useState<string>();
   const [etape, setEtape] = useState<string>();
   const [enCours, demarrer] = useTransition();
+  // Bouton actif seulement quand l'appli a démarré : sur un navigateur trop ancien, rien ne part à moitié.
+  const pret = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   useEffect(
     () => () => {
@@ -400,7 +406,7 @@ export function FormulaireBilan({
       )}
 
       {erreur && <Message ton="erreur">{erreur}</Message>}
-      <Bouton type="submit" pleineLargeur disabled={enCours}>
+      <Bouton type="submit" pleineLargeur disabled={enCours || !pret}>
         {etape ?? libelleEnvoi}
       </Bouton>
     </form>

@@ -1898,3 +1898,19 @@ Pas de mise à jour de la base de données à faire pour cette partie.
 
 1. Avec ta cliente test, sur ordinateur : **Mon suivi → Mon bilan**, double-clique sur un chiffre d'énergie, puis sur « Oui » : ils restent choisis.
 2. **Mon suivi → Mon journal → 📋 Remplir plusieurs jours d'un coup** : remplis les pas de 3 jours (avec « Entrée »), puis le sommeil, puis **Enregistrer**. Ouvre ensuite un de ces jours dans le journal : les valeurs sont là, et le reste de la journée n'a pas bougé.
+
+## Navigateur trop ancien : la cliente est prévenue
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+Sur un ordinateur ancien (Windows 7 ou 8, vieux Mac), le navigateur peut être trop vieux pour l'appli : la page s'affiche, mais les boutons ne réagissent pas, même avec un simple clic. L'appli demande au minimum Chrome ou Edge 111, Firefox 111 ou Safari 16.4.
+
+- **Elle est prévenue** : un message en haut de l'écran lui dit « Ton navigateur (Chrome 109 sur Windows 7, par exemple) est trop ancien pour l'appli », et lui propose de le mettre à jour ou d'utiliser son téléphone. Le nom du navigateur t'aide à comprendre d'où vient le souci si elle t'en parle.
+- **Le message apparaît aussi** si l'appli n'a pas réussi à démarrer au bout de quelques secondes (connexion très lente, extension qui bloque…).
+- **Les notes du bilan se choisissent quand même** d'un simple clic, même sur un vieux navigateur.
+- **Rien ne part à moitié** : tant que l'appli n'a pas démarré, le bouton d'envoi du bilan reste grisé. Elle ne peut pas croire avoir envoyé un bilan qui n'est jamais arrivé.
+
+### Tester
+
+1. Sur ton ordinateur ou ton téléphone, à jour : ouvre **Mon suivi → Mon bilan** et attends 10 secondes. Aucun message n'apparaît, tout fonctionne comme avant.
+2. Si une cliente te dit que « rien ne se passe » quand elle clique : demande-lui ce qu'affiche le message en haut de son écran (le nom de son navigateur et de son ordinateur).

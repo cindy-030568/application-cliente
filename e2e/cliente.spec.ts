@@ -23,6 +23,27 @@ test("un mauvais code est refusé", async ({ page }) => {
   await expect(page.getByText("Ce code ne fonctionne pas ou a expiré")).toBeVisible();
 });
 
+// Avant l'envoi du bilan (plus bas) : le bilan de Sophie doit encore être ouvert.
+test("l'appli ne démarre pas (aucun code ne tourne) : l'alerte apparaît, et rien ne part à moitié", async ({ browser, page }) => {
+  await seConnecter(page, SOPHIE);
+  await fermerMotDuJour(page);
+  const etat = await page.context().storageState();
+  // Comme sur un navigateur trop ancien : la page arrive, mais le code de l'appli ne démarre pas.
+  const ctx = await browser.newContext({ storageState: etat, baseURL: "http://localhost:3100", locale: "fr-FR", timezoneId: "Europe/Paris" });
+  await ctx.route(/\/_next\/static\/chunks\/.*\.js/, (r) => r.abort());
+  const sansJs = await ctx.newPage();
+  await sansJs.goto("/suivi/bilan");
+  await expect(sansJs.getByText(/est trop ancien pour l’appli/)).toBeVisible({ timeout: 10_000 });
+  // Les notes se choisissent quand même (vrais boutons radio)…
+  const energie = sansJs.getByRole("radio", { name: /énergie : 6 sur 10/ });
+  await energie.locator("xpath=..").click();
+  await expect(energie).toBeChecked();
+  // … mais le bouton d'envoi reste bloqué : pas de bilan perdu.
+  await expect(sansJs.getByRole("button", { name: /Envoyer mon bilan|Enregistrer/ })).toBeDisabled();
+  await sansJs.screenshot({ path: "test-results/navigateur-ancien.png" });
+  await ctx.close();
+});
+
 test("envoi d'un bilan", async ({ page }) => {
   await seConnecter(page, SOPHIE);
   await fermerMotDuJour(page);
