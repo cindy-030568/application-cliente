@@ -14,7 +14,7 @@ import {
 } from "@/components/icones";
 import { cx } from "@/components/ui";
 import { exigerCliente } from "@/lib/auth";
-import { ajouterJours, aujourdhuiParis, bilanAvecPhotos, echeanceOuverte, formaterDate, rdvAVenir } from "@/lib/bilan";
+import { ajouterJours, aujourdhuiParis, bilanAvecPhotos, echeanceOuverte, formaterDate } from "@/lib/bilan";
 import { CarteInstallation } from "@/components/pwa";
 import { accesCommunaute } from "@/lib/communaute-serveur";
 import { lireMonPaiement, lireSuiviSport } from "@/lib/paiements-serveur";
@@ -67,15 +67,6 @@ export default async function PageAccueil() {
   const aCompleter = rouverts?.[0] ?? null;
   const bilanAFaire = ouverte && !dejaEnvoye ? ouverte : null;
   const retourNonLu = retoursNonLus?.[0]?.bilan_id as string | undefined;
-  const rdv = rdvAVenir(fiche.prochain_rdv);
-  const formatRdv = new Intl.DateTimeFormat("fr-FR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Europe/Paris",
-  });
   const formationOuverte = fiche.acces_formation && Boolean(reglages.lien_formation);
   const [communaute, sport, monPaiement, donneesVictoires] = await Promise.all([
     carteCommunaute(supabase, profil.id),
@@ -289,28 +280,6 @@ export default async function PageAccueil() {
         )}
 
         <CarteInstallation />
-
-        {rdv && (
-          <div className="flex items-center gap-4 rounded-carte bg-blanc-casse p-4 shadow-douce apparition">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sable">
-              <IconeCalendrier className="size-5" />
-            </span>
-            <span className="flex flex-1 flex-col">
-              <span className="text-[13px] text-texte-2">Prochain rendez-vous</span>
-              <span className="font-medium first-letter:uppercase">{formatRdv.format(new Date(rdv))}</span>
-            </span>
-            {fiche.lien_rdv && (
-              <a
-                href={fiche.lien_rdv}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 rounded-full bg-chocolat px-4 py-2 text-[14px] font-medium text-creme"
-              >
-                Rejoindre
-              </a>
-            )}
-          </div>
-        )}
 
         <div className="grid grid-cols-2 gap-3">
           <Tuile

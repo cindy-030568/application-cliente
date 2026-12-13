@@ -25,6 +25,7 @@ test("séances express : « Pas le temps aujourd'hui ? », filtres, favori et s�
   await expect(page.getByText("Mobilité du dos au tapis")).toBeVisible();
   await expect(page.getByText("Cardio salon sans matériel")).toHaveCount(0);
   await page.getByRole("link", { name: "Toutes" }).click();
+  await expect(page).toHaveURL(/\/seances-express$/);
   await page.getByRole("link", { name: "Sans matériel" }).click();
   await expect(page.getByText("Cardio salon sans matériel")).toBeVisible();
   await expect(page.getByText("Mobilité du dos au tapis")).toHaveCount(0);

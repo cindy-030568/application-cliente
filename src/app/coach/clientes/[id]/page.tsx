@@ -242,9 +242,8 @@ export default async function PageFicheCliente({
             Ouvrir son suivi et ses bilans
           </Link>
         </div>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           <Chiffre libelle="Prochain bilan" valeur={bilan ? formaterDate(bilan, { year: undefined }) : "—"} detail={bilan && bilanAvecPhotos(c.date_debut, c.frequence_bilan_jours, bilan) ? "avec photos 📸" : undefined} />
-          <Chiffre libelle="Prochain rendez-vous" valeur={c.prochain_rdv ? dateCourte.format(new Date(c.prochain_rdv)) : "—"} />
           <Chiffre libelle="Dernière visite" valeur={c.derniere_visite ? dateCourte.format(new Date(c.derniere_visite)) : "jamais"} />
           <Chiffre libelle="Séances (7 jours)" valeur={seancesFaites ? String(faitesSemaine) : "—"} />
         </dl>

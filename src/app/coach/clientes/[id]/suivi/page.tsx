@@ -5,7 +5,7 @@ import { IconePlus, IconeRetour } from "@/components/icones";
 import { Carte, Etiquette, LienBouton, Surtitre, classesBouton } from "@/components/ui";
 import { VueSuivi } from "@/components/suivi/vue-suivi";
 import { exigerCoach } from "@/lib/auth";
-import { aujourdhuiParis, bilanAvecPhotos, formaterDate, isoVersHeureParis, prochainBilan } from "@/lib/bilan";
+import { aujourdhuiParis, bilanAvecPhotos, formaterDate, prochainBilan } from "@/lib/bilan";
 import { chargerBilans, chargerChamps, urlsPhotos } from "@/lib/suivi";
 import { COLONNES_FICHE } from "@/lib/types";
 import type { ClienteListe } from "../../../donnees";
@@ -98,8 +98,6 @@ export default async function PageSuiviCoach({ params }: { params: Promise<{ id:
             clienteId={id}
             sansChiffres={c.mode_sans_chiffres}
             masquerPoids={c.masquer_graph_poids}
-            rdv={isoVersHeureParis(c.prochain_rdv)}
-            lienRdv={c.lien_rdv ?? ""}
           />
         </Carte>
       </div>

@@ -174,11 +174,11 @@ L'app se met à jour toute seule sur Vercel (onglet **Deployments** → **Ready*
 
 1. Fiche de ta cliente test → **Début du coaching** : mets une date **il y a 12 jours** et **Bilan tous les 14 jours** → Enregistrer.
    Son bilan est donc prévu dans 2 jours : il est déjà ouvert.
-2. Fiche → **Ouvrir son suivi** → renseigne un **prochain rendez-vous** et un lien de visio → Enregistrer.
+2. (Étape retirée : le « prochain rendez-vous » de la fiche n'existe plus. Pour tes visios, utilise « La visio du mois » dans Avec Cindy.)
 
 **Côté cliente** (fenêtre privée ou téléphone)
 
-3. Accueil : les cartes « Ton bilan est ouvert » et « Prochain rendez-vous » apparaissent.
+3. Accueil : la carte « Ton bilan est ouvert » apparaît.
 4. **Faire mon bilan** : quelques mesures, les ressentis, une ou deux photos, un commentaire → **Envoyer mon bilan à Cindy**.
 5. Onglet **Suivi** : « Bilan envoyé ✓ », puis graphiques, photos et historique.
 6. **Noter une mesure** (par ex. seulement le tour de taille) : elle s'ajoute aux graphiques.
@@ -1914,3 +1914,14 @@ Sur un ordinateur ancien (Windows 7 ou 8, vieux Mac), le navigateur peut être t
 
 1. Sur ton ordinateur ou ton téléphone, à jour : ouvre **Mon suivi → Mon bilan** et attends 10 secondes. Aucun message n'apparaît, tout fonctionne comme avant.
 2. Si une cliente te dit que « rien ne se passe » quand elle clique : demande-lui ce qu'affiche le message en haut de son écran (le nom de son navigateur et de son ordinateur).
+
+## Fiche cliente allégée : plus de « Prochain rendez-vous »
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+Dans **Ouvrir son suivi → Réglages de son suivi**, les champs « Prochain rendez-vous » et « Lien de visio » ont disparu : il ne reste que « Mode sans chiffres » et « Masquer le graphique du poids ». Le chiffre « Prochain rendez-vous » en haut de la fiche et la carte « Prochain rendez-vous » sur l'accueil de tes clientes ont aussi disparu. Ta visio du mois (Avec Cindy) ne change pas.
+
+### Tester
+
+1. Fiche d'une cliente → **Ouvrir son suivi** : la carte « Réglages de son suivi » ne montre plus que les deux cases à cocher et **Enregistrer**.
+2. Coche **Masquer le graphique du poids** → Enregistrer → « Réglages du suivi enregistrés. » Décoche-la ensuite si besoin.

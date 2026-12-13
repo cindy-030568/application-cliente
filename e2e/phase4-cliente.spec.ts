@@ -20,7 +20,7 @@ test("récap de la semaine : séances, sommeil, pas, eau et un petit mot", async
   await fermerMotDuJour(page);
   await page.goto("/suivi");
   await page.getByRole("link", { name: /Mon récap de la semaine/ }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(/^Du lundi \d+ \w+ au dimanche \d+ \w+$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/^Du lundi \d+ \S+ au dimanche \d+ \S+$/);
   await expect(page.getByText("par nuit en moyenne")).toBeVisible();
   await expect(page.getByText(/Journal rempli \d jours? sur 7/)).toBeVisible();
   await page.screenshot({ path: "test-results/phase4-recap-cliente.png", fullPage: true });
