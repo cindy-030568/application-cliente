@@ -126,7 +126,7 @@ export default async function PageSuiviCoach({
         )}
       </header>
 
-      <nav aria-label="Son suivi" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <nav aria-label="Son suivi" className="defilement -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {onglets.map((o) => (
           <Link
             key={o.cle}
