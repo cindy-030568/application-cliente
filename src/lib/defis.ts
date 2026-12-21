@@ -170,3 +170,49 @@ export const texteAnnonceDefi = (d: Pick<Defi, "titre">) => `Nouveau défi : « 
 /** Message de la notification de réussite (sans nombre). */
 export const texteReussiteDefi = (d: Pick<Defi, "titre">, sansChiffres: boolean) =>
   sansChiffres ? "Tu as relevé ton défi : je suis tellement fière de toi 🏆" : `Défi « ${d.titre} » relevé : je suis tellement fière de toi 🏆`;
+
+/** Un défi préparé à l'avance (data/defis-depart.json). */
+export type DefiDepart = Omit<Defi, "id" | "publie">;
+
+/**
+ * Les défis préparés, vérifiés avec les mêmes règles que le formulaire de la coach.
+ * Pour toutes les clientes en suivi et les abonnées ; les défis invalides ou en double sont ignorés.
+ */
+export function lireDefisDepart(fichier: unknown): DefiDepart[] {
+  const liste = (fichier as { defis?: unknown })?.defis;
+  if (!Array.isArray(liste)) return [];
+  const vus = new Set<string>();
+  return liste.flatMap((x) => {
+    const d = x as Record<string, unknown>;
+    const r = lireFormulaireDefi({
+      titre: String(d.titre ?? ""),
+      description: String(d.description ?? ""),
+      type: String(d.type ?? ""),
+      seuil: d.seuil == null ? "" : String(d.seuil),
+      objectif: String(d.objectif ?? ""),
+      debut: String(d.debut ?? ""),
+      fin: String(d.fin ?? ""),
+      audience: "toutes",
+      pour_abonnees: "on",
+    });
+    if (!r.valeurs || vus.has(r.valeurs.titre.toLowerCase())) return [];
+    vus.add(r.valeurs.titre.toLowerCase());
+    return [r.valeurs];
+  });
+}
+
+/** Les défis préparés encore à ajouter : pas déjà terminés, et pas déjà dans ses défis (même titre). */
+export function defisDepartAAjouter(depart: DefiDepart[], existants: { titre: string }[], aujourdhui: string): DefiDepart[] {
+  const titres = new Set(existants.map((e) => e.titre.trim().toLowerCase()));
+  return depart.filter((d) => d.fin >= aujourdhui && !titres.has(d.titre.toLowerCase()));
+}
+
+/** Le message affiché à la coach après l'ajout des défis préparés. */
+export function messageAjoutDefis(n: number, brouillon: boolean): string {
+  const plusieurs = n > 1;
+  return `${n} défi${plusieurs ? "s" : ""} ajouté${plusieurs ? "s" : ""} ✓ ${
+    brouillon
+      ? `${plusieurs ? "Ils sont" : "Il est"} en brouillon : relis-${plusieurs ? "les" : "le"}, puis « Publier ».`
+      : `${plusieurs ? "Chacun" : "Il"} apparaîtra chez tes clientes 2 semaines avant son début, et la notification de lancement partira le premier jour.`
+  }`;
+}

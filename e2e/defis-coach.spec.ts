@@ -37,3 +37,22 @@ test("défis du mois : la coach crée un défi avec l'aperçu de la règle, le p
   await expect(page.getByText(/Ce défi compte 31 jours : l’objectif ne peut pas être plus grand/)).toBeVisible();
   await page.screenshot({ path: "test-results/defis-coach.png", fullPage: true });
 });
+
+test("défis du mois : la coach ajoute d'un clic les défis préparés pour 2027, publiés", async ({ page }) => {
+  test.skip(new Date().toISOString().slice(0, 10) > "2027-12-31", "les défis préparés sont pour 2027");
+  await seConnecter(page, "coach@exemple.fr");
+  await page.goto("/coach/defis");
+  const carte = page.locator("div").filter({ has: page.getByRole("heading", { name: /défis? prêts? pour/ }) }).last();
+  await expect(carte.getByText("📒 Janvier, je prends soin de moi")).toBeVisible();
+  await expect(carte.getByText("2 séances par semaine, 4 semaines de suite")).toBeVisible();
+  await carte.screenshot({ path: "test-results/defis-depart-carte.png" });
+  await expect(carte.getByLabel("Les publier tout de suite")).toBeChecked();
+  await carte.getByRole("button", { name: /Ajouter les \d+ défis/ }).click();
+  await expect(page.getByText(/défis ajoutés ✓ Chacun apparaîtra chez tes clientes 2 semaines avant son début/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: /prêts? pour/ })).toHaveCount(0);
+  const janvier = page.getByRole("link", { name: /Janvier, je prends soin de moi/ });
+  await expect(janvier).toContainText("Ton journal rempli au moins 20 jours, du 1er au 31 janvier");
+  await expect(janvier).toContainText("Toutes les clientes en suivi + abonnées");
+  await expect(janvier).toContainText(/À venir|En cours/);
+});

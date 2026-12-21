@@ -1,7 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { lireFormulaireDefi } from "@/lib/defis";
+import { redirect } from "next/navigation";
+import { aujourdhuiParis } from "@/lib/bilan";
+import { defisDepartAAjouter, lireDefisDepart, lireFormulaireDefi } from "@/lib/defis";
+import depart from "../../../../data/defis-depart.json";
 import { SESSION_PERDUE, UUID, sessionCoach } from "../clientes/verification";
 
 export type EtatDefi = { erreur?: string; succes?: string; id?: string };
@@ -74,4 +77,24 @@ export async function supprimerDefi(id: string): Promise<EtatDefi> {
   if (error) return { erreur: erreurBase(error.code) };
   rafraichir();
   return { succes: "Défi supprimé." };
+}
+
+/** Ajoute les défis préparés (data/defis-depart.json) qui ne sont pas encore dans ses défis. */
+export async function importerDefisDepart(publier: boolean): Promise<EtatDefi> {
+  const session = await sessionCoach();
+  if (!session) return { erreur: SESSION_PERDUE };
+  const { supabase } = session;
+  const { data: existants, error: erreurLecture } = await supabase.from("defis").select("titre");
+  if (erreurLecture) return { erreur: erreurBase(erreurLecture.code) };
+  const nouveaux = defisDepartAAjouter(lireDefisDepart(depart), existants ?? [], aujourdhuiParis());
+  if (!nouveaux.length) return { succes: "Tous les défis préparés sont déjà dans tes défis." };
+  const lignes = nouveaux.map((d) => ({ ...d, publie: publier }));
+  let { error } = await supabase.from("defis").insert(lignes);
+  // Avant la mise à jour 0046, pas de colonne « pour_abonnees » : les défis sont alors pour les clientes en suivi.
+  if (error?.code === "PGRST204" || error?.code === "42703")
+    ({ error } = await supabase.from("defis").insert(lignes.map((l) => ({ ...l, pour_abonnees: undefined }))));
+  if (error) return { erreur: erreurBase(error.code) };
+  rafraichir();
+  // La carte d'ajout disparaît une fois tout ajouté : la confirmation s'affiche en haut de la page.
+  redirect(`/coach/defis?ajoutes=${nouveaux.length}${publier ? "" : "&brouillon=1"}`);
 }

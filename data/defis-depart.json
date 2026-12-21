@@ -1,0 +1,64 @@
+{
+  "defis": [
+    {
+      "titre": "Janvier, je prends soin de moi",
+      "description": "Pas de grandes résolutions qui s’essoufflent au bout de 15 jours : ce mois-ci, on commence l’année en douceur en remplissant ton journal. Quelques secondes par jour pour écouter ton corps, ton énergie, ton sommeil. C’est la base de tout 💛",
+      "type": "journal", "seuil": null, "objectif": 20, "debut": "2027-01-01", "fin": "2027-01-31"
+    },
+    {
+      "titre": "Février, je bois mon eau",
+      "description": "En hiver, on oublie souvent de boire. Pourtant l’eau joue sur ton énergie, ta digestion, ta peau et même tes fringales. Une gourde près de toi, un verre au réveil, un à chaque repas : tu vas voir, ça devient vite un réflexe 💧",
+      "type": "hydratation", "seuil": 1.5, "objectif": 18, "debut": "2027-02-01", "fin": "2027-02-28"
+    },
+    {
+      "titre": "Mars, on se remet en marche",
+      "description": "Les jours rallongent : c’est le moment de sortir marcher ! Une balade à la pause déjeuner, les escaliers plutôt que l’ascenseur, un appel téléphonique en marchant… Chaque pas compte, et ton moral te dira merci 👟",
+      "type": "pas", "seuil": 7000, "objectif": 20, "debut": "2027-03-01", "fin": "2027-03-31"
+    },
+    {
+      "titre": "Avril, mes 2 séances par semaine",
+      "description": "Deux séances par semaine, c’est réaliste, même avec un emploi du temps chargé. Ton programme, une séance express de 15 minutes, un cours à la salle : tout compte. L’important, c’est la régularité, pas la perfection 💪",
+      "type": "seances", "seuil": 2, "objectif": 4, "debut": "2027-04-01", "fin": "2027-04-30"
+    },
+    {
+      "titre": "Mai, je soigne mes nuits",
+      "description": "Le sommeil, c’est ton meilleur allié : il règle ta faim, ton humeur, ta récupération. Ce mois-ci, on vise 7 heures par nuit. Une heure de coucher régulière, moins d’écrans le soir, une chambre fraîche : on s’y met ensemble 😴",
+      "type": "sommeil", "seuil": 7, "objectif": 20, "debut": "2027-05-01", "fin": "2027-05-31"
+    },
+    {
+      "titre": "Juin, 8 000 pas au soleil",
+      "description": "Il fait beau, il fait jour tard : on en profite pour bouger dehors ! Une marche après le dîner, un trajet à pied, une balade le week-end. 8 000 pas, c’est à ta portée, et c’est tellement bon pour la tête ☀️",
+      "type": "pas", "seuil": 8000, "objectif": 20, "debut": "2027-06-01", "fin": "2027-06-30"
+    },
+    {
+      "titre": "Juillet, je m’hydrate malgré la chaleur",
+      "description": "Avec la chaleur, ton corps a besoin de plus d’eau. On vise 2 litres par jour : eau plate, pétillante, infusions glacées, eau aromatisée au citron et à la menthe… Tout compte, du moment que c’est sans sucre ajouté 🍋",
+      "type": "hydratation", "seuil": 2, "objectif": 20, "debut": "2027-07-01", "fin": "2027-07-31"
+    },
+    {
+      "titre": "Août, je bouge même en vacances",
+      "description": "Vacances ne veut pas dire tout arrêter : une séance express dans la chambre, une baignade, une rando, une balade à vélo. Deux fois par semaine, à ton rythme, juste pour garder le plaisir de bouger. Et le reste du temps, profite 🌴",
+      "type": "seances", "seuil": 2, "objectif": 3, "debut": "2027-08-01", "fin": "2027-08-31"
+    },
+    {
+      "titre": "Septembre, ma rentrée en douceur",
+      "description": "La rentrée, c’est souvent le rush. Ce mois-ci, on garde un petit moment pour toi chaque jour : ton journal. Comment tu dors, comment tu manges, comment tu te sens. Ça t’aide à reprendre ton rythme sans t’oublier 🍂",
+      "type": "journal", "seuil": null, "objectif": 20, "debut": "2027-09-01", "fin": "2027-09-30"
+    },
+    {
+      "titre": "Octobre, 3 séances par semaine",
+      "description": "Tu as pris l’habitude de bouger : on passe un cap ! Trois séances par semaine, longues ou express, à la salle ou chez toi. Ton corps devient plus fort, et toi, plus fière de toi chaque semaine 🔥",
+      "type": "seances", "seuil": 3, "objectif": 4, "debut": "2027-10-01", "fin": "2027-10-31"
+    },
+    {
+      "titre": "Novembre, cocooning et sommeil",
+      "description": "Les soirées sont longues : profites-en pour te coucher un peu plus tôt. Une tisane, un livre, une lumière douce, et au lit. 7 heures de sommeil par nuit, c’est ton cadeau à toi-même avant la fin de l’année 🕯️",
+      "type": "sommeil", "seuil": 7, "objectif": 20, "debut": "2027-11-01", "fin": "2027-11-30"
+    },
+    {
+      "titre": "Décembre, je bouge jusqu’aux fêtes",
+      "description": "On finit l’année en mouvement ! Les marchés de Noël, les courses de cadeaux à pied, une balade digestive après les repas de fête : 7 000 pas par jour, sans pression, juste pour te sentir bien jusqu’au réveillon 🎄",
+      "type": "pas", "seuil": 7000, "objectif": 18, "debut": "2027-12-01", "fin": "2027-12-31"
+    }
+  ]
+}

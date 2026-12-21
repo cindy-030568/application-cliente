@@ -1999,3 +1999,45 @@ Le 3 janvier, la carte disparaît toute seule ; elle revient le 20 décembre sui
 1. Avec ta cliente test (coachée) : la carte **Spécial fêtes** est en haut de l'accueil → touche-la.
 2. Ouvre **Le lendemain** dans les repères, coche une case du mini-défi, ferme l'appli et rouvre la page : la case est toujours cochée.
 3. Avec une abonnée test : **Spécial fêtes** → touche **Mousse chocolat-skyr & framboises** : la recette s'ouvre.
+
+## 12 défis du mois pour 2027 🎯
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+J'ai préparé un défi pour chaque mois de 2027, pour toutes tes clientes en suivi **et** tes abonnées. Jamais le poids : uniquement des habitudes.
+
+| Mois | Défi | Règle |
+|---|---|---|
+| Janvier | Janvier, je prends soin de moi | Journal rempli au moins 20 jours |
+| Février | Février, je bois mon eau | 1,5 L d'eau au moins 18 jours |
+| Mars | Mars, on se remet en marche | 7 000 pas au moins 20 jours |
+| Avril | Avril, mes 2 séances par semaine | 2 séances par semaine, 4 semaines de suite |
+| Mai | Mai, je soigne mes nuits | 7 h de sommeil au moins 20 nuits |
+| Juin | Juin, 8 000 pas au soleil | 8 000 pas au moins 20 jours |
+| Juillet | Juillet, je m'hydrate malgré la chaleur | 2 L d'eau au moins 20 jours |
+| Août | Août, je bouge même en vacances | 2 séances par semaine, au moins 3 semaines sur 4 |
+| Septembre | Septembre, ma rentrée en douceur | Journal rempli au moins 20 jours |
+| Octobre | Octobre, 3 séances par semaine | 3 séances par semaine, 4 semaines de suite |
+| Novembre | Novembre, cocooning et sommeil | 7 h de sommeil au moins 20 nuits |
+| Décembre | Décembre, je bouge jusqu'aux fêtes | 7 000 pas au moins 18 jours |
+
+Les séances comptent toutes : celles de son programme comme les séances express.
+
+### Les ajouter
+
+1. Menu **Défis du mois** : en haut, la carte **12 défis prêts pour 2027 🎯** les liste avec leur règle.
+2. Laisse cochée **Les publier tout de suite** (ou décoche-la pour les relire avant de les publier).
+3. **Ajouter les 12 défis**. Un message de confirmation s'affiche en haut de la page, et la carte disparaît.
+
+Ensuite, tout se fait tout seul :
+
+- chaque défi n'apparaît chez tes clientes que **2 semaines avant son début** (elles ne voient pas les 12 d'un coup) ;
+- la notification « Nouveau défi » part **le premier jour du mois**, à celles qui ont activé les notifications ;
+- tu peux modifier un défi (texte, règle, dates) ou le repasser en brouillon à tout moment, comme les autres.
+
+Un défi qui porte déjà le même titre dans tes défis n'est pas ajouté en double. Si tu as déjà créé ton propre défi pour janvier, les deux tourneront en même temps : supprime celui que tu ne veux pas.
+
+### Tester
+
+1. Après l'ajout, ouvre **Défis du mois** : « Janvier, je prends soin de moi » est marqué « À venir », pour « Toutes les clientes en suivi + abonnées ».
+2. Avec ta cliente test, sur l’accueil : le défi de janvier s’affiche déjà, comme « à venir » (il commence le 1er janvier).

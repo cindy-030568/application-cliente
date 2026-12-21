@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconePlus } from "@/components/icones";
-import { Etiquette, LienBouton, Message, Surtitre } from "@/components/ui";
+import { Carte, Etiquette, LienBouton, Message, Surtitre } from "@/components/ui";
 import { exigerCoach } from "@/lib/auth";
 import { aujourdhuiParis } from "@/lib/bilan";
-import { etatDefi, texteObjectif, textePeriode, typeDefi, type Defi } from "@/lib/defis";
+import { defisDepartAAjouter, etatDefi, lireDefisDepart, messageAjoutDefis, texteObjectif, textePeriode, typeDefi, type Defi } from "@/lib/defis";
+import depart from "../../../../data/defis-depart.json";
+import { ImportDefisDepart } from "./import-depart";
 import { compteursDefis, lireDefis } from "@/lib/defis-serveur";
 
 export const metadata: Metadata = { title: "Défis du mois" };
@@ -12,10 +14,14 @@ export const metadata: Metadata = { title: "Défis du mois" };
 const ORDRE = { en_cours: 0, a_venir: 1, termine: 2 } as const;
 
 /** Les défis du mois : en cours, à venir, brouillons et terminés. */
-export default async function PageDefis() {
+export default async function PageDefis({ searchParams }: { searchParams: Promise<{ ajoutes?: string; brouillon?: string }> }) {
   const { supabase } = await exigerCoach();
+  const sp = await searchParams;
+  const ajoutes = Number(sp.ajoutes);
   const auj = aujourdhuiParis();
   const [defis, compteurs] = await Promise.all([lireDefis(supabase), compteursDefis(supabase)]);
+  const aAjouter = defis === null ? [] : defisDepartAAjouter(lireDefisDepart(depart), defis, auj);
+  const annees = [...new Set(aAjouter.map((d) => d.debut.slice(0, 4)))].join(" et ");
   const tries = [...(defis ?? [])].sort((a, b) => ORDRE[etatDefi(a, auj)] - ORDRE[etatDefi(b, auj)] || b.debut.localeCompare(a.debut));
   return (
     <div className="flex max-w-4xl flex-col gap-6">
@@ -31,6 +37,30 @@ export default async function PageDefis() {
           <IconePlus className="size-5" /> Nouveau défi
         </LienBouton>
       </div>
+      {Number.isInteger(ajoutes) && ajoutes > 0 && <Message ton="succes">{messageAjoutDefis(ajoutes, sp.brouillon === "1")}</Message>}
+
+      {aAjouter.length > 0 && (
+        <Carte className="flex flex-col gap-3 ring-2 ring-accent/30">
+          <h2 className="font-titre text-lg font-bold">
+            {aAjouter.length} défi{aAjouter.length > 1 ? "s" : ""} prêt{aAjouter.length > 1 ? "s" : ""} pour {annees} 🎯
+          </h2>
+          <p className="text-[14px] text-texte-2">
+            Un défi par mois, pour toutes tes clientes en suivi et tes abonnées : journal, eau, pas, séances et sommeil, jamais le poids. Chacun reste modifiable après l’ajout.
+          </p>
+          <ul className="grid gap-1.5 text-[13.5px] sm:grid-cols-2">
+            {aAjouter.map((d) => (
+              <li key={d.titre} className="rounded-carte bg-creme px-3 py-2">
+                <span className="font-medium">
+                  {typeDefi(d.type).emoji} {d.titre}
+                </span>
+                <span className="block text-texte-2">{texteObjectif(d)}</span>
+              </li>
+            ))}
+          </ul>
+          <ImportDefisDepart nombre={aAjouter.length} />
+        </Carte>
+      )}
+
       {defis === null ? (
         <Message ton="info">Fais d’abord la mise à jour de la base : fichier 0042_defis.sql (voir le guide).</Message>
       ) : tries.length === 0 ? (

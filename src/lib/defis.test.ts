@@ -73,3 +73,39 @@ describe("défis du mois", () => {
     expect(texteReussiteDefi({ titre: "10 000 pas" }, true)).not.toMatch(/\d/);
   });
 });
+
+describe("défis préparés", () => {
+  it("les 12 défis 2027 sont valides, un par mois, sans chiffre de poids", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const { lireDefisDepart } = await import("./defis");
+    const fichier = JSON.parse(readFileSync(join(__dirname, "../../data/defis-depart.json"), "utf8"));
+    const defis = lireDefisDepart(fichier);
+    expect(defis).toHaveLength(12);
+    expect(defis.map((d) => d.debut.slice(0, 7))).toEqual(Array.from({ length: 12 }, (_, i) => `2027-${String(i + 1).padStart(2, "0")}`));
+    for (const d of defis) {
+      expect(d.audience).toBe("toutes");
+      expect(d.pour_abonnees).toBe(true);
+      expect(`${d.titre} ${d.description}`).not.toMatch(/\bkg\b|poids|calorie|régime/i);
+    }
+  });
+  it("ignore les défis invalides et en double", async () => {
+    const { lireDefisDepart } = await import("./defis");
+    const ok = { titre: "Test", type: "pas", seuil: 8000, objectif: 10, debut: "2027-01-01", fin: "2027-01-31" };
+    expect(lireDefisDepart({ defis: [ok, { ...ok, titre: "TEST" }, { ...ok, titre: "Trop", objectif: 40 }, { ...ok, titre: "" }] })).toHaveLength(1);
+    expect(lireDefisDepart(null)).toEqual([]);
+  });
+  it("à ajouter : ni déjà là (même titre), ni terminés", async () => {
+    const { defisDepartAAjouter, lireDefisDepart, messageAjoutDefis } = await import("./defis");
+    const d = lireDefisDepart({
+      defis: [
+        { titre: "Passé", type: "journal", objectif: 5, debut: "2026-11-01", fin: "2026-11-30" },
+        { titre: "Déjà là", type: "journal", objectif: 5, debut: "2027-01-01", fin: "2027-01-31" },
+        { titre: "Nouveau", type: "journal", objectif: 5, debut: "2027-02-01", fin: "2027-02-28" },
+      ],
+    });
+    expect(defisDepartAAjouter(d, [{ titre: " déjà là " }], "2026-12-21").map((x) => x.titre)).toEqual(["Nouveau"]);
+    expect(messageAjoutDefis(12, false)).toMatch(/^12 défis ajoutés ✓ Chacun apparaîtra/);
+    expect(messageAjoutDefis(1, true)).toBe("1 défi ajouté ✓ Il est en brouillon : relis-le, puis « Publier ».");
+  });
+});
