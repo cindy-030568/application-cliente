@@ -9523,6 +9523,4812 @@
    "astuce": null,
    "anciens_titres": [],
    "photo": "roules-de-jambon-chevre-frais-galettes-de-riz.webp"
+  },
+  {
+   "titre": "Porridge façon carrot cake",
+   "description": "Tout le goût du gâteau à la carotte, dans un bol chaud et rassasiant.",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps": 10,
+   "tags": [
+    "Sucré",
+    "Végétarien"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 45,
+     "min": 20,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "perso:Protéine en poudre (whey isolat), nature",
+     "role": "proteine",
+     "unite": "g",
+     "base": 20,
+     "min": 10,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 50,
+     "min": 50,
+     "max": 50,
+     "pas": 5,
+     "note": "râpée finement"
+    },
+    {
+     "a": "ciqual:15005",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13046",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11025",
+     "role": "fixe",
+     "unite": "g",
+     "base": 2,
+     "min": 2,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais chauffer les flocons, le lait et la carotte râpée 5 minutes en remuant.",
+    "Hors du feu, ajoute la protéine et la cannelle.",
+    "Parsème de noix concassées et de raisins secs."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "porridge-facon-carrot-cake.webp"
+  },
+  {
+   "titre": "Bircher muesli pomme & noisettes",
+   "description": "Le muesli suisse qui gonfle pendant la nuit : crémeux et plein d’énergie.",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps": 5,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 45,
+     "min": 20,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "perso:Skyr nature 0 %",
+     "role": "proteine",
+     "unite": "g",
+     "base": 150,
+     "min": 75,
+     "max": 300,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13039",
+     "role": "fruit",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 160,
+     "pas": 10,
+     "note": "râpée avec la peau"
+    },
+    {
+     "a": "ciqual:15004",
+     "role": "lipide",
+     "unite": "g",
+     "base": 12,
+     "min": 4,
+     "max": 30,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11025",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "La veille, mélange les flocons, le skyr, le lait et la pomme râpée.",
+    "Couvre et laisse une nuit au réfrigérateur.",
+    "Le matin, ajoute les noisettes concassées et la cannelle."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "bircher-muesli-pomme-noisettes.webp"
+  },
+  {
+   "titre": "Gaufres protéinées aux myrtilles",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 20,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 40,
+     "min": 15,
+     "max": 90,
+     "pas": 5,
+     "note": "mixés en farine"
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "perso:Protéine en poudre (whey isolat), nature",
+     "role": "proteine",
+     "unite": "g",
+     "base": 15,
+     "min": 8,
+     "max": 30,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 70,
+     "min": 70,
+     "max": 70,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11046",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13028",
+     "role": "fruit",
+     "unite": "g",
+     "base": 80,
+     "min": 40,
+     "max": 130,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:17130",
+     "role": "lipide",
+     "unite": "g",
+     "base": 3,
+     "min": 0,
+     "max": 8,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Mixe les flocons en farine, puis ajoute l’œuf, la protéine, le lait et la levure.",
+    "Huile légèrement le gaufrier bien chaud.",
+    "Verse la pâte et cuis 4 à 5 minutes, jusqu’à ce que les gaufres soient dorées.",
+    "Sers avec les myrtilles."
+   ],
+   "astuce": "Elles se congèlent très bien : un passage au grille-pain et c’est prêt.",
+   "anciens_titres": [],
+   "photo": "gaufres-proteinees-aux-myrtilles.webp"
+  },
+  {
+   "titre": "Wrap du matin œufs brouillés & avocat",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "dejeuner"
+   ],
+   "temps": 10,
+   "tags": [
+    "Salé",
+    "Végétarien",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:7815",
+     "role": "glucide",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 2,
+     "min": 1,
+     "max": 4,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:22001",
+     "role": "proteine",
+     "unite": "g",
+     "base": 40,
+     "min": 20,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13004",
+     "role": "lipide",
+     "unite": "g",
+     "base": 30,
+     "min": 0,
+     "max": 75,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20172",
+     "role": "fixe",
+     "unite": "g",
+     "base": 50,
+     "min": 50,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11003",
+     "role": "fixe",
+     "unite": "g",
+     "base": 2,
+     "min": 2,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Brouille les œufs et les blancs à feu doux, en remuant sans cesse.",
+    "Réchauffe la tortilla 20 secondes à la poêle.",
+    "Garnis d’avocat écrasé, d’œufs brouillés, de tomates cerises coupées et de ciboulette, puis roule."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "wrap-du-matin-oeufs-brouilles-avocat.webp"
+  },
+  {
+   "titre": "Chia pudding chocolat & banane",
+   "description": "Un pudding tout chocolat qui se prépare en 2 minutes la veille.",
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 5,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:15047",
+     "role": "lipide",
+     "unite": "g",
+     "base": 20,
+     "min": 5,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "perso:Skyr nature 0 %",
+     "role": "proteine",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:18100",
+     "role": "fixe",
+     "unite": "g",
+     "base": 6,
+     "min": 6,
+     "max": 6,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13005",
+     "role": "fruit",
+     "unite": "g",
+     "base": 80,
+     "min": 40,
+     "max": 130,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:31034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Mélange les graines de chia, le lait, le cacao et le sirop d’érable.",
+    "Laisse prendre au moins 2 heures (ou une nuit) au réfrigérateur.",
+    "Ajoute le skyr et la banane en rondelles au moment de servir."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "chia-pudding-chocolat-banane.webp"
+  },
+  {
+   "titre": "Toast œuf poché, épinards & parmesan",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 15,
+   "tags": [
+    "Salé",
+    "Végétarien"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:7110",
+     "role": "glucide",
+     "unite": "g",
+     "base": 60,
+     "min": 20,
+     "max": 130,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 2,
+     "min": 1,
+     "max": 4,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20059",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:12120",
+     "role": "lipide",
+     "unite": "g",
+     "base": 8,
+     "min": 2,
+     "max": 20,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11091",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais tomber les épinards 1 minute à la poêle.",
+    "Porte de l’eau à frémissement avec un trait de vinaigre, casse les œufs dedans et poche-les 3 minutes.",
+    "Pose les épinards et les œufs sur le pain grillé, puis râpe le parmesan par-dessus."
+   ],
+   "astuce": "Casse l’œuf dans une tasse avant de le glisser dans l’eau : il garde une jolie forme.",
+   "anciens_titres": [],
+   "photo": "toast-oeuf-poche-epinards-parmesan.webp"
+  },
+  {
+   "titre": "Smoothie fraise, banane & avoine",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 5,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "perso:Skyr nature 0 %",
+     "role": "proteine",
+     "unite": "g",
+     "base": 150,
+     "min": 75,
+     "max": 300,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13014",
+     "role": "fruit",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 160,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:13005",
+     "role": "fruit",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 100,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 30,
+     "min": 10,
+     "max": 65,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 120,
+     "min": 120,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Mets tous les ingrédients dans le blender.",
+    "Mixe jusqu’à obtenir une texture bien lisse.",
+    "Bois tout de suite, bien frais."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "smoothie-fraise-banane-avoine.webp"
+  },
+  {
+   "titre": "Bowl yaourt grec, poire rôtie & noix de pécan",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 15,
+   "tags": [
+    "Sucré",
+    "Végétarien"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:19860",
+     "role": "proteine",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 240,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "perso:Skyr nature 0 %",
+     "role": "proteine",
+     "unite": "g",
+     "base": 80,
+     "min": 40,
+     "max": 160,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13188",
+     "role": "fruit",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 190,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:15026",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 25,
+     "min": 10,
+     "max": 55,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11025",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:31008",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Coupe la poire en dés et fais-la dorer 5 minutes à la poêle avec la cannelle.",
+    "Mélange le yaourt grec et le skyr dans un bol.",
+    "Ajoute la poire tiède, les flocons, les noix de pécan concassées et le miel."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "bowl-yaourt-grec-poire-rotie-noix-de-pecan.webp"
+  },
+  {
+   "titre": "Clafoutis protéiné aux cerises",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 35,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:19644",
+     "role": "proteine",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 30,
+     "min": 10,
+     "max": 65,
+     "pas": 5,
+     "note": "mixés en farine"
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13008",
+     "role": "fruit",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 190,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:31034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 180 °C.",
+    "Fouette l’œuf, le fromage blanc, les flocons mixés, le lait et le sirop d’érable.",
+    "Répartis les cerises dans un petit plat, verse la pâte dessus.",
+    "Enfourne 25 à 30 minutes, jusqu’à ce que le clafoutis soit doré."
+   ],
+   "astuce": "Hors saison, les cerises surgelées fonctionnent très bien.",
+   "anciens_titres": [],
+   "photo": "clafoutis-proteine-aux-cerises.webp"
+  },
+  {
+   "titre": "Galettes de courgette, œuf au plat & salade",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 20,
+   "tags": [
+    "Salé",
+    "Végétarien"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:20020",
+     "role": "fixe",
+     "unite": "g",
+     "base": 120,
+     "min": 120,
+     "max": 120,
+     "pas": 5,
+     "note": "râpée et pressée"
+    },
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 35,
+     "min": 15,
+     "max": 75,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 2,
+     "min": 1,
+     "max": 4,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:12066",
+     "role": "lipide",
+     "unite": "g",
+     "base": 20,
+     "min": 5,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20217",
+     "role": "fixe",
+     "unite": "g",
+     "base": 30,
+     "min": 30,
+     "max": 30,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 4,
+     "min": 0,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Râpe la courgette et presse-la dans un torchon pour enlever l’eau.",
+    "Mélange-la avec les flocons, 1 œuf et la feta émiettée.",
+    "Forme deux galettes et dore-les 4 minutes par face dans l’huile.",
+    "Cuis le second œuf au plat et sers avec la roquette."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "galettes-de-courgette-oeuf-au-plat-salade.webp"
+  },
+  {
+   "titre": "Porridge salé, épinards, œuf & parmesan",
+   "description": "Le porridge version salée : réconfortant et très rassasiant.",
+   "repas": [
+    "petit_dejeuner",
+    "diner"
+   ],
+   "temps": 15,
+   "tags": [
+    "Salé",
+    "Végétarien"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 45,
+     "min": 20,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:25948",
+     "role": "fixe",
+     "unite": "g",
+     "base": 200,
+     "min": 200,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20059",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:22001",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:12120",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire les flocons dans le bouillon 5 minutes, en remuant.",
+    "Ajoute les épinards et les blancs d’œufs, mélange jusqu’à ce qu’ils prennent.",
+    "Fais cuire l’œuf mollet (6 minutes dans l’eau bouillante), écale-le.",
+    "Sers le porridge avec l’œuf coupé en deux et le parmesan."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "porridge-sale-epinards-oeuf-parmesan.webp"
+  },
+  {
+   "titre": "Pancakes au fromage blanc & framboises",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 15,
+   "tags": [
+    "Sucré",
+    "Végétarien"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:19644",
+     "role": "proteine",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 40,
+     "min": 15,
+     "max": 90,
+     "pas": 5,
+     "note": "mixés en farine"
+    },
+    {
+     "a": "ciqual:11046",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13015",
+     "role": "fruit",
+     "unite": "g",
+     "base": 80,
+     "min": 40,
+     "max": 130,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:17130",
+     "role": "lipide",
+     "unite": "g",
+     "base": 3,
+     "min": 0,
+     "max": 8,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:31008",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Mélange le fromage blanc, l’œuf, les flocons mixés et la levure.",
+    "Huile légèrement une poêle chaude et verse de petites louches de pâte.",
+    "Cuis 2 minutes par face.",
+    "Sers avec les framboises et un filet de miel."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "pancakes-au-fromage-blanc-framboises.webp"
+  },
+  {
+   "titre": "Overnight oats mangue & coco",
+   "description": "Un petit air de vacances dès le réveil.",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps": 5,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 45,
+     "min": 20,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "perso:Skyr nature 0 %",
+     "role": "proteine",
+     "unite": "g",
+     "base": 150,
+     "min": 75,
+     "max": 300,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:18041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 30,
+     "min": 30,
+     "max": 30,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13025",
+     "role": "fruit",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 160,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:15007",
+     "role": "lipide",
+     "unite": "g",
+     "base": 5,
+     "min": 2,
+     "max": 12,
+     "pas": 1,
+     "note": "râpée"
+    }
+   ],
+   "etapes": [
+    "Dans un bocal, mélange les flocons, le skyr, le lait de coco et le lait.",
+    "Laisse une nuit au réfrigérateur.",
+    "Le matin, ajoute la mangue en dés et la noix de coco râpée."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "overnight-oats-mangue-coco.webp"
+  },
+  {
+   "titre": "Tartine houmous, œuf dur & radis",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 10,
+   "tags": [
+    "Salé",
+    "Végétarien",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:7125",
+     "role": "glucide",
+     "unite": "g",
+     "base": 60,
+     "min": 20,
+     "max": 130,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:20532",
+     "role": "proteine",
+     "unite": "g",
+     "base": 40,
+     "min": 20,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:15203",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20045",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11042",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Écrase les pois chiches avec le tahin, le jus de citron, le cumin et un peu d’eau : c’est ton houmous express.",
+    "Fais cuire l’œuf 9 minutes, écale-le et coupe-le en rondelles.",
+    "Tartine le pain de houmous, ajoute l’œuf et les radis en fines lamelles."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "tartine-houmous-oeuf-dur-radis.webp"
+  },
+  {
+   "titre": "Riz au lait protéiné & mangue",
+   "description": null,
+   "repas": [
+    "petit_dejeuner",
+    "collation"
+   ],
+   "temps": 30,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9100",
+     "role": "glucide",
+     "unite": "g",
+     "base": 35,
+     "min": 15,
+     "max": 75,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 200,
+     "min": 200,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "perso:Protéine en poudre (whey isolat), nature",
+     "role": "proteine",
+     "unite": "g",
+     "base": 20,
+     "min": 10,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13025",
+     "role": "fruit",
+     "unite": "g",
+     "base": 80,
+     "min": 40,
+     "max": 130,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:11025",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:31034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire le riz dans le lait à feu très doux 25 minutes, en remuant souvent.",
+    "Hors du feu, ajoute la protéine, la cannelle et le sirop d’érable.",
+    "Sers tiède ou froid, avec la mangue en dés."
+   ],
+   "astuce": "Prépare-en pour 3 jours : il se garde très bien au frais.",
+   "anciens_titres": [],
+   "photo": "riz-au-lait-proteine-mangue.webp"
+  },
+  {
+   "titre": "Salade César au poulet, version légère",
+   "description": "Toute la gourmandise de la César, avec une sauce au yaourt.",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 20,
+   "tags": [
+    "Salé"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36017",
+     "role": "proteine",
+     "unite": "g",
+     "base": 130,
+     "min": 65,
+     "max": 260,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20171",
+     "role": "fixe",
+     "unite": "g",
+     "base": 120,
+     "min": 120,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:7110",
+     "role": "glucide",
+     "unite": "g",
+     "base": 40,
+     "min": 20,
+     "max": 90,
+     "pas": 10,
+     "note": "en croûtons"
+    },
+    {
+     "a": "ciqual:12120",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:19860",
+     "role": "proteine",
+     "unite": "g",
+     "base": 40,
+     "min": 20,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11013",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11000",
+     "role": "fixe",
+     "unite": "g",
+     "base": 2,
+     "min": 2,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 4,
+     "min": 0,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais dorer le poulet 6 à 8 minutes par face, puis coupe-le en lamelles.",
+    "Fais griller le pain en dés à la poêle : ce sont tes croûtons.",
+    "Mélange le yaourt grec, la moutarde, le citron, l’ail râpé et l’huile : c’est la sauce.",
+    "Mélange la romaine, le poulet, les croûtons et la sauce, puis ajoute des copeaux de parmesan."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "salade-cesar-au-poulet-version-legere.webp"
+  },
+  {
+   "titre": "Saumon teriyaki, riz & brocolis",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 25,
+   "tags": [
+    "Salé"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:26036",
+     "role": "proteine",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 240,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9100",
+     "role": "glucide",
+     "unite": "g",
+     "base": 60,
+     "min": 25,
+     "max": 130,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20057",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11104",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:31008",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11074",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:15010",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire le riz.",
+    "Mélange la sauce soja, le miel et le gingembre râpé.",
+    "Fais dorer le saumon 3 minutes par face, verse la sauce et laisse caraméliser 1 minute.",
+    "Cuis les brocolis à la vapeur 6 minutes et sers le tout parsemé de sésame."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "saumon-teriyaki-riz-brocolis.webp"
+  },
+  {
+   "titre": "Poulet basquaise & riz",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 35,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36017",
+     "role": "proteine",
+     "unite": "g",
+     "base": 130,
+     "min": 65,
+     "max": 260,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9100",
+     "role": "glucide",
+     "unite": "g",
+     "base": 60,
+     "min": 25,
+     "max": 130,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20087",
+     "role": "fixe",
+     "unite": "g",
+     "base": 120,
+     "min": 120,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20169",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11000",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11049",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 5,
+     "min": 0,
+     "max": 12,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais dorer le poulet en morceaux dans l’huile, puis réserve.",
+    "Fais revenir l’oignon, l’ail et les poivrons en lanières 5 minutes.",
+    "Ajoute la pulpe de tomate, le paprika et le poulet : laisse mijoter 20 minutes.",
+    "Sers avec le riz."
+   ],
+   "astuce": "Encore meilleur réchauffé le lendemain.",
+   "anciens_titres": [],
+   "photo": "poulet-basquaise-riz.webp"
+  },
+  {
+   "titre": "Blanquette de poulet légère & riz",
+   "description": "Le plat de famille réconfortant, en version plus légère.",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 35,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36017",
+     "role": "proteine",
+     "unite": "g",
+     "base": 130,
+     "min": 65,
+     "max": 260,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9100",
+     "role": "glucide",
+     "unite": "g",
+     "base": 60,
+     "min": 25,
+     "max": 130,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20056",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:25947",
+     "role": "fixe",
+     "unite": "g",
+     "base": 200,
+     "min": 200,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19436",
+     "role": "lipide",
+     "unite": "g",
+     "base": 25,
+     "min": 10,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9510",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11070",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire le poulet en cubes, les carottes en rondelles et le thym dans le bouillon 20 minutes.",
+    "Ajoute les champignons émincés et poursuis 5 minutes.",
+    "Délaye la fécule dans la crème, verse dans la casserole et laisse épaissir 2 minutes en remuant.",
+    "Ajoute le jus de citron et sers avec le riz."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "blanquette-de-poulet-legere-riz.webp"
+  },
+  {
+   "titre": "Dahl de lentilles vertes, épinards & riz basmati",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 35,
+   "tags": [
+    "Salé",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:20585",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9119",
+     "role": "glucide",
+     "unite": "g",
+     "base": 40,
+     "min": 15,
+     "max": 90,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20059",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20169",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:18041",
+     "role": "lipide",
+     "unite": "g",
+     "base": 30,
+     "min": 10,
+     "max": 75,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11005",
+     "role": "fixe",
+     "unite": "g",
+     "base": 2,
+     "min": 2,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11089",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11074",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:19860",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais revenir l’oignon et le gingembre, ajoute le curry et le curcuma.",
+    "Ajoute les lentilles, la pulpe de tomate et 3 fois leur volume d’eau : laisse cuire 25 minutes.",
+    "Ajoute le lait de coco et les épinards en fin de cuisson.",
+    "Sers avec le riz basmati et une cuillère de yaourt grec."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "dahl-de-lentilles-vertes-epinards-riz-basmati.webp"
+  },
+  {
+   "titre": "Pad thaï au poulet",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 25,
+   "tags": [
+    "Salé"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36017",
+     "role": "proteine",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 240,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9901",
+     "role": "glucide",
+     "unite": "g",
+     "base": 150,
+     "min": 60,
+     "max": 330,
+     "pas": 5,
+     "note": "poids cuit"
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20183",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 50,
+     "min": 50,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:15053",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11104",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:2030",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11094",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17130",
+     "role": "lipide",
+     "unite": "g",
+     "base": 4,
+     "min": 0,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais sauter le poulet en lamelles dans l’huile 5 minutes.",
+    "Pousse-le sur le côté et brouille l’œuf dans le wok.",
+    "Ajoute les nouilles, la carotte râpée, les pousses de soja et la sauce soja : mélange 2 minutes.",
+    "Sers avec les cacahuètes concassées, la coriandre et le citron vert."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": "pad-thai-au-poulet.webp"
+  },
+  {
+   "titre": "Brandade légère de cabillaud",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 35,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:26043",
+     "role": "proteine",
+     "unite": "g",
+     "base": 140,
+     "min": 70,
+     "max": 280,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:4008",
+     "role": "glucide",
+     "unite": "g",
+     "base": 180,
+     "min": 70,
+     "max": 395,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11000",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 6,
+     "min": 0,
+     "max": 15,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11014",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20031",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire les pommes de terre à l’eau 20 minutes.",
+    "Poche le cabillaud 8 minutes dans le lait frémissant avec l’ail.",
+    "Écrase les pommes de terre avec le poisson effeuillé, un peu de lait de cuisson et l’huile d’olive.",
+    "Parsème de persil et sers avec la salade."
+   ],
+   "astuce": "Gratine-la 10 minutes au four pour une version encore plus gourmande.",
+   "anciens_titres": [],
+   "photo": "brandade-legere-de-cabillaud.webp"
+  },
+  {
+   "titre": "Burger de poulet, pain complet & salade de chou",
+   "description": "Un vrai burger maison, gourmand et équilibré.",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 25,
+   "tags": [
+    "Salé"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36017",
+     "role": "proteine",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 240,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:7262",
+     "role": "glucide",
+     "unite": "g",
+     "base": 70,
+     "min": 30,
+     "max": 150,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:20047",
+     "role": "fixe",
+     "unite": "g",
+     "base": 50,
+     "min": 50,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20031",
+     "role": "fixe",
+     "unite": "g",
+     "base": 20,
+     "min": 20,
+     "max": 20,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20116",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19860",
+     "role": "proteine",
+     "unite": "g",
+     "base": 40,
+     "min": 20,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11013",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:12726",
+     "role": "lipide",
+     "unite": "g",
+     "base": 15,
+     "min": 4,
+     "max": 38,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Aplatis le filet de poulet et fais-le dorer 5 minutes par face.",
+    "Mélange le chou et la carotte râpés avec le yaourt grec et la moutarde : c’est ta salade de chou.",
+    "Fais griller le pain, garnis de salade, poulet, cheddar et tomate.",
+    "Sers avec la salade de chou."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Pâtes aux crevettes, ail & citron",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 20,
+   "tags": [
+    "Salé",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:10021",
+     "role": "proteine",
+     "unite": "g",
+     "base": 130,
+     "min": 65,
+     "max": 260,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9810",
+     "role": "glucide",
+     "unite": "g",
+     "base": 70,
+     "min": 30,
+     "max": 155,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20020",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11000",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 6,
+     "min": 0,
+     "max": 15,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11014",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire les pâtes.",
+    "Fais revenir l’ail et la courgette en dés dans l’huile 4 minutes.",
+    "Ajoute les crevettes et cuis 3 minutes, jusqu’à ce qu’elles soient roses.",
+    "Mélange avec les pâtes, le jus et le zeste de citron, puis le persil."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Lasagnes ricotta & épinards",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 50,
+   "tags": [
+    "Salé",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9810",
+     "role": "glucide",
+     "unite": "g",
+     "base": 60,
+     "min": 25,
+     "max": 130,
+     "pas": 5,
+     "note": "feuilles de lasagnes"
+    },
+    {
+     "a": "ciqual:19585",
+     "role": "lipide",
+     "unite": "g",
+     "base": 50,
+     "min": 15,
+     "max": 125,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19644",
+     "role": "proteine",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20059",
+     "role": "fixe",
+     "unite": "g",
+     "base": 120,
+     "min": 120,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20169",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19590",
+     "role": "lipide",
+     "unite": "g",
+     "base": 30,
+     "min": 10,
+     "max": 75,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11048",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 180 °C. Fais tomber les épinards 2 minutes.",
+    "Mélange la ricotta, le fromage blanc, l’œuf, les épinards et la muscade.",
+    "Alterne dans un plat : sauce tomate, feuilles de lasagnes, mélange aux épinards. Termine par la tomate et la mozzarella.",
+    "Enfourne 35 minutes."
+   ],
+   "astuce": "Prépare le plat entier le dimanche : il se garde 3 jours et se congèle.",
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Couscous de poulet aux légumes",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 40,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36017",
+     "role": "proteine",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 240,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9610",
+     "role": "glucide",
+     "unite": "g",
+     "base": 55,
+     "min": 20,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20532",
+     "role": "proteine",
+     "unite": "g",
+     "base": 40,
+     "min": 20,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20020",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20169",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 30,
+     "min": 30,
+     "max": 30,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11042",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:25947",
+     "role": "fixe",
+     "unite": "g",
+     "base": 250,
+     "min": 250,
+     "max": 250,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 4,
+     "min": 0,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais dorer le poulet et l’oignon dans l’huile.",
+    "Ajoute les carottes, la courgette, la pulpe de tomate, le cumin et le bouillon : laisse mijoter 25 minutes.",
+    "Ajoute les pois chiches 5 minutes avant la fin.",
+    "Verse de l’eau bouillante sur la semoule, couvre 5 minutes, égraine et sers avec le bouillon et les légumes."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Fajitas de bœuf & poivrons",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 20,
+   "tags": [
+    "Salé",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:6250",
+     "role": "proteine",
+     "unite": "g",
+     "base": 110,
+     "min": 55,
+     "max": 220,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:7815",
+     "role": "glucide",
+     "unite": "unite",
+     "base": 2,
+     "min": 1,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20087",
+     "role": "fixe",
+     "unite": "g",
+     "base": 120,
+     "min": 120,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20238",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19860",
+     "role": "proteine",
+     "unite": "g",
+     "base": 40,
+     "min": 20,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13004",
+     "role": "lipide",
+     "unite": "g",
+     "base": 25,
+     "min": 0,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11049",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11042",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:2030",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais revenir l’oignon rouge et les poivrons en lanières 5 minutes.",
+    "Ajoute le bœuf, le paprika et le cumin, et cuis 5 minutes en émiettant.",
+    "Réchauffe les tortillas.",
+    "Garnis de bœuf aux poivrons, d’avocat écrasé au citron vert et d’une cuillère de yaourt grec."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Salade grecque au poulet & boulgour",
+   "description": "Le soleil de la Grèce dans ta lunch box.",
+   "repas": [
+    "dejeuner"
+   ],
+   "temps": 20,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36017",
+     "role": "proteine",
+     "unite": "g",
+     "base": 110,
+     "min": 55,
+     "max": 220,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9690",
+     "role": "glucide",
+     "unite": "g",
+     "base": 50,
+     "min": 20,
+     "max": 110,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20019",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20047",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20238",
+     "role": "fixe",
+     "unite": "g",
+     "base": 20,
+     "min": 20,
+     "max": 20,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:12066",
+     "role": "lipide",
+     "unite": "g",
+     "base": 25,
+     "min": 10,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13186",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11035",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 4,
+     "min": 0,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire le boulgour et le poulet, puis laisse refroidir.",
+    "Coupe le concombre, la tomate et l’oignon rouge en dés.",
+    "Mélange tout avec la feta émiettée, les olives, l’origan, le citron et l’huile."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Velouté de lentilles corail & carotte, tartine au fromage",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 30,
+   "tags": [
+    "Salé",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:20535",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:25948",
+     "role": "fixe",
+     "unite": "g",
+     "base": 350,
+     "min": 350,
+     "max": 350,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11042",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:7110",
+     "role": "glucide",
+     "unite": "g",
+     "base": 40,
+     "min": 20,
+     "max": 90,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:12118",
+     "role": "lipide",
+     "unite": "g",
+     "base": 20,
+     "min": 5,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19860",
+     "role": "proteine",
+     "unite": "g",
+     "base": 50,
+     "min": 25,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais revenir l’oignon, ajoute les carottes en rondelles, les lentilles, le cumin et le bouillon.",
+    "Laisse cuire 20 minutes, puis mixe.",
+    "Fais gratiner le pain avec l’emmental.",
+    "Sers le velouté avec une cuillère de yaourt grec et la tartine."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Gratin de pâtes au thon & brocolis",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 35,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:26039",
+     "role": "proteine",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9810",
+     "role": "glucide",
+     "unite": "g",
+     "base": 65,
+     "min": 25,
+     "max": 145,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20057",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9510",
+     "role": "fixe",
+     "unite": "g",
+     "base": 6,
+     "min": 6,
+     "max": 6,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:12118",
+     "role": "lipide",
+     "unite": "g",
+     "base": 20,
+     "min": 5,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11048",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 200 °C. Fais cuire les pâtes et les brocolis ensemble 8 minutes.",
+    "Fais épaissir le lait avec la fécule et la muscade à feu doux.",
+    "Mélange les pâtes, les brocolis, le thon émietté et la sauce dans un plat.",
+    "Parsème d’emmental et gratine 15 minutes."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Bœuf mijoté aux carottes & pommes vapeur",
+   "description": "Le plat du dimanche qui mijote tout seul.",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 120,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:6231",
+     "role": "proteine",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 240,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:4008",
+     "role": "glucide",
+     "unite": "g",
+     "base": 180,
+     "min": 70,
+     "max": 395,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20056",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20068",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:25948",
+     "role": "fixe",
+     "unite": "g",
+     "base": 250,
+     "min": 250,
+     "max": 250,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11070",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 4,
+     "min": 0,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais dorer la viande en cubes dans l’huile, ajoute l’oignon.",
+    "Ajoute les carottes, le concentré de tomate, le thym et le bouillon.",
+    "Couvre et laisse mijoter 1 h 30 à feu doux (ajoute les champignons 20 minutes avant la fin).",
+    "Sers avec les pommes de terre vapeur."
+   ],
+   "astuce": "À l’autocuiseur, 40 minutes suffisent.",
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Cabillaud sauce vierge & quinoa",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 25,
+   "tags": [
+    "Salé"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:26043",
+     "role": "proteine",
+     "unite": "g",
+     "base": 150,
+     "min": 75,
+     "max": 300,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9340",
+     "role": "glucide",
+     "unite": "g",
+     "base": 55,
+     "min": 20,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20047",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11040",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11033",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 8,
+     "min": 0,
+     "max": 20,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20061",
+     "role": "fixe",
+     "unite": "g",
+     "base": 120,
+     "min": 120,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire le quinoa et les haricots verts.",
+    "Coupe la tomate en petits dés, mélange avec les câpres, le basilic, le citron et l’huile : c’est la sauce vierge.",
+    "Fais cuire le cabillaud 4 minutes par face à la poêle.",
+    "Sers le poisson nappé de sauce vierge, avec le quinoa et les haricots verts."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Bowl thon, riz, concombre & sésame",
+   "description": null,
+   "repas": [
+    "dejeuner"
+   ],
+   "temps": 15,
+   "tags": [
+    "Salé",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:26039",
+     "role": "proteine",
+     "unite": "g",
+     "base": 110,
+     "min": 55,
+     "max": 220,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9100",
+     "role": "glucide",
+     "unite": "g",
+     "base": 60,
+     "min": 25,
+     "max": 130,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20019",
+     "role": "fixe",
+     "unite": "g",
+     "base": 100,
+     "min": 100,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13004",
+     "role": "lipide",
+     "unite": "g",
+     "base": 30,
+     "min": 0,
+     "max": 75,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11104",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:15010",
+     "role": "fixe",
+     "unite": "g",
+     "base": 4,
+     "min": 4,
+     "max": 4,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:2030",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire le riz et laisse-le tiédir.",
+    "Coupe le concombre et l’avocat, râpe la carotte.",
+    "Dispose le riz, le thon et les légumes dans un bol.",
+    "Arrose de sauce soja et de citron vert, puis parsème de sésame."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Quesadillas poulet & haricots rouges",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 20,
+   "tags": [
+    "Salé"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36017",
+     "role": "proteine",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:7815",
+     "role": "glucide",
+     "unite": "unite",
+     "base": 2,
+     "min": 1,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20524",
+     "role": "proteine",
+     "unite": "g",
+     "base": 50,
+     "min": 25,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20087",
+     "role": "fixe",
+     "unite": "g",
+     "base": 60,
+     "min": 60,
+     "max": 60,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20066",
+     "role": "fixe",
+     "unite": "g",
+     "base": 30,
+     "min": 30,
+     "max": 30,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:12726",
+     "role": "lipide",
+     "unite": "g",
+     "base": 20,
+     "min": 5,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11042",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20031",
+     "role": "fixe",
+     "unite": "g",
+     "base": 50,
+     "min": 50,
+     "max": 50,
+     "pas": 5,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais revenir le poulet en petits dés avec le poivron et le cumin.",
+    "Ajoute les haricots rouges et le maïs, écrase légèrement.",
+    "Garnis une moitié de chaque tortilla, ajoute le cheddar et replie.",
+    "Dore 2 minutes par face à la poêle et sers avec la salade."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Moussaka légère",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 60,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:6250",
+     "role": "proteine",
+     "unite": "g",
+     "base": 110,
+     "min": 55,
+     "max": 220,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20053",
+     "role": "fixe",
+     "unite": "g",
+     "base": 200,
+     "min": 200,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:4008",
+     "role": "glucide",
+     "unite": "g",
+     "base": 120,
+     "min": 50,
+     "max": 265,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20169",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11025",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:19860",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:12120",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 200 °C. Fais rôtir les aubergines et les pommes de terre en tranches 20 minutes.",
+    "Fais revenir l’oignon et le bœuf, ajoute la tomate et la cannelle : 10 minutes.",
+    "Alterne pommes de terre, aubergines et viande dans un plat.",
+    "Couvre du yaourt battu avec l’œuf et le parmesan, puis enfourne 25 minutes."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Poulet rôti au citron, pommes de terre & carottes",
+   "description": "Le poulet du dimanche, tout en un seul plat.",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 50,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36024",
+     "role": "proteine",
+     "unite": "g",
+     "base": 150,
+     "min": 75,
+     "max": 300,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:4008",
+     "role": "glucide",
+     "unite": "g",
+     "base": 180,
+     "min": 70,
+     "max": 395,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 120,
+     "min": 120,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 15,
+     "min": 15,
+     "max": 15,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11000",
+     "role": "fixe",
+     "unite": "g",
+     "base": 4,
+     "min": 4,
+     "max": 4,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11068",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 6,
+     "min": 0,
+     "max": 15,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 200 °C.",
+    "Mets les cuisses de poulet, les pommes de terre et les carottes en morceaux dans un plat.",
+    "Arrose d’huile et de jus de citron, ajoute l’ail en chemise et le romarin.",
+    "Enfourne 40 à 45 minutes, en retournant à mi-cuisson."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Saumon au sésame, nouilles & pak choï",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 20,
+   "tags": [
+    "Salé",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:26036",
+     "role": "proteine",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 240,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9863",
+     "role": "glucide",
+     "unite": "g",
+     "base": 55,
+     "min": 20,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20167",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11104",
+     "role": "fixe",
+     "unite": "g",
+     "base": 10,
+     "min": 10,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11074",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:15010",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17400",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire les nouilles.",
+    "Roule le saumon dans le sésame et dore-le 3 minutes par face.",
+    "Fais sauter le pak choï coupé en deux avec le gingembre 3 minutes.",
+    "Mélange les nouilles avec la sauce soja et l’huile de sésame, puis sers avec le saumon et le pak choï."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Polenta crémeuse, champignons & œuf poché",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 25,
+   "tags": [
+    "Salé",
+    "Végétarien"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9614",
+     "role": "glucide",
+     "unite": "g",
+     "base": 50,
+     "min": 20,
+     "max": 110,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:25948",
+     "role": "fixe",
+     "unite": "g",
+     "base": 250,
+     "min": 250,
+     "max": 250,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:12120",
+     "role": "lipide",
+     "unite": "g",
+     "base": 12,
+     "min": 4,
+     "max": 30,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20056",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20097",
+     "role": "fixe",
+     "unite": "g",
+     "base": 20,
+     "min": 20,
+     "max": 20,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 2,
+     "min": 1,
+     "max": 4,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:19644",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11070",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Verse la polenta en pluie dans le bouillon frémissant et remue 5 minutes, jusqu’à ce qu’elle soit crémeuse.",
+    "Hors du feu, ajoute le fromage blanc et le parmesan.",
+    "Fais sauter les champignons et l’échalote avec le thym.",
+    "Poche les œufs 3 minutes et sers-les sur la polenta, avec les champignons."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Chili de dinde & patate douce",
+   "description": null,
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps": 40,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:36304",
+     "role": "proteine",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 240,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:4101",
+     "role": "glucide",
+     "unite": "g",
+     "base": 150,
+     "min": 60,
+     "max": 330,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20524",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20169",
+     "role": "fixe",
+     "unite": "g",
+     "base": 150,
+     "min": 150,
+     "max": 150,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20087",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11042",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11049",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 4,
+     "min": 0,
+     "max": 10,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais revenir l’oignon et la dinde en petits dés dans l’huile.",
+    "Ajoute la patate douce en cubes, le poivron, les épices et la pulpe de tomate.",
+    "Laisse mijoter 25 minutes à couvert.",
+    "Ajoute les haricots rouges 5 minutes avant la fin."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Sardines, salade de lentilles & œuf mollet",
+   "description": "Un plein d’oméga-3 et de fer, dans une salade toute simple.",
+   "repas": [
+    "dejeuner"
+   ],
+   "temps": 25,
+   "tags": [
+    "Salé",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:26231",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20585",
+     "role": "proteine",
+     "unite": "g",
+     "base": 50,
+     "min": 25,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20238",
+     "role": "fixe",
+     "unite": "g",
+     "base": 20,
+     "min": 20,
+     "max": 20,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20172",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11013",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11091",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11014",
+     "role": "fixe",
+     "unite": "g",
+     "base": 3,
+     "min": 3,
+     "max": 3,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:17270",
+     "role": "lipide",
+     "unite": "g",
+     "base": 3,
+     "min": 0,
+     "max": 8,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire les lentilles 25 minutes et laisse-les tiédir.",
+    "Fais cuire l’œuf mollet 6 minutes.",
+    "Mélange la moutarde, le vinaigre et l’huile, puis les lentilles, l’oignon rouge, les tomates cerises et le persil.",
+    "Ajoute les sardines et l’œuf coupé en deux."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Bouchées coco, amande & citron",
+   "description": null,
+   "repas": [
+    "collation"
+   ],
+   "temps": 15,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 20,
+     "min": 10,
+     "max": 45,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "perso:Protéine en poudre (whey isolat), nature",
+     "role": "proteine",
+     "unite": "g",
+     "base": 15,
+     "min": 8,
+     "max": 30,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:15000",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:15007",
+     "role": "lipide",
+     "unite": "g",
+     "base": 5,
+     "min": 2,
+     "max": 12,
+     "pas": 1,
+     "note": "râpée"
+    },
+    {
+     "a": "ciqual:13011",
+     "role": "fixe",
+     "unite": "g",
+     "base": 15,
+     "min": 15,
+     "max": 15,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Mixe les flocons, les amandes et les dattes.",
+    "Ajoute la protéine, le zeste et le jus de citron, et un peu d’eau si besoin.",
+    "Forme des petites boules et roule-les dans la noix de coco râpée.",
+    "Laisse prendre 30 minutes au frais."
+   ],
+   "astuce": "Elles se gardent une semaine dans une boîte au réfrigérateur.",
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Yaourt glacé express aux fruits rouges",
+   "description": "Une glace minute, sans sorbetière.",
+   "repas": [
+    "collation"
+   ],
+   "temps": 5,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "perso:Skyr nature 0 %",
+     "role": "proteine",
+     "unite": "g",
+     "base": 150,
+     "min": 75,
+     "max": 300,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13997",
+     "role": "fruit",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 190,
+     "pas": 10,
+     "note": "surgelés"
+    },
+    {
+     "a": "ciqual:31008",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Mets les fruits rouges surgelés, le skyr et le miel dans le blender.",
+    "Mixe quelques secondes : la texture devient glacée.",
+    "Déguste tout de suite."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Galettes de riz, beurre de cacahuète & banane",
+   "description": null,
+   "repas": [
+    "collation"
+   ],
+   "temps": 5,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:7352",
+     "role": "glucide",
+     "unite": "unite",
+     "base": 2,
+     "min": 1,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:15202",
+     "role": "lipide",
+     "unite": "g",
+     "base": 10,
+     "min": 3,
+     "max": 25,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13005",
+     "role": "fruit",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 100,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "perso:Skyr nature 0 %",
+     "role": "proteine",
+     "unite": "g",
+     "base": 100,
+     "min": 50,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11025",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Tartine les galettes de beurre de cacahuète.",
+    "Ajoute les rondelles de banane et une pincée de cannelle.",
+    "Sers avec le skyr à côté."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Œufs durs, crudités & dip au fromage blanc",
+   "description": null,
+   "repas": [
+    "collation"
+   ],
+   "temps": 15,
+   "tags": [
+    "Salé",
+    "Végétarien"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 2,
+     "min": 1,
+     "max": 4,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:19644",
+     "role": "proteine",
+     "unite": "g",
+     "base": 80,
+     "min": 40,
+     "max": 160,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20019",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:11003",
+     "role": "fixe",
+     "unite": "g",
+     "base": 2,
+     "min": 2,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:7125",
+     "role": "glucide",
+     "unite": "g",
+     "base": 30,
+     "min": 10,
+     "max": 70,
+     "pas": 10,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Fais cuire les œufs 9 minutes, refroidis-les et écale-les.",
+    "Mélange le fromage blanc avec la ciboulette, sel et poivre.",
+    "Coupe la carotte et le concombre en bâtonnets.",
+    "Sers les œufs et les crudités avec le dip et le pain de seigle."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Fromage blanc, poire & cannelle",
+   "description": null,
+   "repas": [
+    "collation",
+    "petit_dejeuner"
+   ],
+   "temps": 5,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:19644",
+     "role": "proteine",
+     "unite": "g",
+     "base": 150,
+     "min": 75,
+     "max": 300,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13188",
+     "role": "fruit",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 190,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 15,
+     "min": 6,
+     "max": 33,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:15004",
+     "role": "lipide",
+     "unite": "g",
+     "base": 8,
+     "min": 2,
+     "max": 20,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11025",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Verse le fromage blanc dans un bol.",
+    "Ajoute la poire en dés, les flocons et les noisettes concassées.",
+    "Saupoudre de cannelle."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Brownie protéiné aux haricots rouges",
+   "description": "Personne ne devine qu’il y a des haricots dedans, promis.",
+   "repas": [
+    "collation"
+   ],
+   "temps": 30,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:20524",
+     "role": "glucide",
+     "unite": "g",
+     "base": 50,
+     "min": 20,
+     "max": 110,
+     "pas": 5,
+     "note": "rincés"
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "perso:Protéine en poudre (whey isolat), nature",
+     "role": "proteine",
+     "unite": "g",
+     "base": 10,
+     "min": 5,
+     "max": 20,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:18100",
+     "role": "fixe",
+     "unite": "g",
+     "base": 8,
+     "min": 8,
+     "max": 8,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:31034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 8,
+     "min": 8,
+     "max": 8,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:31074",
+     "role": "lipide",
+     "unite": "g",
+     "base": 8,
+     "min": 2,
+     "max": 20,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11046",
+     "role": "fixe",
+     "unite": "g",
+     "base": 2,
+     "min": 2,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 180 °C.",
+    "Mixe les haricots rouges, l’œuf, la protéine, le cacao, le sirop d’érable et la levure jusqu’à obtenir une pâte lisse.",
+    "Verse dans un petit moule, enfonce les carrés de chocolat.",
+    "Enfourne 15 à 18 minutes : le cœur doit rester fondant."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Milkshake protéiné à la fraise",
+   "description": null,
+   "repas": [
+    "collation"
+   ],
+   "temps": 5,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Sans cuisson",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "perso:Protéine en poudre (whey isolat), nature",
+     "role": "proteine",
+     "unite": "g",
+     "base": 20,
+     "min": 10,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13014",
+     "role": "fruit",
+     "unite": "g",
+     "base": 120,
+     "min": 60,
+     "max": 190,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 200,
+     "min": 200,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 15,
+     "min": 6,
+     "max": 33,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Mets les fraises, le lait, la protéine et les flocons dans le blender.",
+    "Mixe jusqu’à ce que ce soit bien lisse.",
+    "Bois tout de suite."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Houmous de betterave & bâtonnets de légumes",
+   "description": "Une couleur folle et un goût tout doux.",
+   "repas": [
+    "collation"
+   ],
+   "temps": 10,
+   "tags": [
+    "Salé",
+    "Végétarien",
+    "Sans cuisson",
+    "Rapide"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:20532",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20003",
+     "role": "fixe",
+     "unite": "g",
+     "base": 40,
+     "min": 40,
+     "max": 40,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:15203",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:13009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11000",
+     "role": "fixe",
+     "unite": "g",
+     "base": 1,
+     "min": 1,
+     "max": 1,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:20009",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:20019",
+     "role": "fixe",
+     "unite": "g",
+     "base": 80,
+     "min": 80,
+     "max": 80,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:7180",
+     "role": "glucide",
+     "unite": "g",
+     "base": 30,
+     "min": 10,
+     "max": 70,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:19860",
+     "role": "proteine",
+     "unite": "g",
+     "base": 50,
+     "min": 25,
+     "max": 100,
+     "pas": 5,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Mixe les pois chiches, la betterave, le tahin, le yaourt grec, le citron et l’ail.",
+    "Coupe la carotte et le concombre en bâtonnets.",
+    "Sers le houmous rose avec les légumes et le pain pita."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Crème chocolat maison protéinée",
+   "description": null,
+   "repas": [
+    "collation"
+   ],
+   "temps": 10,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:19041",
+     "role": "fixe",
+     "unite": "g",
+     "base": 200,
+     "min": 200,
+     "max": 200,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:9510",
+     "role": "fixe",
+     "unite": "g",
+     "base": 12,
+     "min": 12,
+     "max": 12,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:18100",
+     "role": "fixe",
+     "unite": "g",
+     "base": 8,
+     "min": 8,
+     "max": 8,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "perso:Protéine en poudre (whey isolat), nature",
+     "role": "proteine",
+     "unite": "g",
+     "base": 15,
+     "min": 8,
+     "max": 30,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:31034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 8,
+     "min": 8,
+     "max": 8,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Délaye la fécule et le cacao dans un peu de lait froid.",
+    "Fais chauffer le reste du lait, ajoute le mélange et remue jusqu’à ce que la crème épaississe.",
+    "Hors du feu, incorpore la protéine et le sirop d’érable.",
+    "Verse dans un ramequin et laisse refroidir au moins 1 heure."
+   ],
+   "astuce": "Prépares-en 3 ou 4 d’un coup pour tes goûters de la semaine.",
+   "anciens_titres": [],
+   "photo": null
+  },
+  {
+   "titre": "Muffins pomme, cannelle & noix",
+   "description": null,
+   "repas": [
+    "collation",
+    "petit_dejeuner"
+   ],
+   "temps": 30,
+   "tags": [
+    "Sucré",
+    "Végétarien",
+    "Batch cooking"
+   ],
+   "ingredients": [
+    {
+     "a": "ciqual:9311",
+     "role": "glucide",
+     "unite": "g",
+     "base": 30,
+     "min": 10,
+     "max": 65,
+     "pas": 5,
+     "note": "mixés en farine"
+    },
+    {
+     "a": "ciqual:22000",
+     "role": "proteine",
+     "unite": "unite",
+     "base": 1,
+     "min": 1,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:19644",
+     "role": "proteine",
+     "unite": "g",
+     "base": 60,
+     "min": 30,
+     "max": 120,
+     "pas": 5,
+     "note": null
+    },
+    {
+     "a": "ciqual:13039",
+     "role": "fruit",
+     "unite": "g",
+     "base": 80,
+     "min": 40,
+     "max": 130,
+     "pas": 10,
+     "note": null
+    },
+    {
+     "a": "ciqual:15005",
+     "role": "lipide",
+     "unite": "g",
+     "base": 8,
+     "min": 2,
+     "max": 20,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11025",
+     "role": "fixe",
+     "unite": "g",
+     "base": 2,
+     "min": 2,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:11046",
+     "role": "fixe",
+     "unite": "g",
+     "base": 2,
+     "min": 2,
+     "max": 2,
+     "pas": 1,
+     "note": null
+    },
+    {
+     "a": "ciqual:31034",
+     "role": "fixe",
+     "unite": "g",
+     "base": 5,
+     "min": 5,
+     "max": 5,
+     "pas": 1,
+     "note": null
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 180 °C.",
+    "Mélange les flocons mixés, l’œuf, le fromage blanc, la levure, la cannelle et le sirop d’érable.",
+    "Ajoute la pomme en petits dés et les noix concassées.",
+    "Répartis dans des moules à muffins et enfourne 20 minutes."
+   ],
+   "astuce": null,
+   "anciens_titres": [],
+   "photo": null
   }
  ]
 }

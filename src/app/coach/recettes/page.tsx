@@ -5,7 +5,7 @@ import { Carte, Etiquette, LienBouton, Message, Surtitre, cx } from "@/component
 import { exigerCoach } from "@/lib/auth";
 import { REPAS_RECETTE, additionner, macrosDe } from "@/lib/nutrition";
 import { chargerRecettes, urlPhotoRecette } from "@/lib/recettes";
-import { detailDepart, resumerDepart, type RecetteDepartResume } from "@/lib/recettes-depart";
+import { detailDepart, messageImportRecettes, messagePhotosRecettes, resumerDepart, type RecetteDepartResume } from "@/lib/recettes-depart";
 import { normaliser } from "@/lib/texte";
 import depart from "../../../../data/recettes-depart.json";
 import { BoutonImportRecettes } from "./import";
@@ -15,9 +15,9 @@ export const metadata: Metadata = { title: "Recettes" };
 export default async function PageRecettesCoach({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; repas?: string; supprimee?: string }>;
+  searchParams: Promise<{ q?: string; repas?: string; supprimee?: string; importees?: string; photos?: string }>;
 }) {
-  const { q = "", repas = "", supprimee } = await searchParams;
+  const { q = "", repas = "", supprimee, importees, photos } = await searchParams;
   const { supabase } = await exigerCoach();
   const recettes = await chargerRecettes(supabase);
   const resume = resumerDepart((depart as { recettes: RecetteDepartResume[] }).recettes, recettes);
@@ -40,6 +40,8 @@ export default async function PageRecettesCoach({
         </LienBouton>
       </div>
       {supprimee && <Message ton="succes">Recette supprimée.</Message>}
+      {importees !== undefined && <Message ton="succes">{messageImportRecettes(Number(importees))}</Message>}
+      {photos !== undefined && <Message ton="succes">{messagePhotosRecettes(Number(photos))}</Message>}
 
       {recettes.length === 0 ? (
         <Carte className="flex flex-col gap-3">

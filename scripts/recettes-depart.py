@@ -1,5 +1,5 @@
 """
-Génère data/recettes-depart.json : les 100 recettes de départ de Cindy (2 lots de 50), importables
+Génère data/recettes-depart.json : les 150 recettes de départ de Cindy (3 lots de 50), importables
 depuis le dashboard coach (Recettes → « Importer les recettes de départ »).
 
 Chaque ingrédient référence un aliment Ciqual (« ciqual:<code> ») ou un aliment perso
@@ -544,6 +544,247 @@ recette("Roulés de jambon, chèvre frais & galettes de riz", ["collation"], 5, 
     P(JAMBON, 50), L(CHEVRE_FRAIS, 25), G(GALETTE_RIZ, 2, unite="unite"), X(CONCOMBRE, 60), X(CIBOULETTE, 2)],
     ["Tartine les tranches de jambon de chèvre frais et parsème de ciboulette.", "Ajoute des bâtonnets de concombre et roule.",
      "Sers avec les galettes de riz."])
+
+
+# ===================== 50 nouvelles recettes (lot 3) =====================
+CERISE, FIGUE, RAISIN_SEC, COCO_SECHE, CACAHUETE = "ciqual:13008", "ciqual:13012", "ciqual:13046", "ciqual:15007", "ciqual:15053"
+ASPERGE, CHOU_BLANC, CELERI, ECHALOTE, ROMAINE, CONCENTRE_TOMATE, CAPRES = (
+    "ciqual:20279", "ciqual:20116", "ciqual:20023", "ciqual:20097", "ciqual:20171", "ciqual:20068", "ciqual:11040")
+POLENTA, BASMATI, NOUILLES_OEUF, PAIN_BURGER, POIS_CASSE = "ciqual:9614", "ciqual:9119", "ciqual:9863", "ciqual:7262", "ciqual:20515"
+BOEUF_MIJOTE, CUISSE_POULET, LIEU_NOIR, SARDINE = "ciqual:6231", "ciqual:36024", "ciqual:26134", "ciqual:26231"
+CHEDDAR, PETIT_SUISSE = "ciqual:12726", "ciqual:19663"
+
+# ----- Petits-déjeuners (15) -----
+recette("Porridge façon carrot cake", ["petit_dejeuner"], 10, ["Sucré", "Végétarien"], [
+    G(FLOCONS, 45), X(LAIT, 150), P(WHEY, 20), X(CAROTTE, 50, note="râpée finement"), L(NOIX, 10), X(RAISIN_SEC, 10), X(CANNELLE, 2)],
+    ["Fais chauffer les flocons, le lait et la carotte râpée 5 minutes en remuant.", "Hors du feu, ajoute la protéine et la cannelle.",
+     "Parsème de noix concassées et de raisins secs."],
+    description="Tout le goût du gâteau à la carotte, dans un bol chaud et rassasiant.")
+recette("Bircher muesli pomme & noisettes", ["petit_dejeuner"], 5, ["Sucré", "Végétarien", "Sans cuisson", "Batch cooking"], [
+    G(FLOCONS, 45), P(SKYR, 150), X(LAIT, 80), F(POMME, 100, pas=10, note="râpée avec la peau"), L(NOISETTE, 12), X(CANNELLE, 1)],
+    ["La veille, mélange les flocons, le skyr, le lait et la pomme râpée.", "Couvre et laisse une nuit au réfrigérateur.",
+     "Le matin, ajoute les noisettes concassées et la cannelle."],
+    description="Le muesli suisse qui gonfle pendant la nuit : crémeux et plein d’énergie.")
+recette("Gaufres protéinées aux myrtilles", ["petit_dejeuner", "collation"], 20, ["Sucré", "Végétarien", "Batch cooking"], [
+    G(FLOCONS, 40, note="mixés en farine"), P(OEUF, 1, unite="unite"), P(WHEY, 15), X(LAIT, 70), X(LEVURE, 3),
+    F(MYRTILLE, 80, pas=10), L(HUILE_COLZA, 3, mini=0)],
+    ["Mixe les flocons en farine, puis ajoute l’œuf, la protéine, le lait et la levure.", "Huile légèrement le gaufrier bien chaud.",
+     "Verse la pâte et cuis 4 à 5 minutes, jusqu’à ce que les gaufres soient dorées.", "Sers avec les myrtilles."],
+    astuce="Elles se congèlent très bien : un passage au grille-pain et c’est prêt.")
+recette("Wrap du matin œufs brouillés & avocat", ["petit_dejeuner", "dejeuner"], 10, ["Salé", "Végétarien", "Rapide"], [
+    G(TORTILLA, 1, unite="unite"), P(OEUF, 2, unite="unite"), P(BLANC_OEUF, 40), L(AVOCAT, 30, mini=0), X(TOMATE_CERISE, 50), X(CIBOULETTE, 2)],
+    ["Brouille les œufs et les blancs à feu doux, en remuant sans cesse.", "Réchauffe la tortilla 20 secondes à la poêle.",
+     "Garnis d’avocat écrasé, d’œufs brouillés, de tomates cerises coupées et de ciboulette, puis roule."])
+recette("Chia pudding chocolat & banane", ["petit_dejeuner", "collation"], 5, ["Sucré", "Végétarien", "Sans cuisson", "Batch cooking"], [
+    L(CHIA, 20), X(LAIT, 150), P(SKYR, 100), X(CACAO, 6), F(BANANE, 80, pas=10), X(SIROP_ERABLE, 5)],
+    ["Mélange les graines de chia, le lait, le cacao et le sirop d’érable.", "Laisse prendre au moins 2 heures (ou une nuit) au réfrigérateur.",
+     "Ajoute le skyr et la banane en rondelles au moment de servir."],
+    description="Un pudding tout chocolat qui se prépare en 2 minutes la veille.")
+recette("Toast œuf poché, épinards & parmesan", ["petit_dejeuner", "collation"], 15, ["Salé", "Végétarien"], [
+    G(PAIN_COMPLET, 60, pas=10), P(OEUF, 2, unite="unite"), X(EPINARD, 60), L(PARMESAN, 8), X(VINAIGRE_BALSAMIQUE, 5)],
+    ["Fais tomber les épinards 1 minute à la poêle.", "Porte de l’eau à frémissement avec un trait de vinaigre, casse les œufs dedans et poche-les 3 minutes.",
+     "Pose les épinards et les œufs sur le pain grillé, puis râpe le parmesan par-dessus."],
+    astuce="Casse l’œuf dans une tasse avant de le glisser dans l’eau : il garde une jolie forme.")
+recette("Smoothie fraise, banane & avoine", ["petit_dejeuner", "collation"], 5, ["Sucré", "Végétarien", "Sans cuisson", "Rapide"], [
+    P(SKYR, 150), F(FRAISE, 100, pas=10), F(BANANE, 60, pas=10), G(FLOCONS, 30), X(LAIT, 120)],
+    ["Mets tous les ingrédients dans le blender.", "Mixe jusqu’à obtenir une texture bien lisse.", "Bois tout de suite, bien frais."])
+recette("Bowl yaourt grec, poire rôtie & noix de pécan", ["petit_dejeuner", "collation"], 15, ["Sucré", "Végétarien"], [
+    P(YAOURT_GREC, 120), P(SKYR, 80), F(POIRE, 120, pas=10), L(NOIX_PECAN, 10), G(FLOCONS, 25), X(CANNELLE, 1), X(MIEL, 5)],
+    ["Coupe la poire en dés et fais-la dorer 5 minutes à la poêle avec la cannelle.", "Mélange le yaourt grec et le skyr dans un bol.",
+     "Ajoute la poire tiède, les flocons, les noix de pécan concassées et le miel."])
+recette("Clafoutis protéiné aux cerises", ["petit_dejeuner", "collation"], 35, ["Sucré", "Végétarien", "Batch cooking"], [
+    P(OEUF, 1, unite="unite"), P(FROMAGE_BLANC, 100), G(FLOCONS, 30, note="mixés en farine"), X(LAIT, 60), F(CERISE, 120, pas=10), X(SIROP_ERABLE, 5)],
+    ["Préchauffe le four à 180 °C.", "Fouette l’œuf, le fromage blanc, les flocons mixés, le lait et le sirop d’érable.",
+     "Répartis les cerises dans un petit plat, verse la pâte dessus.", "Enfourne 25 à 30 minutes, jusqu’à ce que le clafoutis soit doré."],
+    astuce="Hors saison, les cerises surgelées fonctionnent très bien.")
+recette("Galettes de courgette, œuf au plat & salade", ["petit_dejeuner", "dejeuner", "diner"], 20, ["Salé", "Végétarien"], [
+    X(COURGETTE, 120, note="râpée et pressée"), G(FLOCONS, 35), P(OEUF, 2, unite="unite"), L(FETA, 20), X(ROQUETTE, 30), L(HUILE_OLIVE, 4, mini=0)],
+    ["Râpe la courgette et presse-la dans un torchon pour enlever l’eau.", "Mélange-la avec les flocons, 1 œuf et la feta émiettée.",
+     "Forme deux galettes et dore-les 4 minutes par face dans l’huile.", "Cuis le second œuf au plat et sers avec la roquette."])
+recette("Porridge salé, épinards, œuf & parmesan", ["petit_dejeuner", "diner"], 15, ["Salé", "Végétarien"], [
+    G(FLOCONS, 45), X(BOUILLON_LEGUMES, 200), X(EPINARD, 60), P(OEUF, 1, unite="unite"), P(BLANC_OEUF, 60), L(PARMESAN, 10)],
+    ["Fais cuire les flocons dans le bouillon 5 minutes, en remuant.", "Ajoute les épinards et les blancs d’œufs, mélange jusqu’à ce qu’ils prennent.",
+     "Fais cuire l’œuf mollet (6 minutes dans l’eau bouillante), écale-le.", "Sers le porridge avec l’œuf coupé en deux et le parmesan."],
+    description="Le porridge version salée : réconfortant et très rassasiant.")
+recette("Pancakes au fromage blanc & framboises", ["petit_dejeuner", "collation"], 15, ["Sucré", "Végétarien"], [
+    P(FROMAGE_BLANC, 100), P(OEUF, 1, unite="unite"), G(FLOCONS, 40, note="mixés en farine"), X(LEVURE, 3), F(FRAMBOISE, 80, pas=10),
+    L(HUILE_COLZA, 3, mini=0), X(MIEL, 5)],
+    ["Mélange le fromage blanc, l’œuf, les flocons mixés et la levure.", "Huile légèrement une poêle chaude et verse de petites louches de pâte.",
+     "Cuis 2 minutes par face.", "Sers avec les framboises et un filet de miel."])
+recette("Overnight oats mangue & coco", ["petit_dejeuner"], 5, ["Sucré", "Végétarien", "Sans cuisson", "Batch cooking"], [
+    G(FLOCONS, 45), P(SKYR, 150), X(LAIT_COCO, 30), X(LAIT, 60), F(MANGUE, 100, pas=10), L(COCO_SECHE, 5, note="râpée")],
+    ["Dans un bocal, mélange les flocons, le skyr, le lait de coco et le lait.", "Laisse une nuit au réfrigérateur.",
+     "Le matin, ajoute la mangue en dés et la noix de coco râpée."],
+    description="Un petit air de vacances dès le réveil.")
+recette("Tartine houmous, œuf dur & radis", ["petit_dejeuner", "collation"], 10, ["Salé", "Végétarien", "Rapide"], [
+    G(PAIN_SEIGLE, 60, pas=10), P(POIS_CHICHE, 40), X(TAHIN, 5), X(CITRON, 5), P(OEUF, 1, unite="unite"), X(RADIS, 40), X(CUMIN, 1)],
+    ["Écrase les pois chiches avec le tahin, le jus de citron, le cumin et un peu d’eau : c’est ton houmous express.",
+     "Fais cuire l’œuf 9 minutes, écale-le et coupe-le en rondelles.", "Tartine le pain de houmous, ajoute l’œuf et les radis en fines lamelles."])
+recette("Riz au lait protéiné & mangue", ["petit_dejeuner", "collation"], 30, ["Sucré", "Végétarien", "Batch cooking"], [
+    G(RIZ, 35), X(LAIT, 200), P(WHEY, 20), F(MANGUE, 80, pas=10), X(CANNELLE, 1), X(SIROP_ERABLE, 5)],
+    ["Fais cuire le riz dans le lait à feu très doux 25 minutes, en remuant souvent.", "Hors du feu, ajoute la protéine, la cannelle et le sirop d’érable.",
+     "Sers tiède ou froid, avec la mangue en dés."],
+    astuce="Prépare-en pour 3 jours : il se garde très bien au frais.")
+
+# ----- Déjeuners & dîners (25) -----
+recette("Salade César au poulet, version légère", ["dejeuner", "diner"], 20, ["Salé"], [
+    P(POULET, 130), X(ROMAINE, 120), G(PAIN_COMPLET, 40, pas=10, note="en croûtons"), L(PARMESAN, 10), P(YAOURT_GREC, 40),
+    X(MOUTARDE, 5), X(CITRON, 5), X(AIL, 2), L(HUILE_OLIVE, 4, mini=0)],
+    ["Fais dorer le poulet 6 à 8 minutes par face, puis coupe-le en lamelles.", "Fais griller le pain en dés à la poêle : ce sont tes croûtons.",
+     "Mélange le yaourt grec, la moutarde, le citron, l’ail râpé et l’huile : c’est la sauce.",
+     "Mélange la romaine, le poulet, les croûtons et la sauce, puis ajoute des copeaux de parmesan."],
+    description="Toute la gourmandise de la César, avec une sauce au yaourt.")
+recette("Saumon teriyaki, riz & brocolis", ["dejeuner", "diner"], 25, ["Salé"], [
+    P(SAUMON, 120), G(RIZ, 60), X(BROCOLI, 150), X(SAUCE_SOJA, 10), X(MIEL, 5), X(GINGEMBRE_FRAIS, 3), X(SESAME, 3)],
+    ["Fais cuire le riz.", "Mélange la sauce soja, le miel et le gingembre râpé.",
+     "Fais dorer le saumon 3 minutes par face, verse la sauce et laisse caraméliser 1 minute.", "Cuis les brocolis à la vapeur 6 minutes et sers le tout parsemé de sésame."])
+recette("Poulet basquaise & riz", ["dejeuner", "diner"], 35, ["Salé", "Batch cooking"], [
+    P(POULET, 130), G(RIZ, 60), X(POIVRON, 120), X(TOMATE_PULPE, 150), X(OIGNON, 40), X(AIL, 3), X(PAPRIKA, 1), L(HUILE_OLIVE, 5, mini=0)],
+    ["Fais dorer le poulet en morceaux dans l’huile, puis réserve.", "Fais revenir l’oignon, l’ail et les poivrons en lanières 5 minutes.",
+     "Ajoute la pulpe de tomate, le paprika et le poulet : laisse mijoter 20 minutes.", "Sers avec le riz."],
+    astuce="Encore meilleur réchauffé le lendemain.")
+recette("Blanquette de poulet légère & riz", ["dejeuner", "diner"], 35, ["Salé", "Batch cooking"], [
+    P(POULET, 130), G(RIZ, 60), X(CAROTTE, 80), X(CHAMPIGNON, 80), X(BOUILLON_VOLAILLE, 200), L(CREME_LEGERE, 25), X(FECULE, 5), X(CITRON, 5), X(THYM, 1)],
+    ["Fais cuire le poulet en cubes, les carottes en rondelles et le thym dans le bouillon 20 minutes.", "Ajoute les champignons émincés et poursuis 5 minutes.",
+     "Délaye la fécule dans la crème, verse dans la casserole et laisse épaissir 2 minutes en remuant.", "Ajoute le jus de citron et sers avec le riz."],
+    description="Le plat de famille réconfortant, en version plus légère.")
+recette("Dahl de lentilles vertes, épinards & riz basmati", ["dejeuner", "diner"], 35, ["Salé", "Végétarien", "Batch cooking"], [
+    P(LENTILLE_VERTE, 60), G(BASMATI, 40), X(EPINARD, 80), X(TOMATE_PULPE, 100), L(LAIT_COCO, 30), X(OIGNON, 40), X(CURRY, 2), X(CURCUMA, 1), X(GINGEMBRE_FRAIS, 3), P(YAOURT_GREC, 60)],
+    ["Fais revenir l’oignon et le gingembre, ajoute le curry et le curcuma.", "Ajoute les lentilles, la pulpe de tomate et 3 fois leur volume d’eau : laisse cuire 25 minutes.",
+     "Ajoute le lait de coco et les épinards en fin de cuisson.", "Sers avec le riz basmati et une cuillère de yaourt grec."])
+recette("Pad thaï au poulet", ["dejeuner", "diner"], 25, ["Salé"], [
+    P(POULET, 120), G(VERMICELLE_RIZ, 150, note="poids cuit"), P(OEUF, 1, unite="unite"), X(POUSSES_SOJA, 60), X(CAROTTE, 50), L(CACAHUETE, 10),
+    X(SAUCE_SOJA, 10), X(CITRON_VERT, 10), X(CORIANDRE, 3), L(HUILE_COLZA, 4, mini=0)],
+    ["Fais sauter le poulet en lamelles dans l’huile 5 minutes.", "Pousse-le sur le côté et brouille l’œuf dans le wok.",
+     "Ajoute les nouilles, la carotte râpée, les pousses de soja et la sauce soja : mélange 2 minutes.",
+     "Sers avec les cacahuètes concassées, la coriandre et le citron vert."])
+recette("Brandade légère de cabillaud", ["dejeuner", "diner"], 35, ["Salé", "Batch cooking"], [
+    P(CABILLAUD, 140), G(PDT, 180), X(LAIT, 60), X(AIL, 3), L(HUILE_OLIVE, 6, mini=0), X(PERSIL, 3), X(LAITUE, 60)],
+    ["Fais cuire les pommes de terre à l’eau 20 minutes.", "Poche le cabillaud 8 minutes dans le lait frémissant avec l’ail.",
+     "Écrase les pommes de terre avec le poisson effeuillé, un peu de lait de cuisson et l’huile d’olive.", "Parsème de persil et sers avec la salade."],
+    astuce="Gratine-la 10 minutes au four pour une version encore plus gourmande.")
+recette("Burger de poulet, pain complet & salade de chou", ["dejeuner", "diner"], 25, ["Salé"], [
+    P(POULET, 120), G(PAIN_BURGER, 70, pas=10), X(TOMATE, 50), X(LAITUE, 20), X(CHOU_BLANC, 80), X(CAROTTE, 40), P(YAOURT_GREC, 40), X(MOUTARDE, 5), L(CHEDDAR, 15)],
+    ["Aplatis le filet de poulet et fais-le dorer 5 minutes par face.", "Mélange le chou et la carotte râpés avec le yaourt grec et la moutarde : c’est ta salade de chou.",
+     "Fais griller le pain, garnis de salade, poulet, cheddar et tomate.", "Sers avec la salade de chou."],
+    description="Un vrai burger maison, gourmand et équilibré.")
+recette("Pâtes aux crevettes, ail & citron", ["dejeuner", "diner"], 20, ["Salé", "Rapide"], [
+    P(CREVETTE_CRUE, 130), G(PATES, 70), X(COURGETTE, 100), X(AIL, 3), X(CITRON, 10), L(HUILE_OLIVE, 6, mini=0), X(PERSIL, 3)],
+    ["Fais cuire les pâtes.", "Fais revenir l’ail et la courgette en dés dans l’huile 4 minutes.",
+     "Ajoute les crevettes et cuis 3 minutes, jusqu’à ce qu’elles soient roses.", "Mélange avec les pâtes, le jus et le zeste de citron, puis le persil."])
+recette("Lasagnes ricotta & épinards", ["dejeuner", "diner"], 50, ["Salé", "Végétarien", "Batch cooking"], [
+    G(PATES, 60, note="feuilles de lasagnes"), L(RICOTTA, 50), P(FROMAGE_BLANC, 100), X(EPINARD, 120), X(TOMATE_PULPE, 150), L(MOZZA, 30), P(OEUF, 1, unite="unite"), X(MUSCADE, 1)],
+    ["Préchauffe le four à 180 °C. Fais tomber les épinards 2 minutes.", "Mélange la ricotta, le fromage blanc, l’œuf, les épinards et la muscade.",
+     "Alterne dans un plat : sauce tomate, feuilles de lasagnes, mélange aux épinards. Termine par la tomate et la mozzarella.", "Enfourne 35 minutes."],
+    astuce="Prépare le plat entier le dimanche : il se garde 3 jours et se congèle.")
+recette("Couscous de poulet aux légumes", ["dejeuner", "diner"], 40, ["Salé", "Batch cooking"], [
+    P(POULET, 120), G(SEMOULE, 55), P(POIS_CHICHE, 40), X(CAROTTE, 80), X(COURGETTE, 100), X(TOMATE_PULPE, 100), X(OIGNON, 30), X(CUMIN, 1), X(BOUILLON_VOLAILLE, 250), L(HUILE_OLIVE, 4, mini=0)],
+    ["Fais dorer le poulet et l’oignon dans l’huile.", "Ajoute les carottes, la courgette, la pulpe de tomate, le cumin et le bouillon : laisse mijoter 25 minutes.",
+     "Ajoute les pois chiches 5 minutes avant la fin.", "Verse de l’eau bouillante sur la semoule, couvre 5 minutes, égraine et sers avec le bouillon et les légumes."])
+recette("Fajitas de bœuf & poivrons", ["dejeuner", "diner"], 20, ["Salé", "Rapide"], [
+    P(BOEUF5, 110), G(TORTILLA, 2, unite="unite"), X(POIVRON, 120), X(OIGNON_ROUGE, 40), P(YAOURT_GREC, 40), L(AVOCAT, 25, mini=0), X(PAPRIKA, 1), X(CUMIN, 1), X(CITRON_VERT, 5)],
+    ["Fais revenir l’oignon rouge et les poivrons en lanières 5 minutes.", "Ajoute le bœuf, le paprika et le cumin, et cuis 5 minutes en émiettant.",
+     "Réchauffe les tortillas.", "Garnis de bœuf aux poivrons, d’avocat écrasé au citron vert et d’une cuillère de yaourt grec."])
+recette("Salade grecque au poulet & boulgour", ["dejeuner"], 20, ["Salé", "Batch cooking"], [
+    P(POULET, 110), G(BOULGOUR, 50), X(CONCOMBRE, 100), X(TOMATE, 100), X(OIGNON_ROUGE, 20), L(FETA, 25), L(OLIVE, 10), X(ORIGAN, 1), X(CITRON, 5), L(HUILE_OLIVE, 4, mini=0)],
+    ["Fais cuire le boulgour et le poulet, puis laisse refroidir.", "Coupe le concombre, la tomate et l’oignon rouge en dés.",
+     "Mélange tout avec la feta émiettée, les olives, l’origan, le citron et l’huile."],
+    description="Le soleil de la Grèce dans ta lunch box.")
+recette("Velouté de lentilles corail & carotte, tartine au fromage", ["dejeuner", "diner"], 30, ["Salé", "Végétarien", "Batch cooking"], [
+    P(LENTILLE_CORAIL, 60), X(CAROTTE, 150), X(OIGNON, 40), X(BOUILLON_LEGUMES, 350), X(CUMIN, 1), G(PAIN_COMPLET, 40, pas=10), L(EMMENTAL, 20), P(YAOURT_GREC, 50)],
+    ["Fais revenir l’oignon, ajoute les carottes en rondelles, les lentilles, le cumin et le bouillon.", "Laisse cuire 20 minutes, puis mixe.",
+     "Fais gratiner le pain avec l’emmental.", "Sers le velouté avec une cuillère de yaourt grec et la tartine."])
+recette("Gratin de pâtes au thon & brocolis", ["dejeuner", "diner"], 35, ["Salé", "Batch cooking"], [
+    P(THON, 100), G(PATES, 65), X(BROCOLI, 150), X(LAIT, 100), X(FECULE, 6), L(EMMENTAL, 20), X(MUSCADE, 1)],
+    ["Préchauffe le four à 200 °C. Fais cuire les pâtes et les brocolis ensemble 8 minutes.", "Fais épaissir le lait avec la fécule et la muscade à feu doux.",
+     "Mélange les pâtes, les brocolis, le thon émietté et la sauce dans un plat.", "Parsème d’emmental et gratine 15 minutes."])
+recette("Bœuf mijoté aux carottes & pommes vapeur", ["dejeuner", "diner"], 120, ["Salé", "Batch cooking"], [
+    P(BOEUF_MIJOTE, 120), G(PDT, 180), X(CAROTTE, 150), X(OIGNON, 40), X(CHAMPIGNON, 60), X(CONCENTRE_TOMATE, 10), X(BOUILLON_LEGUMES, 250), X(THYM, 1), L(HUILE_OLIVE, 4, mini=0)],
+    ["Fais dorer la viande en cubes dans l’huile, ajoute l’oignon.", "Ajoute les carottes, le concentré de tomate, le thym et le bouillon.",
+     "Couvre et laisse mijoter 1 h 30 à feu doux (ajoute les champignons 20 minutes avant la fin).", "Sers avec les pommes de terre vapeur."],
+    description="Le plat du dimanche qui mijote tout seul.", astuce="À l’autocuiseur, 40 minutes suffisent.")
+recette("Cabillaud sauce vierge & quinoa", ["dejeuner", "diner"], 25, ["Salé"], [
+    P(CABILLAUD, 150), G(QUINOA, 55), X(TOMATE, 100), X(CAPRES, 5), X(BASILIC, 3), X(CITRON, 10), L(HUILE_OLIVE, 8, mini=0), X(HARICOT_VERT, 120)],
+    ["Fais cuire le quinoa et les haricots verts.", "Coupe la tomate en petits dés, mélange avec les câpres, le basilic, le citron et l’huile : c’est la sauce vierge.",
+     "Fais cuire le cabillaud 4 minutes par face à la poêle.", "Sers le poisson nappé de sauce vierge, avec le quinoa et les haricots verts."])
+recette("Bowl thon, riz, concombre & sésame", ["dejeuner"], 15, ["Salé", "Rapide"], [
+    P(THON, 110), G(RIZ, 60), X(CONCOMBRE, 100), X(CAROTTE, 60), L(AVOCAT, 30, mini=0), X(SAUCE_SOJA, 10), X(SESAME, 4), X(CITRON_VERT, 5)],
+    ["Fais cuire le riz et laisse-le tiédir.", "Coupe le concombre et l’avocat, râpe la carotte.",
+     "Dispose le riz, le thon et les légumes dans un bol.", "Arrose de sauce soja et de citron vert, puis parsème de sésame."])
+recette("Quesadillas poulet & haricots rouges", ["dejeuner", "diner"], 20, ["Salé"], [
+    P(POULET, 100), G(TORTILLA, 2, unite="unite"), P(HARICOT_ROUGE, 50), X(POIVRON, 60), X(MAIS, 30), L(CHEDDAR, 20), X(CUMIN, 1), X(LAITUE, 50)],
+    ["Fais revenir le poulet en petits dés avec le poivron et le cumin.", "Ajoute les haricots rouges et le maïs, écrase légèrement.",
+     "Garnis une moitié de chaque tortilla, ajoute le cheddar et replie.", "Dore 2 minutes par face à la poêle et sers avec la salade."])
+recette("Moussaka légère", ["dejeuner", "diner"], 60, ["Salé", "Batch cooking"], [
+    P(BOEUF5, 110), X(AUBERGINE, 200), G(PDT, 120), X(TOMATE_PULPE, 150), X(OIGNON, 40), X(CANNELLE, 1), P(YAOURT_GREC, 60), P(OEUF, 1, unite="unite"), L(PARMESAN, 10)],
+    ["Préchauffe le four à 200 °C. Fais rôtir les aubergines et les pommes de terre en tranches 20 minutes.", "Fais revenir l’oignon et le bœuf, ajoute la tomate et la cannelle : 10 minutes.",
+     "Alterne pommes de terre, aubergines et viande dans un plat.", "Couvre du yaourt battu avec l’œuf et le parmesan, puis enfourne 25 minutes."])
+recette("Poulet rôti au citron, pommes de terre & carottes", ["dejeuner", "diner"], 50, ["Salé", "Batch cooking"], [
+    P(CUISSE_POULET, 150), G(PDT, 180), X(CAROTTE, 120), X(CITRON, 15), X(AIL, 4), X(ROMARIN, 1), L(HUILE_OLIVE, 6, mini=0)],
+    ["Préchauffe le four à 200 °C.", "Mets les cuisses de poulet, les pommes de terre et les carottes en morceaux dans un plat.",
+     "Arrose d’huile et de jus de citron, ajoute l’ail en chemise et le romarin.", "Enfourne 40 à 45 minutes, en retournant à mi-cuisson."],
+    description="Le poulet du dimanche, tout en un seul plat.")
+recette("Saumon au sésame, nouilles & pak choï", ["dejeuner", "diner"], 20, ["Salé", "Rapide"], [
+    P(SAUMON, 120), G(NOUILLES_OEUF, 55), X(PAK_CHOI, 150), X(SAUCE_SOJA, 10), X(GINGEMBRE_FRAIS, 3), X(SESAME, 5), X(HUILE_SESAME, 3)],
+    ["Fais cuire les nouilles.", "Roule le saumon dans le sésame et dore-le 3 minutes par face.",
+     "Fais sauter le pak choï coupé en deux avec le gingembre 3 minutes.", "Mélange les nouilles avec la sauce soja et l’huile de sésame, puis sers avec le saumon et le pak choï."])
+recette("Polenta crémeuse, champignons & œuf poché", ["dejeuner", "diner"], 25, ["Salé", "Végétarien"], [
+    G(POLENTA, 50), X(BOUILLON_LEGUMES, 250), L(PARMESAN, 12), X(CHAMPIGNON, 150), X(ECHALOTE, 20), P(OEUF, 2, unite="unite"), P(FROMAGE_BLANC, 60), X(THYM, 1)],
+    ["Verse la polenta en pluie dans le bouillon frémissant et remue 5 minutes, jusqu’à ce qu’elle soit crémeuse.",
+     "Hors du feu, ajoute le fromage blanc et le parmesan.", "Fais sauter les champignons et l’échalote avec le thym.",
+     "Poche les œufs 3 minutes et sers-les sur la polenta, avec les champignons."])
+recette("Chili de dinde & patate douce", ["dejeuner", "diner"], 40, ["Salé", "Batch cooking"], [
+    P(DINDE, 120), G(PATATE_DOUCE, 150), P(HARICOT_ROUGE, 60), X(TOMATE_PULPE, 150), X(POIVRON, 80), X(OIGNON, 40), X(CUMIN, 1), X(PAPRIKA, 1), L(HUILE_OLIVE, 4, mini=0)],
+    ["Fais revenir l’oignon et la dinde en petits dés dans l’huile.", "Ajoute la patate douce en cubes, le poivron, les épices et la pulpe de tomate.",
+     "Laisse mijoter 25 minutes à couvert.", "Ajoute les haricots rouges 5 minutes avant la fin."])
+recette("Sardines, salade de lentilles & œuf mollet", ["dejeuner"], 25, ["Salé", "Batch cooking"], [
+    P(SARDINE, 60), P(LENTILLE_VERTE, 50), P(OEUF, 1, unite="unite"), X(OIGNON_ROUGE, 20), X(TOMATE_CERISE, 80), X(MOUTARDE, 5), X(VINAIGRE_BALSAMIQUE, 5), X(PERSIL, 3), L(HUILE_OLIVE, 3, mini=0)],
+    ["Fais cuire les lentilles 25 minutes et laisse-les tiédir.", "Fais cuire l’œuf mollet 6 minutes.",
+     "Mélange la moutarde, le vinaigre et l’huile, puis les lentilles, l’oignon rouge, les tomates cerises et le persil.", "Ajoute les sardines et l’œuf coupé en deux."],
+    description="Un plein d’oméga-3 et de fer, dans une salade toute simple.")
+
+# ----- Collations (10) -----
+recette("Bouchées coco, amande & citron", ["collation"], 15, ["Sucré", "Végétarien", "Sans cuisson", "Batch cooking"], [
+    G(FLOCONS, 20), P(WHEY, 15), L(AMANDE, 10), L(COCO_SECHE, 5, note="râpée"), X(DATTE, 15), X(CITRON, 5)],
+    ["Mixe les flocons, les amandes et les dattes.", "Ajoute la protéine, le zeste et le jus de citron, et un peu d’eau si besoin.",
+     "Forme des petites boules et roule-les dans la noix de coco râpée.", "Laisse prendre 30 minutes au frais."],
+    astuce="Elles se gardent une semaine dans une boîte au réfrigérateur.")
+recette("Yaourt glacé express aux fruits rouges", ["collation"], 5, ["Sucré", "Végétarien", "Sans cuisson", "Rapide"], [
+    P(SKYR, 150), F(FRUITS_ROUGES, 120, pas=10, note="surgelés"), X(MIEL, 5)],
+    ["Mets les fruits rouges surgelés, le skyr et le miel dans le blender.", "Mixe quelques secondes : la texture devient glacée.", "Déguste tout de suite."],
+    description="Une glace minute, sans sorbetière.")
+recette("Galettes de riz, beurre de cacahuète & banane", ["collation"], 5, ["Sucré", "Végétarien", "Sans cuisson", "Rapide"], [
+    G(GALETTE_RIZ, 2, unite="unite"), L(CACAHUETE_BEURRE, 10), F(BANANE, 60, pas=10), P(SKYR, 100), X(CANNELLE, 1)],
+    ["Tartine les galettes de beurre de cacahuète.", "Ajoute les rondelles de banane et une pincée de cannelle.", "Sers avec le skyr à côté."])
+recette("Œufs durs, crudités & dip au fromage blanc", ["collation"], 15, ["Salé", "Végétarien"], [
+    P(OEUF, 2, unite="unite"), P(FROMAGE_BLANC, 80), X(CAROTTE, 80), X(CONCOMBRE, 80), X(CIBOULETTE, 2), G(PAIN_SEIGLE, 30, pas=10)],
+    ["Fais cuire les œufs 9 minutes, refroidis-les et écale-les.", "Mélange le fromage blanc avec la ciboulette, sel et poivre.",
+     "Coupe la carotte et le concombre en bâtonnets.", "Sers les œufs et les crudités avec le dip et le pain de seigle."])
+recette("Fromage blanc, poire & cannelle", ["collation", "petit_dejeuner"], 5, ["Sucré", "Végétarien", "Sans cuisson", "Rapide"], [
+    P(FROMAGE_BLANC, 150), F(POIRE, 120, pas=10), G(FLOCONS, 15), L(NOISETTE, 8), X(CANNELLE, 1)],
+    ["Verse le fromage blanc dans un bol.", "Ajoute la poire en dés, les flocons et les noisettes concassées.", "Saupoudre de cannelle."])
+recette("Brownie protéiné aux haricots rouges", ["collation"], 30, ["Sucré", "Végétarien", "Batch cooking"], [
+    G(HARICOT_ROUGE, 50, note="rincés"), P(OEUF, 1, unite="unite"), P(WHEY, 10), X(CACAO, 8), X(SIROP_ERABLE, 8), L(CHOCOLAT_NOIR, 8), X(LEVURE, 2)],
+    ["Préchauffe le four à 180 °C.", "Mixe les haricots rouges, l’œuf, la protéine, le cacao, le sirop d’érable et la levure jusqu’à obtenir une pâte lisse.",
+     "Verse dans un petit moule, enfonce les carrés de chocolat.", "Enfourne 15 à 18 minutes : le cœur doit rester fondant."],
+    description="Personne ne devine qu’il y a des haricots dedans, promis.")
+recette("Milkshake protéiné à la fraise", ["collation"], 5, ["Sucré", "Végétarien", "Sans cuisson", "Rapide"], [
+    P(WHEY, 20), F(FRAISE, 120, pas=10), X(LAIT, 200), G(FLOCONS, 15)],
+    ["Mets les fraises, le lait, la protéine et les flocons dans le blender.", "Mixe jusqu’à ce que ce soit bien lisse.", "Bois tout de suite."])
+recette("Houmous de betterave & bâtonnets de légumes", ["collation"], 10, ["Salé", "Végétarien", "Sans cuisson", "Rapide"], [
+    P(POIS_CHICHE, 60), X(BETTERAVE, 40), X(TAHIN, 5), X(CITRON, 5), X(AIL, 1), X(CAROTTE, 80), X(CONCOMBRE, 80), G(PAIN_PITA, 30, pas=10), P(YAOURT_GREC, 50)],
+    ["Mixe les pois chiches, la betterave, le tahin, le yaourt grec, le citron et l’ail.", "Coupe la carotte et le concombre en bâtonnets.",
+     "Sers le houmous rose avec les légumes et le pain pita."],
+    description="Une couleur folle et un goût tout doux.")
+recette("Crème chocolat maison protéinée", ["collation"], 10, ["Sucré", "Végétarien", "Batch cooking"], [
+    X(LAIT, 200), X(FECULE, 12), X(CACAO, 8), P(WHEY, 15), X(SIROP_ERABLE, 8)],
+    ["Délaye la fécule et le cacao dans un peu de lait froid.", "Fais chauffer le reste du lait, ajoute le mélange et remue jusqu’à ce que la crème épaississe.",
+     "Hors du feu, incorpore la protéine et le sirop d’érable.", "Verse dans un ramequin et laisse refroidir au moins 1 heure."],
+    astuce="Prépares-en 3 ou 4 d’un coup pour tes goûters de la semaine.")
+recette("Muffins pomme, cannelle & noix", ["collation", "petit_dejeuner"], 30, ["Sucré", "Végétarien", "Batch cooking"], [
+    G(FLOCONS, 30, note="mixés en farine"), P(OEUF, 1, unite="unite"), P(FROMAGE_BLANC, 60), F(POMME, 80, pas=10), L(NOIX, 8), X(CANNELLE, 2), X(LEVURE, 2), X(SIROP_ERABLE, 5)],
+    ["Préchauffe le four à 180 °C.", "Mélange les flocons mixés, l’œuf, le fromage blanc, la levure, la cannelle et le sirop d’érable.",
+     "Ajoute la pomme en petits dés et les noix concassées.", "Répartis dans des moules à muffins et enfourne 20 minutes."])
 
 
 def macros(recettes):

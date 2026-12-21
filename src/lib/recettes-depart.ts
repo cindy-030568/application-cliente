@@ -48,3 +48,15 @@ export function detailDepart(r: ResumeDepart): string {
     `${pluriel(p.diner, "dîner")} et ${pluriel(p.collation, "collation")}, dont ${pluriel(r.vegetariennes, "végétarienne")}`
   );
 }
+
+/** Confirmation affichée en haut de la page après l'import des recettes de départ. */
+export function messageImportRecettes(n: number): string {
+  if (!Number.isFinite(n) || n <= 0) return "Toutes les recettes de départ sont déjà là.";
+  return n > 1 ? `${n} recettes ajoutées et publiées.` : "1 recette ajoutée et publiée.";
+}
+
+/** Confirmation affichée en haut de la page après l'ajout des nouvelles photos. */
+export function messagePhotosRecettes(n: number): string {
+  if (!Number.isFinite(n) || n <= 0) return "Toutes les photos sont déjà à jour.";
+  return n > 1 ? `${n} photos ajoutées sur tes recettes.` : "1 photo ajoutée sur tes recettes.";
+}

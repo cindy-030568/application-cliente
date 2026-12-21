@@ -2041,3 +2041,27 @@ Un défi qui porte déjà le même titre dans tes défis n'est pas ajouté en do
 
 1. Après l'ajout, ouvre **Défis du mois** : « Janvier, je prends soin de moi » est marqué « À venir », pour « Toutes les clientes en suivi + abonnées ».
 2. Avec ta cliente test, sur l’accueil : le défi de janvier s’affiche déjà, comme « à venir » (il commence le 1er janvier).
+
+## 50 nouvelles recettes 🥗
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+J'ai préparé 50 nouvelles recettes équilibrées, toutes différentes des 100 premières : 15 petits-déjeuners, 25 déjeuners et dîners, 10 collations (dont une bonne moitié végétarienne). Comme les autres, leurs quantités s'adaptent aux cibles de chaque cliente, et tous les ingrédients viennent de la table Ciqual.
+
+Quelques exemples : porridge façon carrot cake, clafoutis protéiné aux cerises, saumon teriyaki, poulet basquaise, dahl de lentilles, pad thaï au poulet, brandade légère, lasagnes ricotta & épinards, moussaka légère, chili de dinde & patate douce, brownie protéiné aux haricots rouges, crème chocolat maison protéinée.
+
+22 d'entre elles ont déjà leur photo (créée avec l'IA de Canva). Les autres s'affichent pour l'instant avec le fond dégradé habituel : leurs photos arriveront dans une prochaine mise à jour.
+
+### Les ajouter
+
+1. Menu **Recettes** : en haut, la carte **50 nouvelles recettes de départ**.
+2. **Ajouter les 50 recettes**. Elles sont publiées tout de suite. Un message de confirmation s'affiche en haut de la page, et la carte disparaît.
+
+Une recette qui porte déjà le même titre dans ta bibliothèque n'est pas ajoutée en double. Chaque recette reste modifiable comme les autres.
+
+Quand de nouvelles photos arriveront, la carte **N nouvelles photos de recettes** apparaîtra au même endroit : **Ajouter les nouvelles photos**. Les photos que tu as ajoutées toi-même ne sont jamais remplacées.
+
+### Tester
+
+1. Après l'ajout, cherche **teriyaki** dans Recettes : « Saumon teriyaki, riz & brocolis » s'affiche avec sa photo.
+2. Avec ta cliente test (une abonnée, par exemple) : **Recettes** → la recette s'ouvre avec ses quantités et ses étapes.

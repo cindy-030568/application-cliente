@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detailDepart, resumerDepart, type RecetteDepartResume } from "./recettes-depart";
+import { detailDepart, messageImportRecettes, messagePhotosRecettes, resumerDepart, type RecetteDepartResume } from "./recettes-depart";
 
 const depart: RecetteDepartResume[] = [
   { titre: "Porridge", repas: ["petit_dejeuner", "collation"], tags: ["Végétarien"], photo: "porridge.webp" },
@@ -33,5 +33,19 @@ describe("resumerDepart", () => {
 describe("detailDepart", () => {
   it("accorde au singulier et au pluriel", () => {
     expect(detailDepart(resumerDepart(depart, []))).toBe("1 petit-déjeuner, 1 déjeuner, 1 dîner et 1 collation, dont 2 végétariennes");
+  });
+});
+
+describe("messages de confirmation", () => {
+  it("accorde l'import au singulier et au pluriel", () => {
+    expect(messageImportRecettes(50)).toBe("50 recettes ajoutées et publiées.");
+    expect(messageImportRecettes(1)).toBe("1 recette ajoutée et publiée.");
+    expect(messageImportRecettes(0)).toBe("Toutes les recettes de départ sont déjà là.");
+    expect(messageImportRecettes(Number("abc"))).toBe("Toutes les recettes de départ sont déjà là.");
+  });
+  it("accorde les photos au singulier et au pluriel", () => {
+    expect(messagePhotosRecettes(22)).toBe("22 photos ajoutées sur tes recettes.");
+    expect(messagePhotosRecettes(1)).toBe("1 photo ajoutée sur tes recettes.");
+    expect(messagePhotosRecettes(0)).toBe("Toutes les photos sont déjà à jour.");
   });
 });

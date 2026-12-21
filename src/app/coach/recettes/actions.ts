@@ -263,7 +263,8 @@ export async function importerRecettesDepart(mettreAJour = false): Promise<EtatR
   }
   rafraichir();
   if (mettreAJour) return { succes: `${misesAJour} recettes mises à jour, ${ajoutees} ajoutées.` };
-  return { succes: ajoutees ? `${ajoutees} recettes importées.` : "Toutes les recettes de départ sont déjà là." };
+  // La carte disparaît après l'import : la confirmation s'affiche en haut de la page.
+  redirect(`/coach/recettes?importees=${ajoutees}`);
 }
 
 /**
@@ -291,5 +292,5 @@ export async function mettreAJourPhotosDepart(): Promise<EtatRecette> {
     changees++;
   }
   rafraichir();
-  return { succes: changees ? `${changees} photo${changees > 1 ? "s" : ""} ajoutée${changees > 1 ? "s" : ""}.` : "Toutes les photos sont déjà à jour." };
+  redirect(`/coach/recettes?photos=${changees}`);
 }
