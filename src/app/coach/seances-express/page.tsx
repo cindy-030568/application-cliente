@@ -51,10 +51,16 @@ export default async function PageSeancesExpress() {
         />
       </Carte>
 
-      {seances !== null && seances.some((x) => x.publiee) && (
+      {seances !== null && (
         <Carte className="flex flex-col gap-3">
           <h2 className="font-titre text-lg font-bold">Prévenir les clientes sans suivi sport</h2>
-          <PrevenirSansSport message={MESSAGE_EXPRESS_SANS_SPORT} nombre={sansSport.error ? null : (sansSport.count ?? null)} />
+          {seances.some((x) => x.publiee) ? (
+            <PrevenirSansSport message={MESSAGE_EXPRESS_SANS_SPORT} nombre={sansSport.error ? null : (sansSport.count ?? null)} />
+          ) : (
+            <p className="text-[14px] text-texte-2">
+              Publie d’abord au moins une séance express (ouvre une séance → « Publier ») : tu pourras ensuite prévenir tes clientes sans suivi sport d’ici.
+            </p>
+          )}
         </Carte>
       )}
 

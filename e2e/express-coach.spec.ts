@@ -58,11 +58,13 @@ test("séances express : listes de matériel dans Réglages, et accès à vie ap
   await expect(page.getByLabel(/Accès après la fin de son suivi/)).toHaveCount(0);
 });
 
-test("séances express : la coach peut prévenir ses clientes sans suivi sport, avec un message prêt", async ({ page }) => {
+test("tableau de bord : la coach prévient ses clientes sans suivi sport des nouveautés et des séances express", async ({ page }) => {
   await seConnecter(page, "coach@exemple.fr");
-  await page.goto("/coach/seances-express");
-  const carte = page.locator("div").filter({ has: page.getByRole("heading", { name: "Prévenir les clientes sans suivi sport" }) }).last();
-  await expect(carte.getByLabel("Ton message")).toHaveValue(/les séances express sont dans ton appli/);
+  // Directement sur le tableau de bord, sous le message à toutes les clientes.
+  await page.goto("/coach");
+  const carte = page.locator("#prevenir-sans-sport");
+  await expect(carte.getByRole("heading", { name: "Un message aux clientes sans suivi sport" })).toBeVisible();
+  await expect(carte.getByLabel("Ton message")).toHaveValue(/Les séances express sont maintenant pour toi aussi/);
   page.once("dialog", (d) => d.accept());
   await carte.getByRole("button", { name: "Envoyer la notification" }).click();
   // Dans les tests, les notifications ne sont pas configurées : l'appli le dit clairement.

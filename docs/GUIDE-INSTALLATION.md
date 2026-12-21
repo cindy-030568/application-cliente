@@ -1954,10 +1954,10 @@ Pas de mise à jour de la base de données à faire pour cette partie.
 Tes clientes coachées sans suivi sport avaient déjà le droit d'utiliser les séances express, mais le seul accès était un petit lien en pointillés en bas de leur accueil. Maintenant :
 
 - **Une vraie carte « ⚡ Séances express »** apparaît sur leur accueil, sous « Mon plan alimentaire » et « Ressources ». Elle les emmène à la liste des séances, avec les filtres et le mode guidé. (Les clientes avec suivi sport gardent leur onglet Sport et le lien « Pas le temps aujourd'hui ? ».)
-- **Tu peux les prévenir** : menu **Séances express** → carte **Prévenir les clientes sans suivi sport**. Le message est déjà écrit ; modifie-le si tu veux, puis **Envoyer la notification**. Seules les clientes coachées sans suivi sport la reçoivent (celles qui ont activé les notifications). En la touchant, elles arrivent sur les séances express. Les autres verront simplement la nouvelle carte sur leur accueil.
+- **Tu peux les prévenir** : sur ton **Tableau de bord**, sous « Un message à toutes mes clientes », la carte **Un message aux clientes sans suivi sport** (elle est aussi dans le menu Séances express). Le message est déjà écrit (les nouveautés, et surtout les séances express) ; modifie-le si tu veux, puis **Envoyer la notification**. La carte apparaît dès qu'au moins une séance express est publiée. Seules les clientes coachées sans suivi sport la reçoivent (celles qui ont activé les notifications). En la touchant, elles arrivent sur les séances express. Les autres verront simplement la nouvelle carte sur leur accueil.
 
 ### Tester
 
 1. Sur la fiche de ta cliente test, décoche **Suivi sport** → Enregistrer. Côté cliente : la carte « ⚡ Séances express » est sur l'accueil ; touche-la, puis « ▶ C'est parti » sur une séance.
-2. Menu **Séances express** → **Prévenir les clientes sans suivi sport** → envoie la notification **une seule fois**. Le message te dit combien de clientes l'ont reçue.
+2. **Tableau de bord** → **Un message aux clientes sans suivi sport** → envoie la notification **une seule fois**. Le message te dit combien de clientes l'ont reçue.
 3. Recoche **Suivi sport** sur ta cliente test si besoin.

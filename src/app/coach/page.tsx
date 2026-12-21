@@ -16,6 +16,8 @@ import { proposerMessages, semaineIso, type Proposition } from "@/lib/propositio
 import { detecterVictoires } from "@/lib/victoires";
 import { chargerDonneesVictoires } from "@/lib/victoires-serveur";
 import { CarteAnnonce } from "./annonce";
+import { PrevenirSansSport } from "./seances-express/prevenir-sans-sport";
+import { MESSAGE_EXPRESS_SANS_SPORT } from "@/lib/annonces";
 import { PropositionsMessages } from "./propositions";
 import { chargerFile } from "./bilans/donnees";
 
@@ -44,6 +46,8 @@ export default async function TableauDeBord() {
     notesRecentes,
     donneesVictoires,
     demandesSuite,
+    sansSport,
+    expressPubliees,
   ] = await Promise.all([
       chargerFile(),
       supabase.from("echeances_paiement").select("id, cliente_id, date_echeance, montant").is("payee_le", null).lte("date_echeance", dans14),
@@ -70,6 +74,14 @@ export default async function TableauDeBord() {
       chargerDonneesVictoires(supabase, auj),
       // Envies de continuer (bilan de fin de suivi, 0038).
       supabase.from("demandes_suite").select("id, cliente_id, offre, cree_le").eq("traitee", false),
+      // Prévenir les clientes sans suivi sport des séances express.
+      supabase
+        .from("clientes")
+        .select("id", { count: "exact", head: true })
+        .eq("suivi_sport", false)
+        .eq("formule", "coaching")
+        .in("statut", ["active", "terminee"]),
+      supabase.from("seances_express").select("id", { count: "exact", head: true }).eq("publiee", true),
     ]);
 
   const suivies = clientes.filter((c) => c.statut !== "fermee");
@@ -359,6 +371,21 @@ export default async function TableauDeBord() {
                 <p className="text-[14px] text-texte-2">Une notification, et un mot sur leur accueil pendant 24 h.</p>
               </div>
               <CarteAnnonce enCours={annonces.data ?? []} />
+            </Carte>
+          )}
+          {!expressPubliees.error && (
+            <Carte id="prevenir-sans-sport" className="flex flex-col gap-4">
+              <div>
+                <h2 className="font-titre text-xl font-bold">Un message aux clientes sans suivi sport</h2>
+                <p className="text-[14px] text-texte-2">Une notification pour leur annoncer les nouveautés, et surtout les séances express.</p>
+              </div>
+              {(expressPubliees.count ?? 0) > 0 ? (
+                <PrevenirSansSport message={MESSAGE_EXPRESS_SANS_SPORT} nombre={sansSport.error ? null : (sansSport.count ?? null)} />
+              ) : (
+                <p className="text-[14px] text-texte-2">
+                  Publie d’abord au moins une séance express (menu Séances express → ouvre une séance → « Publier ») : tu pourras ensuite les prévenir d’ici.
+                </p>
+              )}
             </Carte>
           )}
         </aside>

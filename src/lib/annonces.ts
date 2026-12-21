@@ -14,4 +14,4 @@ export function appareilsAnnonce<T extends { cliente_id: string; clientes: { sui
 
 /** Message proposé pour annoncer les séances express aux clientes sans suivi sport (modifiable avant l'envoi). */
 export const MESSAGE_EXPRESS_SANS_SPORT =
-  "Nouveau pour toi : les séances express sont dans ton appli ⚡ Des petites séances guidées de 5 à 30 min, à faire chez toi, même sans matériel. Pour les jours où tu as envie de bouger un peu 💛";
+  "Du nouveau dans ton appli 💛 Les séances express sont maintenant pour toi aussi : des petites séances guidées de 5 à 30 min, à faire chez toi, même sans matériel ⚡ Et tu peux remplir plusieurs jours de ton journal d’un coup. Viens voir !";
