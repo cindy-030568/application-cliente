@@ -2129,3 +2129,20 @@ Si une cliente n'a pas de date de fin, la case indique « à renseigner dans « 
 
 1. Menu **Clientes** : sous chaque cliente qui a une date de fin, « fin le… ».
 2. Ouvre une cliente : en haut, dans **Son suivi**, la case **Fin du suivi** avec sa date et le temps restant.
+
+## Journal de plusieurs jours pour tes abonnées 📋
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+Comme tes clientes en suivi, tes abonnées peuvent maintenant remplir plusieurs jours de leur journal d'un coup : **Journal** → **📋 Remplir plusieurs jours d'un coup**.
+
+- Leurs 14 derniers jours s'affichent en tableau, avec les mesures de leur journal : pas, sommeil, eau, énergie, stress, digestion et poids (pas de poids en mode sans chiffres).
+- Sur téléphone, elles recopient une mesure pour tous les jours (leurs pas, puis leur sommeil…). La touche « Entrée » passe au jour suivant. Sur ordinateur, tout le tableau s'affiche, et elles peuvent coller une colonne copiée depuis Excel.
+- Les cases vides restent vides, et ce qu'elles ont déjà noté est gardé.
+- Leur journal reste privé : tu ne le vois pas.
+
+### Tester
+
+1. Avec ton abonnée test : **Journal** → **📋 Remplir plusieurs jours d'un coup**.
+2. Remplis les pas d'hier et d'aujourd'hui, puis l'onglet **Énergie** pour aujourd'hui → **Enregistrer**. Le message « C'est enregistré ✓ (2 jours) » s'affiche.
+3. Retourne dans **Journal** : la journée d'aujourd'hui est marquée « déjà remplie ✓ ».

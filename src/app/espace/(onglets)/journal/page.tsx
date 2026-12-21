@@ -38,6 +38,13 @@ export default async function JournalAbonnee({ searchParams }: { searchParams: P
     <>
       <EnTete titre="Mon journal" sousTitre="Quelques secondes par jour pour prendre soin de toi 💛" profil="/espace/profil" />
       <div className="flex flex-col gap-5 px-5 pb-6 pt-3">
+        <Link href="/espace/journal/plusieurs-jours" className="flex items-center justify-between gap-3 rounded-carte bg-blanc-casse p-4 shadow-douce">
+          <span className="flex flex-col">
+            <span className="font-medium">📋 Remplir plusieurs jours d’un coup</span>
+            <span className="text-[13.5px] text-texte-2">En tableau, une mesure pour tous les jours : pratique pour recopier ta montre.</span>
+          </span>
+          <span aria-hidden className="text-texte-2">›</span>
+        </Link>
         <Carte className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             {veille >= debut ? (
