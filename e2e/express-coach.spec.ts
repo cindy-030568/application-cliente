@@ -71,3 +71,19 @@ test("tableau de bord : la coach prévient ses clientes sans suivi sport des nou
   await expect(carte.getByText(/Les notifications ne sont pas encore configurées/)).toBeVisible();
   await carte.screenshot({ path: "test-results/express-prevenir-sans-sport.png" });
 });
+
+test("séances express : la coach ajoute les 20 nouvelles séances préparées, publiées d'un coup", async ({ page }) => {
+  await seConnecter(page, "coach@exemple.fr");
+  await page.goto("/coach/seances-express");
+  const carte = page.locator("div").filter({ has: page.getByRole("heading", { name: /20 nouvelles séances prêtes à ajouter/ }) }).last();
+  await expect(carte.getByText("Réveil tout en douceur · 5 min")).toBeVisible();
+  await carte.screenshot({ path: "test-results/express-depart-carte.png" });
+  await expect(carte.getByLabel("Les publier tout de suite")).toBeChecked();
+  await carte.getByRole("button", { name: "Ajouter les 20 nouvelles séances" }).click();
+  await expect(carte.getByText(/20 séances ajoutées ✓ Elles sont déjà visibles par tes clientes/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: /nouvelles séances prêtes à ajouter/ })).toHaveCount(0);
+  const seance = page.getByRole("link", { name: /Circuit chambre d’hôtel/ });
+  await expect(seance).toContainText("Publiée");
+  await expect(seance).toContainText("20 min · Renfo · Tous niveaux · sans matériel");
+});

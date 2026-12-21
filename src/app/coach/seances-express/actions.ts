@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { DUREES_EXPRESS, NIVEAUX_EXPRESS, extraireSeance, lireListe } from "@/lib/seances-express";
+import { DUREES_EXPRESS, NIVEAUX_EXPRESS, extraireSeance, lireListe, lireSeancesDepart } from "@/lib/seances-express";
+import depart from "../../../../data/seances-express-depart.json";
 import { configurationRappels, envoyerAnnonce } from "@/lib/envoi-rappels";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SESSION_PERDUE, UUID, sessionCoach } from "../clientes/verification";
@@ -127,4 +128,25 @@ export async function prevenirSansSport(_e: EtatExpress, formData: FormData): Pr
   } catch {
     return { erreur: "L’envoi a échoué. Réessaie dans un moment." };
   }
+}
+
+/** Ajoute à la bibliothèque les séances de départ qui n'y sont pas encore (même titre = déjà là). */
+export async function importerSeancesDepart(publier: boolean): Promise<EtatExpress> {
+  const session = await sessionCoach();
+  if (!session) return { erreur: SESSION_PERDUE };
+  const { supabase } = session;
+  const { data: existantes, error: erreurLecture } = await supabase.from("seances_express").select("titre");
+  if (erreurLecture) return { erreur: erreurBase(erreurLecture.code) };
+  const titres = new Set((existantes ?? []).map((e) => String(e.titre).trim().toLowerCase()));
+  const nouvelles = lireSeancesDepart(depart).filter((x) => !titres.has(x.titre.toLowerCase()));
+  if (!nouvelles.length) return { succes: "Toutes les nouvelles séances sont déjà dans ta bibliothèque." };
+  const { error } = await supabase
+    .from("seances_express")
+    .insert(nouvelles.map((x) => ({ ...x, publiee: publier, visibilite: "toutes" })));
+  if (error) return { erreur: erreurBase(error.code) };
+  rafraichir();
+  const n = nouvelles.length;
+  return {
+    succes: `${n} séance${n > 1 ? "s" : ""} ajoutée${n > 1 ? "s" : ""} ✓ ${publier ? "Elles sont déjà visibles par tes clientes." : "Elles sont en brouillon : ouvre-les, relis-les, puis « Publier »."}`,
+  };
 }

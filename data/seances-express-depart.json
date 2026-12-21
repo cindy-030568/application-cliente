@@ -1,0 +1,1436 @@
+{
+ "seances": [
+  {
+   "titre": "Réveil tout en douceur",
+   "description": "5 minutes pour dérouiller ton corps au saut du lit, avant même le café.",
+   "duree_minutes": 5,
+   "materiel": [],
+   "type": "Mobilité",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Réveil tout en douceur",
+    "jour": null,
+    "duree": "5 min",
+    "echauffement": null,
+    "blocs": [
+     {
+      "titre": "Réveil",
+      "format": "1 tour",
+      "exercices": [
+       {
+        "nom": "Grand étirement debout, bras au ciel",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Grandis-toi au maximum, respire profondément par le nez."
+       },
+       {
+        "nom": "Cercles de bras",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "15 s vers l’avant, 15 s vers l’arrière, des cercles de plus en plus grands."
+       },
+       {
+        "nom": "Rotations du buste",
+        "series": null,
+        "repetitions": "40 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Pieds ancrés, laisse les bras suivre le mouvement comme des cordes."
+       },
+       {
+        "nom": "Bascule du bassin debout",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Mains sur les hanches, enroule puis cambre doucement le bas du dos."
+       },
+       {
+        "nom": "Montées de genoux lentes",
+        "series": null,
+        "repetitions": "40 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Genou vers la poitrine, une jambe puis l’autre, sans te presser."
+       },
+       {
+        "nom": "Squats lents",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Descends seulement là où c’est confortable, remonte en soufflant."
+       },
+       {
+        "nom": "Respiration profonde",
+        "series": null,
+        "repetitions": "40 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Inspire 4 secondes, expire 6 secondes. Tu es prête pour ta journée 💛"
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": null,
+    "notes": null
+   }
+  },
+  {
+   "titre": "Pause bureau anti-raideurs",
+   "description": "Pour délier la nuque, le dos et les hanches après des heures assise. Même en tenue de travail.",
+   "duree_minutes": 5,
+   "materiel": [
+    "Chaise ou banc"
+   ],
+   "type": "Mobilité",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Pause bureau anti-raideurs",
+    "jour": null,
+    "duree": "5 min",
+    "echauffement": null,
+    "blocs": [
+     {
+      "titre": "Sur ta chaise",
+      "format": "1 tour",
+      "exercices": [
+       {
+        "nom": "Inclinaisons de la nuque",
+        "series": null,
+        "repetitions": "30 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Oreille vers l’épaule, l’autre épaule reste basse. Aucune douleur, juste un étirement."
+       },
+       {
+        "nom": "Haussements d’épaules",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Monte les épaules vers les oreilles en inspirant, relâche tout en soufflant."
+       },
+       {
+        "nom": "Torsion assise",
+        "series": null,
+        "repetitions": "30 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Main sur le dossier, tourne le buste en restant bien droite."
+       },
+       {
+        "nom": "Chat-vache assise",
+        "series": null,
+        "repetitions": "8",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Mains sur les genoux : arrondis le dos en soufflant, ouvre la poitrine en inspirant."
+       },
+       {
+        "nom": "Étirement des fessiers assise",
+        "series": null,
+        "repetitions": "30 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Cheville sur le genou opposé, penche-toi légèrement en avant, dos long."
+       },
+       {
+        "nom": "Lever de chaise sans les mains",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Pieds à plat, pousse dans les talons pour te lever, rassieds-toi en douceur."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": null,
+    "notes": null
+   }
+  },
+  {
+   "titre": "Tabata express jambes",
+   "description": "4 minutes intenses pour les jambes : court, efficace, et c’est fait.",
+   "duree_minutes": 5,
+   "materiel": [],
+   "type": "Cardio",
+   "niveau": "intermediaire",
+   "contenu": {
+    "nom": "Tabata express jambes",
+    "jour": null,
+    "duree": "5 min",
+    "echauffement": "1 min : montées de genoux sur place, puis 10 squats lents.",
+    "blocs": [
+     {
+      "titre": "Tabata",
+      "format": "Tabata",
+      "exercices": [
+       {
+        "nom": "Squats sautés",
+        "series": null,
+        "repetitions": "20 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Réception souple sur l’avant des pieds. Sans saut si tu préfères : squat rapide."
+       },
+       {
+        "nom": "Fentes alternées dynamiques",
+        "series": null,
+        "repetitions": "20 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Genou arrière vers le sol, buste droit, change de jambe à chaque fois."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": null,
+    "notes": "8 tours de 20 s d’effort et 10 s de repos, en alternant les deux exercices."
+   }
+  },
+  {
+   "titre": "Gainage 5 minutes chrono",
+   "description": "Un centre solide en 5 minutes : ventre, dos et épaules.",
+   "duree_minutes": 5,
+   "materiel": [
+    "Tapis"
+   ],
+   "type": "Gainage",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Gainage 5 minutes chrono",
+    "jour": null,
+    "duree": "5 min",
+    "echauffement": null,
+    "blocs": [
+     {
+      "titre": "Gainage",
+      "format": "2 tours – repos 30 s entre les tours",
+      "exercices": [
+       {
+        "nom": "Planche sur les coudes",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Coudes sous les épaules, nombril rentré, fesses ni trop hautes ni trop basses."
+       },
+       {
+        "nom": "Planche de côté",
+        "series": null,
+        "repetitions": "20 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Hanches hautes, corps bien aligné. Genou au sol pour alléger."
+       },
+       {
+        "nom": "Dead bug",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Bas du dos collé au sol, bras et jambe opposés qui s’allongent lentement."
+       },
+       {
+        "nom": "Superman",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Allongée sur le ventre, décolle bras et jambes en regardant le sol."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": null,
+    "notes": null
+   }
+  },
+  {
+   "titre": "Fessiers en feu",
+   "description": "10 minutes au sol pour des fessiers toniques, sans aucun impact.",
+   "duree_minutes": 10,
+   "materiel": [
+    "Tapis"
+   ],
+   "type": "Renfo",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Fessiers en feu",
+    "jour": null,
+    "duree": "10 min",
+    "echauffement": "1 min : bascule du bassin allongée, puis 10 ponts lents.",
+    "blocs": [
+     {
+      "titre": "Circuit fessiers",
+      "format": "3 tours – repos 45 s entre les tours",
+      "exercices": [
+       {
+        "nom": "Pont fessier",
+        "series": null,
+        "repetitions": "15",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Pousse dans les talons, serre les fessiers en haut 2 secondes."
+       },
+       {
+        "nom": "Kickback à quatre pattes",
+        "series": null,
+        "repetitions": "12 / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Talon vers le plafond, sans creuser le bas du dos."
+       },
+       {
+        "nom": "Fire hydrant",
+        "series": null,
+        "repetitions": "12 / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Genou plié, ouvre la jambe sur le côté, bassin immobile."
+       },
+       {
+        "nom": "Pont fessier sur une jambe",
+        "series": null,
+        "repetitions": "8 / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Hanches bien horizontales, monte en soufflant."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Étirement des fessiers allongée (jambe croisée sur le genou), 30 s de chaque côté.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "Cardio sans sauts",
+   "description": "Transpirer sans faire trembler le plancher : parfait en appartement.",
+   "duree_minutes": 10,
+   "materiel": [],
+   "type": "Cardio",
+   "niveau": "debutante",
+   "contenu": {
+    "nom": "Cardio sans sauts",
+    "jour": null,
+    "duree": "10 min",
+    "echauffement": "1 min de marche sur place en balançant les bras.",
+    "blocs": [
+     {
+      "titre": "Cardio doux",
+      "format": "3 tours – repos 30 s entre les tours",
+      "exercices": [
+       {
+        "nom": "Montées de genoux marchées rapides",
+        "series": null,
+        "repetitions": "40 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Genoux hauts, bras actifs, garde le rythme."
+       },
+       {
+        "nom": "Squat + élévation des bras",
+        "series": null,
+        "repetitions": "40 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "En remontant, tends les bras au-dessus de la tête."
+       },
+       {
+        "nom": "Talons-fesses marchés",
+        "series": null,
+        "repetitions": "40 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Rapproche le talon des fesses, une jambe puis l’autre."
+       },
+       {
+        "nom": "Pas chassés latéraux",
+        "series": null,
+        "repetitions": "40 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Reste un peu fléchie, déplace-toi de gauche à droite."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "1 min de marche lente et respiration profonde.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "Haut du corps à l’élastique",
+   "description": "Dos, épaules et bras sculptés avec un simple élastique.",
+   "duree_minutes": 15,
+   "materiel": [
+    "Élastique"
+   ],
+   "type": "Renfo",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Haut du corps à l’élastique",
+    "jour": null,
+    "duree": "15 min",
+    "echauffement": "2 min : cercles de bras, puis 10 écartés d’élastique légers.",
+    "blocs": [
+     {
+      "titre": "Renfo haut du corps",
+      "format": "3 tours – repos 1 min entre les tours",
+      "exercices": [
+       {
+        "nom": "Rowing à l’élastique",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Élastique sous les pieds ou accroché devant toi, tire les coudes vers l’arrière, omoplates serrées."
+       },
+       {
+        "nom": "Développé épaules à l’élastique",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Élastique sous les pieds, pousse au-dessus de la tête sans cambrer."
+       },
+       {
+        "nom": "Écartés à l’élastique",
+        "series": null,
+        "repetitions": "15",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Bras tendus devant toi, écarte en ouvrant la poitrine."
+       },
+       {
+        "nom": "Curl biceps à l’élastique",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Coudes collés au corps, monte en soufflant, descends lentement."
+       },
+       {
+        "nom": "Extension triceps à l’élastique",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Coudes près des oreilles, tends les bras vers le plafond."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Étirement des épaules et des pectoraux contre un mur, 30 s de chaque côté.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "EMOM full body",
+   "description": "Chaque minute, un exercice : tu travailles, tu récupères, et le temps passe vite.",
+   "duree_minutes": 15,
+   "materiel": [],
+   "type": "Renfo",
+   "niveau": "intermediaire",
+   "contenu": {
+    "nom": "EMOM full body",
+    "jour": null,
+    "duree": "15 min",
+    "echauffement": "2 min : jumping jacks légers, squats et rotations des épaules.",
+    "blocs": [
+     {
+      "titre": "EMOM",
+      "format": "EMOM 12 min",
+      "exercices": [
+       {
+        "nom": "Squats",
+        "series": null,
+        "repetitions": "15",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Minute 1 : pousse dans les talons, poitrine haute."
+       },
+       {
+        "nom": "Pompes",
+        "series": null,
+        "repetitions": "8",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Minute 2 : sur les genoux si besoin, corps gainé."
+       },
+       {
+        "nom": "Fentes arrière",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Minute 3 : 6 par jambe, genou arrière vers le sol."
+       },
+       {
+        "nom": "Mountain climbers",
+        "series": null,
+        "repetitions": "20",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Minute 4 : mains sous les épaules, genoux vers la poitrine."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Étirements des cuisses et des épaules, 2 min.",
+    "notes": "Le reste de chaque minute, c’est ta récupération."
+   }
+  },
+  {
+   "titre": "Étirements du soir pour bien dormir",
+   "description": "10 minutes au calme pour relâcher les tensions de la journée et préparer ton sommeil.",
+   "duree_minutes": 10,
+   "materiel": [
+    "Tapis"
+   ],
+   "type": "Étirements",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Étirements du soir pour bien dormir",
+    "jour": null,
+    "duree": "10 min",
+    "echauffement": null,
+    "blocs": [
+     {
+      "titre": "Détente",
+      "format": "1 tour",
+      "exercices": [
+       {
+        "nom": "Posture de l’enfant",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Fesses vers les talons, bras devant, respire dans le dos."
+       },
+       {
+        "nom": "Chat-vache lent",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Au rythme de ta respiration, sans forcer."
+       },
+       {
+        "nom": "Torsion allongée",
+        "series": null,
+        "repetitions": "45 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Genoux sur le côté, regard à l’opposé, épaules au sol."
+       },
+       {
+        "nom": "Étirement des ischios allongée",
+        "series": null,
+        "repetitions": "45 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Jambe tendue vers le plafond, mains derrière la cuisse."
+       },
+       {
+        "nom": "Papillon allongée",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Plantes de pieds collées, genoux qui s’ouvrent, laisse faire la gravité."
+       },
+       {
+        "nom": "Jambes contre le mur",
+        "series": null,
+        "repetitions": "1 min 30",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Fesses près du mur, jambes en l’air, yeux fermés. Respire lentement."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": null,
+    "notes": null
+   }
+  },
+  {
+   "titre": "Marche active dans le salon",
+   "description": "20 minutes de marche dynamique sans sortir de chez toi : idéal quand il pleut.",
+   "duree_minutes": 20,
+   "materiel": [],
+   "type": "Marche à la maison",
+   "niveau": "debutante",
+   "contenu": {
+    "nom": "Marche active dans le salon",
+    "jour": null,
+    "duree": "20 min",
+    "echauffement": "2 min de marche tranquille sur place.",
+    "blocs": [
+     {
+      "titre": "Marche active",
+      "format": "3 tours – repos 30 s entre les tours",
+      "exercices": [
+       {
+        "nom": "Marche rapide sur place",
+        "series": null,
+        "repetitions": "2 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Bras qui balancent, rythme soutenu mais tu peux parler."
+       },
+       {
+        "nom": "Marche genoux hauts",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Monte les genoux à hauteur des hanches."
+       },
+       {
+        "nom": "Pas latéraux",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Deux pas à droite, deux pas à gauche, bras qui s’ouvrent."
+       },
+       {
+        "nom": "Marche avant-arrière",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Trois pas en avant, trois pas en arrière, en gardant le rythme."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "2 min de marche lente, puis étirement des mollets contre un mur.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "Abdos-dos profonds",
+   "description": "Renforcer la sangle abdominale en douceur, sans tirer sur la nuque.",
+   "duree_minutes": 10,
+   "materiel": [
+    "Tapis"
+   ],
+   "type": "Gainage",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Abdos-dos profonds",
+    "jour": null,
+    "duree": "10 min",
+    "echauffement": null,
+    "blocs": [
+     {
+      "titre": "Sangle abdominale",
+      "format": "3 tours – repos 30 s entre les tours",
+      "exercices": [
+       {
+        "nom": "Bird dog",
+        "series": null,
+        "repetitions": "8 / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "À quatre pattes, tends bras et jambe opposés, dos plat comme une table."
+       },
+       {
+        "nom": "Crunch inversé",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Ramène les genoux vers la poitrine en décollant légèrement le bassin."
+       },
+       {
+        "nom": "Planche épaules touchées",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "En planche mains au sol, touche l’épaule opposée sans bouger le bassin."
+       },
+       {
+        "nom": "Hollow hold",
+        "series": null,
+        "repetitions": "20 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Bas du dos collé au sol, jambes pliées pour alléger."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Posture de l’enfant, 1 min.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "Haltères full body",
+   "description": "Tout le corps en 20 minutes avec une paire d’haltères.",
+   "duree_minutes": 20,
+   "materiel": [
+    "Haltères"
+   ],
+   "type": "Renfo",
+   "niveau": "intermediaire",
+   "contenu": {
+    "nom": "Haltères full body",
+    "jour": null,
+    "duree": "20 min",
+    "echauffement": "3 min : squats, fentes et rotations des bras, sans charge.",
+    "blocs": [
+     {
+      "titre": "Force",
+      "format": "3 séries",
+      "exercices": [
+       {
+        "nom": "Goblet squat",
+        "series": "3",
+        "repetitions": "12",
+        "charge": "un haltère de 6 à 12 kg",
+        "repos": "45 s",
+        "tempo": null,
+        "consignes": "Haltère contre la poitrine, descends en gardant le dos droit."
+       },
+       {
+        "nom": "Rowing un bras",
+        "series": "3",
+        "repetitions": "10 / côté",
+        "charge": "un haltère de 5 à 10 kg",
+        "repos": "45 s",
+        "tempo": null,
+        "consignes": "Main sur un appui, tire le coude vers la hanche."
+       }
+      ]
+     },
+     {
+      "titre": "Circuit",
+      "format": "2 tours – repos 1 min entre les tours",
+      "exercices": [
+       {
+        "nom": "Soulevé de terre jambes tendues",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Haltères le long des cuisses, hanches vers l’arrière, dos plat."
+       },
+       {
+        "nom": "Développé épaules",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Gaine le ventre, pousse au-dessus de la tête."
+       },
+       {
+        "nom": "Fentes avant",
+        "series": null,
+        "repetitions": "8 / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Grand pas, genou avant au-dessus de la cheville."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Étirements des ischios et des épaules, 2 min.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "AMRAP cardio-renfo",
+   "description": "Le maximum de tours en 15 minutes : pour les jours où tu as envie de te dépasser.",
+   "duree_minutes": 20,
+   "materiel": [],
+   "type": "Cardio",
+   "niveau": "confirmee",
+   "contenu": {
+    "nom": "AMRAP cardio-renfo",
+    "jour": null,
+    "duree": "20 min",
+    "echauffement": "3 min : jumping jacks, squats, inchworms.",
+    "blocs": [
+     {
+      "titre": "AMRAP",
+      "format": "AMRAP 15 min",
+      "exercices": [
+       {
+        "nom": "Burpees",
+        "series": null,
+        "repetitions": "8",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "À ton rythme, mais sans t’arrêter trop longtemps."
+       },
+       {
+        "nom": "Squats sautés",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Réception douce, genoux dans l’axe."
+       },
+       {
+        "nom": "Pompes",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Sur les genoux si besoin, la qualité avant tout."
+       },
+       {
+        "nom": "Mountain climbers",
+        "series": null,
+        "repetitions": "20",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "10 par jambe, hanches basses."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "2 min de marche, puis étirements des cuisses.",
+    "notes": "Note ton nombre de tours pour essayer de le battre la prochaine fois 💪"
+   }
+  },
+  {
+   "titre": "Mobilité hanches & dos",
+   "description": "Des hanches libres et un dos qui respire : ton corps te dira merci.",
+   "duree_minutes": 15,
+   "materiel": [
+    "Tapis"
+   ],
+   "type": "Mobilité",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Mobilité hanches & dos",
+    "jour": null,
+    "duree": "15 min",
+    "echauffement": null,
+    "blocs": [
+     {
+      "titre": "Mobilité",
+      "format": "2 tours",
+      "exercices": [
+       {
+        "nom": "Chat-vache",
+        "series": null,
+        "repetitions": "45 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Lentement, vertèbre par vertèbre."
+       },
+       {
+        "nom": "Fente basse avec ouverture",
+        "series": null,
+        "repetitions": "40 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Genou arrière au sol, bras qui s’ouvre vers le plafond."
+       },
+       {
+        "nom": "Rotation 90/90",
+        "series": null,
+        "repetitions": "45 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Assise, genoux pliés à 90°, bascule les deux genoux d’un côté à l’autre."
+       },
+       {
+        "nom": "Pigeon au sol",
+        "series": null,
+        "repetitions": "40 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Jambe avant pliée, bassin vers le sol, respire dans la hanche."
+       },
+       {
+        "nom": "Thread the needle",
+        "series": null,
+        "repetitions": "30 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "À quatre pattes, glisse un bras sous l’autre, épaule au sol."
+       },
+       {
+        "nom": "Squat profond tenu",
+        "series": null,
+        "repetitions": "40 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Pieds écartés, coudes qui poussent les genoux. Talons surélevés si besoin."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": null,
+    "notes": null
+   }
+  },
+  {
+   "titre": "Jambes & fessiers à la chaise",
+   "description": "Une chaise suffit pour renforcer cuisses et fessiers, même en débutant.",
+   "duree_minutes": 15,
+   "materiel": [
+    "Chaise ou banc"
+   ],
+   "type": "Renfo",
+   "niveau": "debutante",
+   "contenu": {
+    "nom": "Jambes & fessiers à la chaise",
+    "jour": null,
+    "duree": "15 min",
+    "echauffement": "2 min : marche sur place et 10 levers de chaise.",
+    "blocs": [
+     {
+      "titre": "Circuit chaise",
+      "format": "3 tours – repos 1 min entre les tours",
+      "exercices": [
+       {
+        "nom": "Assis-debout",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Effleure la chaise avec les fesses, remonte en poussant dans les talons."
+       },
+       {
+        "nom": "Montée sur chaise basse ou marche",
+        "series": null,
+        "repetitions": "8 / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Pose tout le pied, pousse avec la jambe du haut. Tiens-toi au mur si besoin."
+       },
+       {
+        "nom": "Chaise contre le mur",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Dos au mur, cuisses à l’horizontale ou un peu plus haut."
+       },
+       {
+        "nom": "Élévations latérales de jambe",
+        "series": null,
+        "repetitions": "12 / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Main sur le dossier, monte la jambe sur le côté, buste droit."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Étirement des quadriceps debout, 30 s par jambe.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "Circuit chambre d’hôtel",
+   "description": "En déplacement ? 20 minutes dans 2 m², sans matériel et sans bruit.",
+   "duree_minutes": 20,
+   "materiel": [],
+   "type": "Renfo",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Circuit chambre d’hôtel",
+    "jour": null,
+    "duree": "20 min",
+    "echauffement": "2 min : marche sur place, cercles de bras et de hanches.",
+    "blocs": [
+     {
+      "titre": "Circuit",
+      "format": "4 tours – repos 1 min entre les tours",
+      "exercices": [
+       {
+        "nom": "Squats",
+        "series": null,
+        "repetitions": "15",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Contrôle la descente, pousse fort pour remonter."
+       },
+       {
+        "nom": "Pompes inclinées sur le lit",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Mains sur le bord du lit, corps bien droit."
+       },
+       {
+        "nom": "Fentes arrière",
+        "series": null,
+        "repetitions": "10 / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Genou arrière qui frôle le sol."
+       },
+       {
+        "nom": "Dips sur le bord du lit",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Coudes vers l’arrière, fesses près du lit."
+       },
+       {
+        "nom": "Planche sur les coudes",
+        "series": null,
+        "repetitions": "30 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Nombril rentré, respire."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Étirements du dos et des cuisses, 2 min.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "Bras & épaules toniques",
+   "description": "Des bras dessinés avec deux petits haltères (ou deux bouteilles d’eau).",
+   "duree_minutes": 15,
+   "materiel": [
+    "Haltères"
+   ],
+   "type": "Renfo",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Bras & épaules toniques",
+    "jour": null,
+    "duree": "15 min",
+    "echauffement": "2 min : cercles de bras et rotations des poignets.",
+    "blocs": [
+     {
+      "titre": "Bras & épaules",
+      "format": "3 tours – repos 45 s entre les tours",
+      "exercices": [
+       {
+        "nom": "Élévations latérales",
+        "series": null,
+        "repetitions": "12",
+        "charge": "1 à 3 kg",
+        "repos": null,
+        "tempo": null,
+        "consignes": "Monte jusqu’à hauteur d’épaules, coudes légèrement pliés."
+       },
+       {
+        "nom": "Curl marteau",
+        "series": null,
+        "repetitions": "12",
+        "charge": "3 à 6 kg",
+        "repos": null,
+        "tempo": null,
+        "consignes": "Paumes face à face, coudes collés."
+       },
+       {
+        "nom": "Extension triceps au-dessus de la tête",
+        "series": null,
+        "repetitions": "12",
+        "charge": "un haltère de 3 à 6 kg",
+        "repos": null,
+        "tempo": null,
+        "consignes": "Coudes près des oreilles, descends derrière la tête."
+       },
+       {
+        "nom": "Développé Arnold",
+        "series": null,
+        "repetitions": "10",
+        "charge": "2 à 5 kg",
+        "repos": null,
+        "tempo": null,
+        "consignes": "Pivote les poignets en montant, gaine le ventre."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Étirement des triceps et des épaules, 30 s de chaque côté.",
+    "notes": null
+   }
+  },
+  {
+   "titre": "Grand étirement après une journée debout",
+   "description": "Pour soulager les jambes lourdes et le bas du dos après une longue journée.",
+   "duree_minutes": 15,
+   "materiel": [
+    "Tapis"
+   ],
+   "type": "Étirements",
+   "niveau": "tous",
+   "contenu": {
+    "nom": "Grand étirement après une journée debout",
+    "jour": null,
+    "duree": "15 min",
+    "echauffement": null,
+    "blocs": [
+     {
+      "titre": "Étirements",
+      "format": "1 tour",
+      "exercices": [
+       {
+        "nom": "Étirement des mollets contre un mur",
+        "series": null,
+        "repetitions": "45 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Talon arrière au sol, jambe tendue."
+       },
+       {
+        "nom": "Étirement des quadriceps allongée sur le côté",
+        "series": null,
+        "repetitions": "45 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Talon vers la fesse, genoux serrés."
+       },
+       {
+        "nom": "Chien tête en bas",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Pédale doucement avec les talons."
+       },
+       {
+        "nom": "Étirement des ischios assise",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Jambes tendues, dos long, penche-toi depuis les hanches."
+       },
+       {
+        "nom": "Genoux à la poitrine",
+        "series": null,
+        "repetitions": "1 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Allongée, berce-toi doucement de gauche à droite."
+       },
+       {
+        "nom": "Torsion allongée",
+        "series": null,
+        "repetitions": "45 s / côté",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Épaules au sol, laisse le genou tomber de l’autre côté."
+       },
+       {
+        "nom": "Jambes contre le mur",
+        "series": null,
+        "repetitions": "2 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Le meilleur pour des jambes légères. Ferme les yeux."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": null,
+    "notes": null
+   }
+  },
+  {
+   "titre": "Séance complète 30 minutes",
+   "description": "Une vraie séance, sans matériel : renfo, cardio et gainage.",
+   "duree_minutes": 30,
+   "materiel": [],
+   "type": "Renfo",
+   "niveau": "intermediaire",
+   "contenu": {
+    "nom": "Séance complète 30 minutes",
+    "jour": null,
+    "duree": "30 min",
+    "echauffement": "4 min : 2 tours de 10 jumping jacks, 10 squats, 5 inchworms.",
+    "blocs": [
+     {
+      "titre": "Bas du corps",
+      "format": "3 tours – repos 1 min entre les tours",
+      "exercices": [
+       {
+        "nom": "Squats pulsés",
+        "series": null,
+        "repetitions": "15",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Reste en bas et fais de petits rebonds, puis remonte."
+       },
+       {
+        "nom": "Fentes sautées ou alternées",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "6 par jambe, en douceur à la réception."
+       },
+       {
+        "nom": "Pont fessier",
+        "series": null,
+        "repetitions": "15",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Serre en haut 2 secondes."
+       }
+      ]
+     },
+     {
+      "titre": "Haut du corps",
+      "format": "3 tours – repos 1 min entre les tours",
+      "exercices": [
+       {
+        "nom": "Pompes",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Sur les genoux si besoin."
+       },
+       {
+        "nom": "Superman",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Décolle bras et jambes, regard vers le sol."
+       },
+       {
+        "nom": "Planche épaules touchées",
+        "series": null,
+        "repetitions": "16",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Bassin immobile."
+       }
+      ]
+     },
+     {
+      "titre": "Finisher",
+      "format": "Tabata",
+      "exercices": [
+       {
+        "nom": "Mountain climbers",
+        "series": null,
+        "repetitions": "20 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "À fond, tu y es presque !"
+       },
+       {
+        "nom": "Planche sur les coudes",
+        "series": null,
+        "repetitions": "20 s",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Tiens bon, respire."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "3 min d’étirements : cuisses, fessiers, épaules.",
+    "notes": "Bois un grand verre d’eau après, tu l’as bien mérité 💛"
+   }
+  },
+  {
+   "titre": "Marche & renfo doux",
+   "description": "30 minutes pour bouger en douceur : marche active à la maison et renfo léger.",
+   "duree_minutes": 30,
+   "materiel": [],
+   "type": "Marche à la maison",
+   "niveau": "debutante",
+   "contenu": {
+    "nom": "Marche & renfo doux",
+    "jour": null,
+    "duree": "30 min",
+    "echauffement": "3 min de marche tranquille sur place.",
+    "blocs": [
+     {
+      "titre": "Marche",
+      "format": "1 tour",
+      "exercices": [
+       {
+        "nom": "Marche rapide sur place",
+        "series": null,
+        "repetitions": "5 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Rythme soutenu, bras actifs."
+       },
+       {
+        "nom": "Marche genoux hauts",
+        "series": null,
+        "repetitions": "2 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Garde le dos droit."
+       },
+       {
+        "nom": "Marche rapide sur place",
+        "series": null,
+        "repetitions": "5 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Garde ce rythme."
+       }
+      ]
+     },
+     {
+      "titre": "Renfo doux",
+      "format": "2 tours – repos 1 min entre les tours",
+      "exercices": [
+       {
+        "nom": "Assis-debout",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Sur une chaise ou sans, à ton rythme."
+       },
+       {
+        "nom": "Pompes contre le mur",
+        "series": null,
+        "repetitions": "10",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Corps droit, coudes près du corps."
+       },
+       {
+        "nom": "Pont fessier",
+        "series": null,
+        "repetitions": "12",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Pousse dans les talons."
+       }
+      ]
+     },
+     {
+      "titre": "Retour à la marche",
+      "format": "1 tour",
+      "exercices": [
+       {
+        "nom": "Marche lente sur place",
+        "series": null,
+        "repetitions": "3 min",
+        "charge": null,
+        "repos": null,
+        "tempo": null,
+        "consignes": "Ralentis progressivement, respire."
+       }
+      ]
+     }
+    ],
+    "retour_au_calme": "Étirements des mollets et des cuisses, 2 min.",
+    "notes": null
+   }
+  }
+ ]
+}

@@ -1961,3 +1961,22 @@ Tes clientes coachées sans suivi sport avaient déjà le droit d'utiliser les s
 1. Sur la fiche de ta cliente test, décoche **Suivi sport** → Enregistrer. Côté cliente : la carte « ⚡ Séances express » est sur l'accueil ; touche-la, puis « ▶ C'est parti » sur une séance.
 2. **Tableau de bord** → **Un message aux clientes sans suivi sport** → envoie la notification **une seule fois**. Le message te dit combien de clientes l'ont reçue.
 3. Recoche **Suivi sport** sur ta cliente test si besoin.
+
+## 20 nouvelles séances express
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+J'ai préparé 20 nouvelles séances express, de 5 à 30 minutes : mobilité (réveil, pause bureau, hanches et dos), renfo (fessiers, haut du corps à l'élastique, haltères, chaise, chambre d'hôtel, séance complète 30 min), cardio (Tabata, sans sauts, AMRAP), gainage, étirements (du soir, après une journée debout) et marche à la maison. La plupart se font sans matériel ou avec un tapis. Chaque exercice a sa consigne, et les séances se jouent en mode guidé (chronos, tours, Tabata, EMOM, AMRAP).
+
+### Les ajouter
+
+1. Menu **Séances express** : en haut, la carte **20 nouvelles séances prêtes à ajouter ⚡** liste leurs titres.
+2. Laisse cochée **Les publier tout de suite** (ou décoche-la pour les relire une par une avant de les publier).
+3. **Ajouter les 20 nouvelles séances**. La carte disparaît ensuite. Une séance qui porte déjà le même titre dans ta bibliothèque n'est pas ajoutée en double.
+
+Chaque séance reste modifiable comme les autres (ouvre-la → modifie → Enregistrer).
+
+### Tester
+
+1. Après l'ajout, ouvre **Circuit chambre d'hôtel** : 20 min, Renfo, sans matériel, « Publiée ».
+2. Avec ta cliente test : **Séances express** → filtre **5 min** → **Réveil tout en douceur** → « ▶ C'est parti » : la séance se joue étape par étape, avec les chronos.

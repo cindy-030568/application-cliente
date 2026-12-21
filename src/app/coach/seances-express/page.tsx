@@ -3,7 +3,9 @@ import Link from "next/link";
 import { IconePlus } from "@/components/icones";
 import { Carte, Etiquette, LienBouton, Message, Surtitre } from "@/components/ui";
 import { exigerCoach } from "@/lib/auth";
-import { DEMANDE_SEANCE_EXPRESS, CONSIGNE_SEANCE_EXPRESS, libelleNiveau } from "@/lib/seances-express";
+import { DEMANDE_SEANCE_EXPRESS, CONSIGNE_SEANCE_EXPRESS, libelleNiveau, lireSeancesDepart } from "@/lib/seances-express";
+import depart from "../../../../data/seances-express-depart.json";
+import { ImportSeancesDepart } from "./import-depart";
 import { lireSeancesExpress } from "@/lib/seances-express-serveur";
 import { BoutonCopier } from "../clientes/[id]/programme-sportif/composants";
 import { MESSAGE_EXPRESS_SANS_SPORT } from "@/lib/annonces";
@@ -24,6 +26,8 @@ export default async function PageSeancesExpress() {
       .eq("formule", "coaching")
       .in("statut", ["active", "terminee"]),
   ]);
+  const titres = new Set((seances ?? []).map((x) => x.titre.trim().toLowerCase()));
+  const aAjouter = seances === null ? [] : lireSeancesDepart(depart).filter((x) => !titres.has(x.titre.toLowerCase()));
   const nbFaites = new Map<string, number>();
   for (const f of faites ?? []) nbFaites.set(f.seance_express_id as string, (nbFaites.get(f.seance_express_id as string) ?? 0) + 1);
   return (
@@ -40,6 +44,23 @@ export default async function PageSeancesExpress() {
           <IconePlus className="size-5" /> Nouvelle séance
         </LienBouton>
       </div>
+
+      {aAjouter.length > 0 && (
+        <Carte className="flex flex-col gap-3 ring-2 ring-accent/30">
+          <h2 className="font-titre text-lg font-bold">{aAjouter.length} nouvelles séances prêtes à ajouter ⚡</h2>
+          <p className="text-[14px] text-texte-2">
+            De 5 à 30 min, pour tous les niveaux : mobilité, renfo, cardio, gainage, étirements et marche à la maison, surtout sans matériel ou avec un tapis.
+          </p>
+          <ul className="flex flex-wrap gap-1.5 text-[13px]">
+            {aAjouter.map((x) => (
+              <li key={x.titre} className="rounded-full bg-creme px-3 py-1">
+                {x.titre} · {x.duree_minutes} min
+              </li>
+            ))}
+          </ul>
+          <ImportSeancesDepart nombre={aAjouter.length} />
+        </Carte>
+      )}
 
       <Carte className="flex flex-col gap-4">
         <h2 className="font-titre text-lg font-bold">Préparer une séance avec Claude</h2>

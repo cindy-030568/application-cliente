@@ -127,3 +127,34 @@ export const DEMANDE_SEANCE_EXPRESS = `${CONSIGNE_SEANCE_EXPRESS}
 ---
 
 Voici la séance (PDF ou texte ci-dessous). Retranscris-la FIDÈLEMENT au format application : une seule séance, un seul bloc de code JSON, et rien d’autre (pas d’artefact, pas d’application).`;
+
+/** Une séance express « de départ » (fichier data/seances-express-depart.json), prête à être ajoutée à la bibliothèque. */
+export type SeanceDepart = {
+  titre: string;
+  description: string | null;
+  duree_minutes: DureeExpress;
+  materiel: string[];
+  type: string;
+  niveau: NiveauExpress;
+  contenu: Seance;
+};
+
+/** Relit et vérifie les séances de départ (mêmes règles que la saisie de la coach). Les séances invalides sont écartées. */
+export function lireSeancesDepart(fichier: unknown): SeanceDepart[] {
+  const liste = fichier && typeof fichier === "object" && Array.isArray((fichier as { seances?: unknown }).seances) ? (fichier as { seances: unknown[] }).seances : [];
+  const vus = new Set<string>();
+  return liste.flatMap((brut) => {
+    const o = brut && typeof brut === "object" ? (brut as Record<string, unknown>) : {};
+    const titre = typeof o.titre === "string" ? o.titre.trim().slice(0, 100) : "";
+    const duree = Number(o.duree_minutes);
+    const niveau = String(o.niveau ?? "tous");
+    const type = typeof o.type === "string" ? o.type.trim().slice(0, 40) : "";
+    if (!titre || vus.has(titre) || !type || !(DUREES_EXPRESS as readonly number[]).includes(duree) || !NIVEAUX_EXPRESS.some((n) => n.code === niveau)) return [];
+    const contenu = lireContenuExpress(o.contenu, titre);
+    if (!contenu) return [];
+    vus.add(titre);
+    const materiel = Array.isArray(o.materiel) ? o.materiel.map((m) => String(m).trim().slice(0, 40)).filter(Boolean).slice(0, 15) : [];
+    const description = typeof o.description === "string" ? o.description.trim().slice(0, 500) || null : null;
+    return [{ titre, description, duree_minutes: duree as DureeExpress, materiel, type, niveau: niveau as NiveauExpress, contenu: { ...contenu, nom: titre } }];
+  });
+}
