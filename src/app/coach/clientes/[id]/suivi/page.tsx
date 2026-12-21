@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconePlus, IconeRetour } from "@/components/icones";
-import { Carte, Etiquette, LienBouton, Surtitre, classesBouton } from "@/components/ui";
+import { Carte, LienBouton, Surtitre, classesBouton, cx } from "@/components/ui";
 import { VueSuivi } from "@/components/suivi/vue-suivi";
 import { exigerCoach } from "@/lib/auth";
 import { aujourdhuiParis, bilanAvecPhotos, formaterDate, prochainBilan } from "@/lib/bilan";
 import { chargerBilans, chargerChamps, urlsPhotos } from "@/lib/suivi";
 import { COLONNES_FICHE } from "@/lib/types";
 import type { ClienteListe } from "../../../donnees";
-import { ReglagesSuivi } from "./reglages-suivi";
 import { VueJournal } from "@/components/journal/vue-journal";
 import { lireJournal } from "@/lib/journal-serveur";
 import { ajouterJours } from "@/lib/bilan";
@@ -19,8 +18,17 @@ import { lireCycle, lireSymptomesJournal } from "@/lib/cycle-serveur";
 export const metadata: Metadata = { title: "Suivi" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export default async function PageSuiviCoach({ params }: { params: Promise<{ id: string }> }) {
+type Vue = "semaines" | "bilans" | "evolution" | "photos" | "cycle";
+
+export default async function PageSuiviCoach({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ vue?: string }>;
+}) {
   const { id } = await params;
+  const { vue: vueDemandee } = await searchParams;
   if (!UUID.test(id)) notFound();
   const { supabase } = await exigerCoach();
   const { data: c } = await supabase
@@ -50,59 +58,93 @@ export default async function PageSuiviCoach({ params }: { params: Promise<{ id:
     ? new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" }).format(new Date(c.derniere_visite))
     : null;
 
+  const aTraiter = bilans.filter((b) => b.echeance && !b.retour).length;
+  const avecCycle = Boolean(cycle && cycle.mode !== "aucun");
+  // L'ordre des onglets : ce que tu regardes le plus souvent d'abord.
+  const onglets: { cle: Vue; label: string; detail?: string }[] = [
+    ...(journal ? [{ cle: "semaines" as const, label: "Semaine par semaine" }] : []),
+    { cle: "bilans", label: "Bilans", detail: aTraiter ? `${aTraiter} à traiter` : bilans.length ? String(bilans.length) : undefined },
+    { cle: "evolution", label: "Évolution" },
+    { cle: "photos", label: "Photos", detail: photos.length ? String(photos.length) : undefined },
+    ...(avecCycle ? [{ cle: "cycle" as const, label: cycle!.mode === "cycle" ? "Cycle" : "Périménopause" }] : []),
+  ];
+  const vue: Vue = onglets.some((o) => o.cle === vueDemandee) ? (vueDemandee as Vue) : onglets[0].cle;
+  const lienVue = (v: Vue) => (v === onglets[0].cle ? `/coach/clientes/${id}/suivi` : `/coach/clientes/${id}/suivi?vue=${v}`);
+  const vueBilans = (sections: ("evolution" | "photos" | "historique")[]) => (
+    <VueSuivi
+      champs={champs}
+      bilans={bilans}
+      photos={photos}
+      masquerPoids={c.masquer_graph_poids}
+      sansChiffres={false}
+      lienBilan="/coach/bilans/"
+      jours={c.frequence_bilan_jours}
+      vueCoach
+      sections={sections}
+    />
+  );
+
   return (
     <div className="flex flex-col gap-6">
       <Link href={`/coach/clientes/${id}`} className="inline-flex items-center gap-1 text-[14px] text-texte-2">
         <IconeRetour className="size-4" /> Fiche de {c.profils.prenom}
       </Link>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+
+      <header className="flex flex-col gap-3">
         <div>
-          <Surtitre>Suivi et bilans</Surtitre>
+          <Surtitre>Son suivi</Surtitre>
           <h1 className="font-titre text-[32px] font-bold leading-tight">
             {c.profils.prenom} {c.profils.nom}
           </h1>
-          <div className="mt-1 flex flex-wrap items-center gap-3 text-[14px] text-texte-2">
-            {prochain && <span>Prochain bilan : {formaterDate(prochain)}{bilanAvecPhotos(c.date_debut, c.frequence_bilan_jours, prochain) ? " · avec photos 📸" : ""}</span>}
-            <span>Bilan tous les {c.frequence_bilan_jours} jours</span>
-            <span>{derniereVisite ? `Dernière visite : ${derniereVisite}` : "Jamais connectée"}</span>
-            {c.mode_sans_chiffres && <Etiquette ton="sable">Mode sans chiffres</Etiquette>}
+        </div>
+        <dl className="flex flex-wrap gap-2 text-[13.5px]">
+          {prochain && (
+            <div className="rounded-full bg-blanc-casse px-3.5 py-1.5 shadow-douce">
+              <dt className="sr-only">Prochain bilan</dt>
+              <dd>
+                📅 Prochain bilan : <strong className="font-medium">{formaterDate(prochain, { year: undefined })}</strong>
+                {bilanAvecPhotos(c.date_debut, c.frequence_bilan_jours, prochain) ? " · avec photos" : ""}
+              </dd>
+            </div>
+          )}
+          <div className="rounded-full bg-blanc-casse px-3.5 py-1.5 shadow-douce">
+            <dt className="sr-only">Rythme</dt>
+            <dd>Bilan tous les {c.frequence_bilan_jours} jours</dd>
           </div>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <a href={`/coach/clientes/${id}/suivi/export`} className={classesBouton("contour")} download>
-            Exporter (Excel / CSV)
-          </a>
-          <LienBouton href={`/coach/clientes/${id}/suivi/nouveau?depart=1`} variante="contour">
-            <IconePlus className="size-5" /> Photos de départ
-          </LienBouton>
-          <LienBouton href={`/coach/clientes/${id}/suivi/nouveau`}>
-            <IconePlus className="size-5" /> Saisir un bilan
-          </LienBouton>
-        </div>
-      </div>
+          <div className="rounded-full bg-blanc-casse px-3.5 py-1.5 shadow-douce">
+            <dt className="sr-only">Dernière visite</dt>
+            <dd>{derniereVisite ? `Vue le ${derniereVisite}` : "Jamais connectée"}</dd>
+          </div>
+        </dl>
+        {aTraiter > 0 && vue !== "bilans" && (
+          <Link
+            href={lienVue("bilans")}
+            className="flex w-fit items-center gap-2 rounded-full bg-accent-pale px-4 py-2 text-[14px] font-medium text-chocolat"
+          >
+            ✉️ {aTraiter === 1 ? "1 bilan attend ton retour" : `${aTraiter} bilans attendent ton retour`} →
+          </Link>
+        )}
+      </header>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <VueSuivi
-          champs={champs}
-          bilans={bilans}
-          photos={photos}
-          masquerPoids={c.masquer_graph_poids}
-          sansChiffres={false}
-          lienBilan="/coach/bilans/"
-          jours={c.frequence_bilan_jours}
-          vueCoach
-        />
-        <Carte className="flex h-fit flex-col gap-4">
-          <h2 className="font-titre text-lg font-bold">Réglages de son suivi</h2>
-          <ReglagesSuivi
-            clienteId={id}
-            sansChiffres={c.mode_sans_chiffres}
-            masquerPoids={c.masquer_graph_poids}
-          />
-        </Carte>
-      </div>
+      <nav aria-label="Son suivi" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        {onglets.map((o) => (
+          <Link
+            key={o.cle}
+            href={lienVue(o.cle)}
+            scroll={false}
+            aria-current={o.cle === vue ? "page" : undefined}
+            className={cx(
+              "shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[14.5px] transition-colors",
+              o.cle === vue ? "bg-chocolat text-creme" : "bg-blanc-casse text-chocolat shadow-douce hover:bg-white",
+            )}
+          >
+            {o.label}
+            {o.detail && <span className={cx("ml-1.5 text-[12.5px]", o.cle === vue ? "text-creme/80" : "text-texte-2")}>· {o.detail}</span>}
+          </Link>
+        ))}
+      </nav>
 
-      {journal && (
+      {vue === "semaines" && journal && (
         <Carte className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -121,7 +163,38 @@ export default async function PageSuiviCoach({ params }: { params: Promise<{ id:
         </Carte>
       )}
 
-      {cycle && cycle.mode !== "aucun" && (
+      {vue === "bilans" && (
+        <section className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[14px] text-texte-2">Ses bilans, du plus récent au plus ancien. Touche un bilan pour l’ouvrir et lui répondre.</p>
+            <div className="flex flex-wrap gap-2">
+              <a href={`/coach/clientes/${id}/suivi/export`} className={classesBouton("contour")} download>
+                Exporter (Excel / CSV)
+              </a>
+              <LienBouton href={`/coach/clientes/${id}/suivi/nouveau`} variante="contour">
+                <IconePlus className="size-5" /> Saisir un bilan
+              </LienBouton>
+            </div>
+          </div>
+          {vueBilans(["historique"])}
+        </section>
+      )}
+
+      {vue === "evolution" && vueBilans(["evolution"])}
+
+      {vue === "photos" && (
+        <section className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[14px] text-texte-2">Ses photos de bilan, côte à côte pour comparer.</p>
+            <LienBouton href={`/coach/clientes/${id}/suivi/nouveau?depart=1`} variante="contour">
+              <IconePlus className="size-5" /> Ajouter ses photos de départ
+            </LienBouton>
+          </div>
+          {photos.length > 0 ? vueBilans(["photos"]) : <p className="text-[14px] text-texte-2">Pas encore de photo.</p>}
+        </section>
+      )}
+
+      {vue === "cycle" && cycle && cycle.mode !== "aucun" && (
         <Carte className="flex flex-col gap-2">
           <h2 className="font-titre text-xl font-bold">{cycle.mode === "cycle" ? "Son cycle" : "Sa périménopause"}</h2>
           {cycle.mode === "cycle" ? (

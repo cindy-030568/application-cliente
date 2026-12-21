@@ -26,6 +26,7 @@ export function VueSuivi({
   lienBilan,
   jours,
   vueCoach = false,
+  sections = ["evolution", "photos", "historique"],
 }: {
   champs: ChampMesure[];
   bilans: Bilan[];
@@ -36,7 +37,11 @@ export function VueSuivi({
   lienBilan: string;
   jours: number;
   vueCoach?: boolean;
+  /** Parties à afficher (toutes par défaut). Une seule : sans son titre (l'onglet le donne déjà). */
+  sections?: ("evolution" | "photos" | "historique")[];
 }) {
+  const voir = new Set(sections);
+  const titres = sections.length > 1;
   const champsGraphiques = champs.filter(
     (c) => (c.type === "nombre" || c.type === "echelle") && !(masquerPoids && c.est_poids && !vueCoach),
   );
@@ -50,11 +55,16 @@ export function VueSuivi({
 
   return (
     <div className="flex flex-col gap-8">
-      {avecDonnees.length > 0 && (
-        <section className="flex flex-col gap-3" aria-labelledby="titre-evolution">
-          <Surtitre>
-            <span id="titre-evolution">Mon évolution</span>
-          </Surtitre>
+      {voir.has("evolution") && !titres && avecDonnees.length === 0 && (
+        <p className="text-[14px] text-texte-2">Pas encore assez de bilans pour tracer une courbe.</p>
+      )}
+      {voir.has("evolution") && avecDonnees.length > 0 && (
+        <section className="flex flex-col gap-3" aria-label="Évolution">
+          {titres && (
+            <Surtitre>
+              <span>Mon évolution</span>
+            </Surtitre>
+          )}
           {vueCoach && masquerPoids && (
             <p className="text-[13px] text-texte-2">Le graphique du poids est masqué pour elle.</p>
           )}
@@ -72,89 +82,95 @@ export function VueSuivi({
         </section>
       )}
 
-      {!sansChiffres && photos.length > 0 && (
-        <section className="flex flex-col gap-3" aria-labelledby="titre-photos">
-          <Surtitre>
-            <span id="titre-photos">Photos avant / après</span>
-          </Surtitre>
+      {voir.has("photos") && !sansChiffres && photos.length > 0 && (
+        <section className="flex flex-col gap-3" aria-label="Photos avant / après">
+          {titres && (
+            <Surtitre>
+              <span>Photos avant / après</span>
+            </Surtitre>
+          )}
           <ComparatifPhotos photos={photos} />
         </section>
       )}
 
-      <section className="flex flex-col gap-3" aria-labelledby="titre-historique">
-        <Surtitre>
-          <span id="titre-historique">Historique</span>
-        </Surtitre>
-        {bilans.length === 0 ? (
-          <p className="text-[14px] text-texte-2">Aucun bilan pour l’instant.</p>
-        ) : (
-          <>
-            <ul className="flex flex-col divide-y divide-ligne overflow-hidden rounded-carte bg-blanc-casse shadow-douce">
-              {bilans.map((b) => (
-                <li key={b.id}>
-                  <Link
-                    href={`${lienBilan}${b.id}`}
-                    className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-sable/40"
-                  >
-                    <span className="flex flex-col">
-                      <span className="text-[15px] font-medium">{formatDate.format(Date.parse(b.date_mesure))}</span>
-                      <span className="text-[13px] text-texte-2">
-                        {b.echeance ? "Bilan" : "Saisie libre"}
-                        {b.photos.length > 0 && ` · ${b.photos.length} photo${b.photos.length > 1 ? "s" : ""}`}
+      {voir.has("historique") && (
+        <section className="flex flex-col gap-3" aria-label="Historique">
+          {titres && (
+            <Surtitre>
+              <span>Historique</span>
+            </Surtitre>
+          )}
+          {bilans.length === 0 ? (
+            <p className="text-[14px] text-texte-2">Aucun bilan pour l’instant.</p>
+          ) : (
+            <>
+              <ul className="flex flex-col divide-y divide-ligne overflow-hidden rounded-carte bg-blanc-casse shadow-douce">
+                {bilans.map((b) => (
+                  <li key={b.id}>
+                    <Link
+                      href={`${lienBilan}${b.id}`}
+                      className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-sable/40"
+                    >
+                      <span className="flex flex-col">
+                        <span className="text-[15px] font-medium">{formatDate.format(Date.parse(b.date_mesure))}</span>
+                        <span className="text-[13px] text-texte-2">
+                          {b.echeance ? "Bilan" : "Saisie libre"}
+                          {b.photos.length > 0 && ` · ${b.photos.length} photo${b.photos.length > 1 ? "s" : ""}`}
+                        </span>
                       </span>
-                    </span>
-                    {b.retour ? (
-                      <Etiquette ton={!vueCoach && !b.retour.lu_le ? "rose" : "vert"}>
-                        {!vueCoach && !b.retour.lu_le ? "Nouveau retour" : "Retour envoyé"}
-                      </Etiquette>
-                    ) : vueCoach && b.echeance ? (
-                      <Etiquette ton="sable">À traiter</Etiquette>
-                    ) : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                      {b.retour ? (
+                        <Etiquette ton={!vueCoach && !b.retour.lu_le ? "rose" : "vert"}>
+                          {!vueCoach && !b.retour.lu_le ? "Nouveau retour" : "Retour envoyé"}
+                        </Etiquette>
+                      ) : vueCoach && b.echeance ? (
+                        <Etiquette ton="sable">À traiter</Etiquette>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
 
-            {colonnes.length > 0 && (
-              <details className="group">
-                <summary className="cursor-pointer text-[14px] text-texte-2 hover:text-chocolat">
-                  Voir en tableau
-                </summary>
-                <div className="mt-3 overflow-x-auto rounded-carte bg-blanc-casse shadow-douce">
-                  <table className="w-max min-w-full border-collapse text-[13.5px]">
-                    <thead>
-                      <tr className="text-left text-texte-2">
-                        <th scope="col" className="sticky left-0 bg-blanc-casse px-3 py-2.5 font-medium">
-                          Date
-                        </th>
-                        {colonnes.map((c) => (
-                          <th key={c.id} scope="col" className="px-3 py-2.5 font-medium">
-                            {libelleChamp(c, jours)}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="tabular-nums">
-                      {bilans.map((b) => (
-                        <tr key={b.id} className="border-t border-ligne">
-                          <th scope="row" className="sticky left-0 bg-blanc-casse px-3 py-2.5 text-left font-normal">
-                            {formatDate.format(Date.parse(b.date_mesure))}
+              {colonnes.length > 0 && (
+                <details className="group">
+                  <summary className="cursor-pointer text-[14px] text-texte-2 hover:text-chocolat">
+                    Voir en tableau
+                  </summary>
+                  <div className="mt-3 overflow-x-auto rounded-carte bg-blanc-casse shadow-douce">
+                    <table className="w-max min-w-full border-collapse text-[13.5px]">
+                      <thead>
+                        <tr className="text-left text-texte-2">
+                          <th scope="col" className="sticky left-0 bg-blanc-casse px-3 py-2.5 font-medium">
+                            Date
                           </th>
                           {colonnes.map((c) => (
-                            <td key={c.id} className="px-3 py-2.5">
-                              {valeurAffichee(c, b) ?? "—"}
-                            </td>
+                            <th key={c.id} scope="col" className="px-3 py-2.5 font-medium">
+                              {libelleChamp(c, jours)}
+                            </th>
                           ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
-            )}
-          </>
-        )}
-      </section>
+                      </thead>
+                      <tbody className="tabular-nums">
+                        {bilans.map((b) => (
+                          <tr key={b.id} className="border-t border-ligne">
+                            <th scope="row" className="sticky left-0 bg-blanc-casse px-3 py-2.5 text-left font-normal">
+                              {formatDate.format(Date.parse(b.date_mesure))}
+                            </th>
+                            {colonnes.map((c) => (
+                              <td key={c.id} className="px-3 py-2.5">
+                                {valeurAffichee(c, b) ?? "—"}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              )}
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }

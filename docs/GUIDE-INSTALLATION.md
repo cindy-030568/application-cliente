@@ -1919,9 +1919,30 @@ Sur un ordinateur ancien (Windows 7 ou 8, vieux Mac), le navigateur peut être t
 
 Pas de mise à jour de la base de données à faire pour cette partie.
 
-Dans **Ouvrir son suivi → Réglages de son suivi**, les champs « Prochain rendez-vous » et « Lien de visio » ont disparu : il ne reste que « Mode sans chiffres » et « Masquer le graphique du poids ». Le chiffre « Prochain rendez-vous » en haut de la fiche et la carte « Prochain rendez-vous » sur l'accueil de tes clientes ont aussi disparu. Ta visio du mois (Avec Cindy) ne change pas.
+Les champs « Prochain rendez-vous » et « Lien de visio » ont disparu de la fiche. Le chiffre « Prochain rendez-vous » en haut de la fiche et la carte « Prochain rendez-vous » sur l'accueil de tes clientes ont aussi disparu. Ta visio du mois (Avec Cindy) ne change pas.
 
 ### Tester
 
-1. Fiche d'une cliente → **Ouvrir son suivi** : la carte « Réglages de son suivi » ne montre plus que les deux cases à cocher et **Enregistrer**.
-2. Coche **Masquer le graphique du poids** → Enregistrer → « Réglages du suivi enregistrés. » Décoche-la ensuite si besoin.
+1. Fiche d'une cliente : le « Prochain rendez-vous » n'est plus dans les chiffres du haut.
+2. Avec ta cliente test, sur téléphone : l'accueil n'affiche plus de carte « Prochain rendez-vous ».
+
+## Le suivi d'une cliente, plus lisible
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+Fiche d'une cliente → **Ouvrir son suivi et ses bilans**. La page est rangée en onglets, dans l'ordre où tu en as besoin :
+
+- **En haut** : son nom, son prochain bilan, son rythme de bilans et sa dernière visite. Si un bilan attend ton retour, un lien rose « 1 bilan attend ton retour » t'y emmène.
+- **Semaine par semaine** (s'ouvre en premier) : son journal quotidien, comme avant (synthèse, semaine par semaine, courbes), avec l'export du journal.
+- **Bilans** : la liste de ses bilans (« À traiter » ou « Retour envoyé »), le tableau, et les boutons **Exporter (Excel / CSV)** et **Saisir un bilan**.
+- **Évolution** : les courbes de ses bilans.
+- **Photos** : ses photos avant / après, et le bouton **Ajouter ses photos de départ**.
+- **Cycle** ou **Périménopause** : seulement si ta cliente a choisi ce suivi.
+
+La carte « Réglages de son suivi » (mode sans chiffres, masquer le graphique du poids) a disparu : tu ne t'en servais pas.
+
+### Tester
+
+1. Ouvre le suivi de ta cliente test : la page s'ouvre directement sur **Semaine par semaine**, sans boutons ni graphiques avant.
+2. Onglet **Bilans** : touche un bilan, il s'ouvre ; reviens, puis essaie **Exporter (Excel / CSV)**.
+3. Onglets **Évolution** et **Photos** : les courbes, puis les photos et le bouton des photos de départ.
