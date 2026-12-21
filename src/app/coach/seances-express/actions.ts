@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { DUREES_EXPRESS, NIVEAUX_EXPRESS, extraireSeance, lireListe, lireSeancesDepart } from "@/lib/seances-express";
 import depart from "../../../../data/seances-express-depart.json";
 import { configurationRappels, envoyerAnnonce } from "@/lib/envoi-rappels";
@@ -145,8 +146,6 @@ export async function importerSeancesDepart(publier: boolean): Promise<EtatExpre
     .insert(nouvelles.map((x) => ({ ...x, publiee: publier, visibilite: "toutes" })));
   if (error) return { erreur: erreurBase(error.code) };
   rafraichir();
-  const n = nouvelles.length;
-  return {
-    succes: `${n} séance${n > 1 ? "s" : ""} ajoutée${n > 1 ? "s" : ""} ✓ ${publier ? "Elles sont déjà visibles par tes clientes." : "Elles sont en brouillon : ouvre-les, relis-les, puis « Publier »."}`,
-  };
+  // La carte d'ajout disparaît une fois tout ajouté : la confirmation s'affiche en haut de la page.
+  redirect(`/coach/seances-express?ajoutees=${nouvelles.length}${publier ? "" : "&brouillon=1"}`);
 }

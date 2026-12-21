@@ -34,6 +34,8 @@ import { EnTete } from "./composants";
 import { etatDefi, texteProgression, typeDefi } from "@/lib/defis";
 import { defisDeLaCliente } from "@/lib/defis-serveur";
 import { Jauge } from "./defis/participation";
+import { CarteFetes } from "@/components/fetes/module-fetes";
+import { motDuJourFetes, saisonAffichee } from "@/lib/fetes";
 
 export default async function PageAccueil() {
   const { supabase, profil, fiche, reglages } = await exigerCliente();
@@ -130,6 +132,8 @@ export default async function PageAccueil() {
       />
 
       <div className="flex flex-col gap-4 px-5 pt-4">
+        {/* Spécial fêtes : du 20 décembre au 2 janvier, chaque année. */}
+        {saisonAffichee(auj) !== null && <CarteFetes href="/fetes" mot={motDuJourFetes(auj)} />}
         <AnnoncesAccueil
           annonces={[...(mots ?? []).map((m) => ({ id: `m-${m.id}`, texte: m.texte as string, lien: null })), ...(annonces ?? [])]}
         />

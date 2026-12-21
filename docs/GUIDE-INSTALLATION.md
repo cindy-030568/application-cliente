@@ -1980,3 +1980,22 @@ Chaque séance reste modifiable comme les autres (ouvre-la → modifie → Enreg
 
 1. Après l'ajout, ouvre **Circuit chambre d'hôtel** : 20 min, Renfo, sans matériel, « Publiée ».
 2. Avec ta cliente test : **Séances express** → filtre **5 min** → **Réveil tout en douceur** → « ▶ C'est parti » : la séance se joue étape par étape, avec les chronos.
+
+## Module « Spécial fêtes » 🎄
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+Chaque année, **du 20 décembre au 2 janvier**, une carte **Spécial fêtes** apparaît tout en haut de l'accueil de tes clientes (coachées et abonnées), avec un petit mot qui change selon le jour (« Plus que 3 jours avant le réveillon de Noël », « Joyeux Noël », « Bon réveillon »…). Elle ouvre une page avec :
+
+- **Mes repères pour les repas de fête** : avant, pendant, le lendemain et entre deux fêtes. Sans culpabilité, sans « rattrapage », sans balance.
+- **Mon mini-défi des fêtes** : 8 petites choses à cocher (balade digestive, verre d'eau, dessert savouré sans culpabiliser, vraie nuit de sommeil…). Aucun chiffre. Les cases sont gardées sur son téléphone, rien ne t'est envoyé, et tout repart à zéro l'année suivante.
+- **Mes recettes pour les fêtes** : une sélection parmi tes recettes (apéro/entrée, plat de fête, dessert, et des recettes toutes simples pour entre deux fêtes). Une cliente coachée ne voit que celles adaptées à ses repas (celles qu'elle peut ouvrir) ; une abonnée voit toutes celles qui sont publiées.
+- **Bouger pendant les fêtes** : Marche active dans le salon, Mobilité hanches & dos, Réveil tout en douceur, Cardio sans sauts, Circuit chambre d'hôtel. Elles n'apparaissent qu'une fois **ajoutées et publiées** (carte « 20 nouvelles séances » du menu Séances express), plus un lien vers toutes tes séances express.
+
+Le 3 janvier, la carte disparaît toute seule ; elle revient le 20 décembre suivant. Il n'y a rien à faire de ton côté. Les textes sont écrits dans l'appli : si tu veux en changer un, dis-le-moi.
+
+### Tester
+
+1. Avec ta cliente test (coachée) : la carte **Spécial fêtes** est en haut de l'accueil → touche-la.
+2. Ouvre **Le lendemain** dans les repères, coche une case du mini-défi, ferme l'appli et rouvre la page : la case est toujours cochée.
+3. Avec une abonnée test : **Spécial fêtes** → touche **Mousse chocolat-skyr & framboises** : la recette s'ouvre.

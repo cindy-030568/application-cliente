@@ -13,6 +13,8 @@ const ENV_TEST = {
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test",
   SUPABASE_SECRET_KEY: "sb_secret_test",
   // Connecteur Claude : adresse de retour de test (en production, seulement claude.ai / claude.com).
+  // Module « Spécial fêtes » visible toute l’année pendant les tests (en vrai : 20 décembre → 2 janvier).
+  FETES_TOUJOURS: "1",
   OAUTH_REDIRECTIONS_TEST: "http://127.0.0.1:54321/__test/retour-claude",
   SITE_URL: `http://localhost:${PORT}`,
   // Aucun envoi réel pendant les tests : ni email, ni notification.

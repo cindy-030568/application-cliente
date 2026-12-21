@@ -80,7 +80,7 @@ test("séances express : la coach ajoute les 20 nouvelles séances préparées, 
   await carte.screenshot({ path: "test-results/express-depart-carte.png" });
   await expect(carte.getByLabel("Les publier tout de suite")).toBeChecked();
   await carte.getByRole("button", { name: "Ajouter les 20 nouvelles séances" }).click();
-  await expect(carte.getByText(/20 séances ajoutées ✓ Elles sont déjà visibles par tes clientes/)).toBeVisible();
+  await expect(page.getByText(/20 séances ajoutées ✓ Elles sont déjà visibles par tes clientes/)).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: /nouvelles séances prêtes à ajouter/ })).toHaveCount(0);
   const seance = page.getByRole("link", { name: /Circuit chambre d’hôtel/ });

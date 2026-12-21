@@ -96,3 +96,11 @@ describe("séances express de départ", () => {
     expect(lireSeancesDepart(null)).toEqual([]);
   });
 });
+
+describe("messageAjoutDepart", () => {
+  it("accorde le nombre et dit où en sont les séances", async () => {
+    const { messageAjoutDepart } = await import("./seances-express");
+    expect(messageAjoutDepart(20, false)).toBe("20 séances ajoutées ✓ Elles sont déjà visibles par tes clientes.");
+    expect(messageAjoutDepart(1, true)).toMatch(/^1 séance ajoutée ✓ Elles sont en brouillon/);
+  });
+});

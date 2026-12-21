@@ -3,7 +3,7 @@ import Link from "next/link";
 import { IconePlus } from "@/components/icones";
 import { Carte, Etiquette, LienBouton, Message, Surtitre } from "@/components/ui";
 import { exigerCoach } from "@/lib/auth";
-import { DEMANDE_SEANCE_EXPRESS, CONSIGNE_SEANCE_EXPRESS, libelleNiveau, lireSeancesDepart } from "@/lib/seances-express";
+import { DEMANDE_SEANCE_EXPRESS, CONSIGNE_SEANCE_EXPRESS, libelleNiveau, lireSeancesDepart, messageAjoutDepart } from "@/lib/seances-express";
 import depart from "../../../../data/seances-express-depart.json";
 import { ImportSeancesDepart } from "./import-depart";
 import { lireSeancesExpress } from "@/lib/seances-express-serveur";
@@ -14,7 +14,9 @@ import { PrevenirSansSport } from "./prevenir-sans-sport";
 export const metadata: Metadata = { title: "Séances express" };
 
 /** Bibliothèque des séances express (séances de secours à la carte). */
-export default async function PageSeancesExpress() {
+export default async function PageSeancesExpress({ searchParams }: { searchParams: Promise<{ ajoutees?: string; brouillon?: string }> }) {
+  const sp = await searchParams;
+  const ajoutees = Number(sp.ajoutees);
   const { supabase } = await exigerCoach();
   const [seances, { data: faites }, sansSport] = await Promise.all([
     lireSeancesExpress(supabase),
@@ -44,6 +46,8 @@ export default async function PageSeancesExpress() {
           <IconePlus className="size-5" /> Nouvelle séance
         </LienBouton>
       </div>
+
+      {Number.isInteger(ajoutees) && ajoutees > 0 && <Message ton="succes">{messageAjoutDepart(ajoutees, sp.brouillon === "1")}</Message>}
 
       {aAjouter.length > 0 && (
         <Carte className="flex flex-col gap-3 ring-2 ring-accent/30">

@@ -15,6 +15,8 @@ import { besoinsQuotidiens, formaterKcal, metabolismeDeBase, type DonneesMetabol
 import { LIBELLES_REPAS_MENU, REPAS_MENU, jourDuMenu } from "@/lib/menus";
 import { lireMenuPublie } from "@/lib/menus-serveur";
 import { CarteAvecCindy } from "@/components/lien/avec-cindy";
+import { CarteFetes } from "@/components/fetes/module-fetes";
+import { motDuJourFetes, saisonAffichee } from "@/lib/fetes";
 import { urlPhotoRecette } from "@/lib/recettes";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -73,6 +75,9 @@ export default async function AccueilAbonnee() {
           <p className="font-main text-[24px] leading-tight text-caramel-texte">{encouragementDuJour(auj)}</p>
         </div>
       </header>
+
+      {/* Spécial fêtes : du 20 décembre au 2 janvier, chaque année. */}
+      {saisonAffichee(auj) !== null && <CarteFetes href="/espace/fetes" mot={motDuJourFetes(auj)} />}
 
       <Link
         href="/espace/journal"

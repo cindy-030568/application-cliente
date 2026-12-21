@@ -158,3 +158,8 @@ export function lireSeancesDepart(fichier: unknown): SeanceDepart[] {
     return [{ titre, description, duree_minutes: duree as DureeExpress, materiel, type, niveau: niveau as NiveauExpress, contenu: { ...contenu, nom: titre } }];
   });
 }
+
+/** Le message affiché à la coach après l'ajout des séances préparées. */
+export function messageAjoutDepart(n: number, brouillon: boolean): string {
+  return `${n} séance${n > 1 ? "s" : ""} ajoutée${n > 1 ? "s" : ""} ✓ ${brouillon ? "Elles sont en brouillon : ouvre-les, relis-les, puis « Publier »." : "Elles sont déjà visibles par tes clientes."}`;
+}
