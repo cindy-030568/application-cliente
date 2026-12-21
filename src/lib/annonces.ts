@@ -26,14 +26,13 @@ export function destinatairesAnnonce(audience: AudienceAnnonce): string {
   return audience === "toutes" ? "toutes tes clientes (suivi + abonnées)" : audience === "abonnees" ? "tes abonnées" : "tes clientes en suivi";
 }
 
-/** Le message affiché à la coach après l'envoi (les abonnées n'ont pas encore de notifications). */
+/** Le message affiché à la coach après l'envoi. */
 export function confirmationAnnonce(audience: AudienceAnnonce, notifier: boolean, clientesNotifiees: number): string {
   let texte = `Publié ✓ Le message reste 24 h sur l’accueil de ${destinatairesAnnonce(audience)}.`;
-  if (notifier && audience !== "abonnees") {
+  if (notifier) {
     const n = clientesNotifiees;
-    texte += ` Notification reçue par ${n} cliente${n > 1 ? "s" : ""} en suivi (celles qui les ont activées).`;
+    texte += ` Notification reçue par ${n} cliente${n > 1 ? "s" : ""} (celles qui les ont activées).`;
   }
-  if (audience !== "coachees") texte += " Tes abonnées le verront en ouvrant leur appli.";
   return texte;
 }
 

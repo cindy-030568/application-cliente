@@ -13,12 +13,16 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { BoutonAbonnement } from "../../boutons-abonnement";
 import { BoutonGerer } from "../../bouton-gerer";
 import { InterrupteurSansChiffres } from "../../sans-chiffres";
+import { ReglagesRappels } from "@/app/(cliente)/profil/rappels";
+import { InterrupteurPreference } from "@/app/(cliente)/profil/interrupteur";
 
 export const metadata: Metadata = { title: "Mon profil" };
 
 export default async function ProfilAbonnee() {
-  const { profil, fiche } = await exigerAbonnee();
+  const { supabase, profil, fiche } = await exigerAbonnee();
   const reglages = await lireReglagesAbonnement(createAdminClient()).catch(() => null);
+  // Défis du mois (0042) : lu à part, sans l'interrupteur si la colonne n'existe pas.
+  const { data: prefDefis } = await supabase.from("clientes").select("defis_notif").eq("id", profil.id).maybeSingle<{ defis_notif: boolean }>();
   const prevue = pausePrevue(fiche, aujourdhuiParis());
   return (
     <div className="pt-encoche flex flex-col gap-5 px-5 pb-6">
@@ -49,6 +53,25 @@ export default async function ProfilAbonnee() {
           <Link href="/espace/profil/arreter" className="w-fit text-[14px] text-texte-2 underline underline-offset-4">
             Arrêter mon abonnement
           </Link>
+        )}
+      </Carte>
+      <Carte className="flex flex-col gap-4">
+        <div>
+          <h2 className="font-titre text-xl font-bold">Mes notifications</h2>
+          <p className="text-[13.5px] text-texte-2">Un petit signe de ma part, directement sur ton téléphone.</p>
+        </div>
+        <ReglagesRappels
+          email={null}
+          clePublique={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
+          invitation="Reçois mes petits mots, ton bilan du mois, ton menu de la semaine et les rappels de nos visios."
+        />
+        {prefDefis && (
+          <InterrupteurPreference
+            cle="defis"
+            actif={prefDefis.defis_notif}
+            titre="Mes défis du mois"
+            detail="Quand un nouveau défi commence, et quand tu en relèves un. Jamais le soir."
+          />
         )}
       </Carte>
       <Link href="/espace/bilan-du-mois" className="flex items-center justify-between rounded-carte bg-blanc-casse p-4 shadow-douce">

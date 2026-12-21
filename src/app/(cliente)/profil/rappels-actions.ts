@@ -1,11 +1,18 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { lireFormule } from "@/lib/abonnees-serveur";
 import { lireSession } from "@/lib/auth";
 import { envoyerPush, type AbonnementPush } from "@/lib/envoi-rappels";
 
 const SESSION_EXPIREE = "Ta session a expiré. Reconnecte-toi, puis réessaie.";
 export type EtatRappels = { erreur?: string; succes?: string };
+
+/** Les deux profils (cliente en suivi et abonnée) utilisent ces réglages. */
+function rafraichirProfils() {
+  revalidatePath("/profil");
+  revalidatePath("/espace/profil");
+}
 
 async function sessionCliente() {
   const session = await lireSession();
@@ -17,7 +24,7 @@ export async function definirRappelsEmail(actif: boolean): Promise<EtatRappels> 
   if (!session) return { erreur: SESSION_EXPIREE };
   const { error } = await session.supabase.rpc("definir_rappels_email", { p_actif: actif === true });
   if (error) return { erreur: "Ça n’a pas fonctionné. Réessaie." };
-  revalidatePath("/profil");
+  rafraichirProfils();
   return {};
 }
 
@@ -39,7 +46,7 @@ export async function enregistrerAppareil(abonnement: Abonnement, appareil: stri
     p_appareil: String(appareil ?? "").slice(0, 60),
   });
   if (error) return { erreur: "Ce téléphone n’a pas pu être enregistré." };
-  revalidatePath("/profil");
+  rafraichirProfils();
   return { succes: "Notifications activées sur ce téléphone." };
 }
 
@@ -48,7 +55,7 @@ export async function retirerAppareil(endpoint: string): Promise<EtatRappels> {
   if (!session) return { erreur: SESSION_EXPIREE };
   if (typeof endpoint !== "string" || !endpoint) return {};
   await session.supabase.from("abonnements_push").delete().eq("endpoint", endpoint);
-  revalidatePath("/profil");
+  rafraichirProfils();
   return { succes: "Notifications désactivées sur ce téléphone." };
 }
 
@@ -61,12 +68,13 @@ export async function testerNotification(): Promise<EtatRappels> {
     .eq("cliente_id", session.profil.id)
     .returns<AbonnementPush[]>();
   if (!data?.length) return { erreur: "Active d’abord les notifications sur ce téléphone." };
+  const abonnee = (await lireFormule(session.supabase, session.profil.id)) === "abonnement";
   let ok = 0;
   for (const a of data) {
     const r = await envoyerPush(a, {
       titre: "fitw_cindy",
-      texte: `C’est tout bon${session.profil.prenom ? ` ${session.profil.prenom}` : ""} : tu recevras tes rappels ici 💛`,
-      url: "/profil",
+      texte: `C’est tout bon${session.profil.prenom ? ` ${session.profil.prenom}` : ""} : tu recevras ${abonnee ? "mes petits mots" : "tes rappels"} ici 💛`,
+      url: abonnee ? "/espace/profil" : "/profil",
     });
     if (r === "ok") ok++;
     if (r === "expire") await session.supabase.from("abonnements_push").delete().eq("id", a.id);
@@ -85,6 +93,6 @@ export async function definirPreference(cle: Preference, actif: boolean): Promis
   if (!rpc) return { erreur: "Réglage inconnu." };
   const { error } = await session.supabase.rpc(rpc, { p_actif: actif === true });
   if (error) return { erreur: "Ça n’a pas fonctionné. Réessaie." };
-  revalidatePath("/profil");
+  rafraichirProfils();
   return {};
 }

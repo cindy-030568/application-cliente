@@ -2076,7 +2076,7 @@ Jusqu'ici, « Un message à toutes mes clientes » n'allait qu'à tes clientes e
 
 Chez tes abonnées, le message s'affiche en haut de leur accueil pendant 24 h, comme chez tes clientes en suivi (elles peuvent le fermer). Le lien « J'y vais → » les emmène au bon endroit de leur espace (recettes, communauté, ressources, journal).
 
-À savoir : tes abonnées n'ont pas encore de notifications sur leur téléphone. Elles voient donc ton message **en ouvrant leur appli**. La notification part seulement chez tes clientes en suivi (celles qui les ont activées).
+Si tu laisses cochée **Envoyer aussi une notification**, elle part chez toutes celles qui ont activé les notifications, abonnées comprises (voir la section suivante).
 
 Les messages déjà envoyés avant la mise à jour restent pour tes clientes en suivi.
 
@@ -2092,3 +2092,25 @@ Tant que cette mise à jour n'est pas faite, seul le choix « Mes clientes en su
 2. Avec ton abonnée test : le message est en haut de son accueil, et **J'y vais →** ouvre ses recettes.
 3. Avec ta cliente test en suivi : elle ne le voit pas.
 4. De retour sur ton tableau de bord, sous « En ce moment sur leur accueil » : **Mes abonnées · jusqu'à …** → **Retirer**.
+
+## Notifications pour tes abonnées 🔔
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+Tes abonnées peuvent maintenant activer les notifications sur leur téléphone : **Profil** → carte **Mes notifications** → **Activer les notifications**. Sur iPhone, il faut d'abord installer l'app sur l'écran d'accueil : la carte le leur explique.
+
+Une fois activées, elles reçoivent :
+
+- tes messages « Un message à toutes mes clientes » (si tu choisis Toutes ou Mes abonnées) ;
+- leur bilan du mois, quand il est prêt ;
+- le menu de la semaine, quand tu le publies ;
+- les rappels de tes visios (la veille, et 1 h avant) ;
+- les défis du mois : elles peuvent couper celles-ci avec l'interrupteur **Mes défis du mois**.
+
+Rien n'est envoyé pendant une pause de leur abonnement. Elles peuvent tout couper à tout moment (**Désactiver**), et **M'envoyer un test** leur permet de vérifier que ça marche.
+
+### Tester
+
+1. Avec ton abonnée test, sur ton téléphone (l'app installée sur l'écran d'accueil) : **Profil** → **Mes notifications** → **Activer les notifications** → accepte → « Notifications activées ✓ ».
+2. **M'envoyer un test** : la notification arrive en quelques secondes.
+3. Sur ton tableau de bord : **Un message à toutes mes clientes** → **Mes abonnées** → **Envoyer mon message**. La notification arrive sur son téléphone, et la confirmation compte 1 cliente.

@@ -21,9 +21,21 @@ function nomAppareil() {
   return "Appareil";
 }
 
-export function ReglagesRappels({ email, clePublique }: { email: boolean; clePublique: string | null }) {
+/**
+ * Notifications sur ce téléphone, et (clientes en suivi) rappels par email.
+ * `email` à null : pas de réglage email (espace abonnées).
+ */
+export function ReglagesRappels({
+  email,
+  clePublique,
+  invitation = "Reçois tes rappels de bilan en notification.",
+}: {
+  email: boolean | null;
+  clePublique: string | null;
+  invitation?: string;
+}) {
   const appareil = useAppareil();
-  const [emailActif, setEmailActif] = useState(email);
+  const [emailActif, setEmailActif] = useState(email ?? false);
   const [abonne, setAbonne] = useState<boolean | null>(null);
   const [etat, setEtat] = useState<{ erreur?: string; succes?: string }>({});
   const [enCours, demarrer] = useTransition();
@@ -76,6 +88,7 @@ export function ReglagesRappels({ email, clePublique }: { email: boolean; clePub
 
   return (
     <div className="flex flex-col gap-5">
+      {email !== null && (
       <label className="flex cursor-pointer items-center justify-between gap-4">
         <span className="flex flex-col">
           <span className="font-medium">Par email</span>
@@ -109,6 +122,7 @@ export function ReglagesRappels({ email, clePublique }: { email: boolean; clePub
           <span className={cx("absolute top-0.5 size-6 rounded-full bg-white shadow transition-[left]", emailActif ? "left-[22px]" : "left-0.5")} />
         </span>
       </label>
+      )}
 
       <div className="flex flex-col gap-2">
         <span className="font-medium">Sur ce téléphone</span>
@@ -133,7 +147,7 @@ export function ReglagesRappels({ email, clePublique }: { email: boolean; clePub
           </div>
         ) : (
           <div className="flex flex-col gap-2">
-            <p className="text-[13.5px] text-texte-2">Reçois tes rappels de bilan en notification.</p>
+            <p className="text-[13.5px] text-texte-2">{invitation}</p>
             <Bouton disabled={enCours || abonne === null} onClick={activer}>
               Activer les notifications
             </Bouton>

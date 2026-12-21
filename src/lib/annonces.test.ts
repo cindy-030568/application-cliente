@@ -43,12 +43,9 @@ describe("audience des annonces", () => {
     expect(destinatairesAnnonce("coachees")).toBe("tes clientes en suivi");
   });
   it("confirme l'envoi selon les destinataires", () => {
-    expect(confirmationAnnonce("coachees", true, 3)).toBe("Publié ✓ Le message reste 24 h sur l’accueil de tes clientes en suivi. Notification reçue par 3 clientes en suivi (celles qui les ont activées).");
-    expect(confirmationAnnonce("abonnees", true, 0)).toBe("Publié ✓ Le message reste 24 h sur l’accueil de tes abonnées. Tes abonnées le verront en ouvrant leur appli.");
-    expect(confirmationAnnonce("toutes", true, 1)).toBe(
-      "Publié ✓ Le message reste 24 h sur l’accueil de toutes tes clientes (suivi + abonnées). Notification reçue par 1 cliente en suivi (celles qui les ont activées). Tes abonnées le verront en ouvrant leur appli.",
-    );
-    expect(confirmationAnnonce("coachees", false, 0)).toBe("Publié ✓ Le message reste 24 h sur l’accueil de tes clientes en suivi.");
+    expect(confirmationAnnonce("coachees", true, 3)).toBe("Publié ✓ Le message reste 24 h sur l’accueil de tes clientes en suivi. Notification reçue par 3 clientes (celles qui les ont activées).");
+    expect(confirmationAnnonce("abonnees", true, 1)).toBe("Publié ✓ Le message reste 24 h sur l’accueil de tes abonnées. Notification reçue par 1 cliente (celles qui les ont activées).");
+    expect(confirmationAnnonce("toutes", false, 0)).toBe("Publié ✓ Le message reste 24 h sur l’accueil de toutes tes clientes (suivi + abonnées).");
   });
   it("traduit les liens pour l'espace abonnées", () => {
     expect(lienAbonnee("/recettes")).toBe("/espace/recettes");
