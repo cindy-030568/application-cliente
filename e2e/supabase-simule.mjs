@@ -1005,8 +1005,9 @@ http.createServer((req, res) => {
       : { id: "5f000000-0000-4000-8000-" + String(seancesFaites.length + 1).padStart(12, "0"), cliente_id: uid, faite_le: new Date().toISOString(), duree_minutes: null, ressenti: null, commentaire: null, ...b }),
   });
   if (u.pathname === "/rest/v1/annonces") return tableCommu(req, res, u, annonces, {
-    visibles: coach ? annonces : annonces.filter((a) => a.expire_le > new Date().toISOString()),
-    creer: (b) => ({ id: "a0000000-0000-4000-8000-" + String(annonces.length + 1).padStart(12, "0"), lien: null, cree_le: new Date().toISOString(), expire_le: new Date(Date.now() + 86400000).toISOString(), ...b }),
+    // Audience (0055) : « coachees » par défaut, « abonnees », ou « toutes ».
+    visibles: coach ? annonces : annonces.filter((a) => a.expire_le > new Date().toISOString() && (estAbonneeActive(uid) ? ["toutes", "abonnees"].includes(a.audience) : estCoachee(uid) && (a.audience ?? "coachees") !== "abonnees")),
+    creer: (b) => ({ id: "a0000000-0000-4000-8000-" + String(annonces.length + 1).padStart(12, "0"), lien: null, audience: "coachees", cree_le: new Date().toISOString(), expire_le: new Date(Date.now() + 86400000).toISOString(), ...b }),
   });
   if (u.pathname === "/rest/v1/ressources_clientes") return tableCommu(req, res, u, ressourcesClientes, { visibles: coach ? ressourcesClientes : ressourcesClientes.filter((r) => r.cliente_id === uid), creer: (b) => (coach ? b : { erreur: "interdit" }) });
   if (u.pathname === "/rest/v1/ressources") {

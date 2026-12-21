@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AnnoncesAccueil } from "@/components/annonces";
 import { CarteDefiCliente } from "@/components/defis/carte-defi";
 import { IconeFleche, IconeProfil } from "@/components/icones";
 import { Carte, Logo } from "@/components/ui";
@@ -17,6 +18,7 @@ import { lireMenuPublie } from "@/lib/menus-serveur";
 import { CarteAvecCindy } from "@/components/lien/avec-cindy";
 import { CarteFetes } from "@/components/fetes/module-fetes";
 import { motDuJourFetes, saisonAffichee } from "@/lib/fetes";
+import { lienAbonnee } from "@/lib/annonces";
 import { urlPhotoRecette } from "@/lib/recettes";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -33,7 +35,7 @@ function indiceDuJour(jour: string, n: number) {
 export default async function AccueilAbonnee() {
   const { supabase, profil, fiche } = await exigerAbonnee();
   const auj = aujourdhuiParis();
-  const [defis, communaute, { data: journee }, { data: meta }, { data: recettes }, offre, menu, bilansMois] = await Promise.all([
+  const [defis, communaute, { data: journee }, { data: meta }, { data: recettes }, offre, menu, bilansMois, { data: annonces }] = await Promise.all([
     defisDeLaCliente(supabase, profil.id, auj),
     lireEtatCommunaute(supabase),
     supabase.from("journal_quotidien").select("jour").eq("cliente_id", profil.id).eq("jour", auj).maybeSingle(),
@@ -42,6 +44,8 @@ export default async function AccueilAbonnee() {
     lireReglagesAbonnement(createAdminClient()).catch(() => null),
     lireMenuPublie(supabase, auj).catch(() => null),
     lireBilansMois(supabase, profil.id).catch(() => null),
+    // Messages de Cindy (24 h) : la RLS ne garde que ceux pour les abonnées ou pour toutes (0055).
+    supabase.from("annonces").select("id, texte, lien").gt("expire_le", new Date().toISOString()).order("cree_le", { ascending: false }).returns<{ id: string; texte: string; lien: string | null }[]>(),
   ]);
   // Mon bilan du mois : la carte « prêt » les 7 premiers jours, puis son objectif du mois.
   const dernierBilan = bilansMois?.[0]?.mois === moisPrecedent(auj) ? bilansMois[0] : null;
@@ -78,6 +82,7 @@ export default async function AccueilAbonnee() {
 
       {/* Spécial fêtes : du 20 décembre au 2 janvier, chaque année. */}
       {saisonAffichee(auj) !== null && <CarteFetes href="/espace/fetes" mot={motDuJourFetes(auj)} />}
+      <AnnoncesAccueil annonces={(annonces ?? []).map((a) => ({ ...a, lien: lienAbonnee(a.lien) }))} />
 
       <Link
         href="/espace/journal"

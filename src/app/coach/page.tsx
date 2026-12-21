@@ -24,6 +24,16 @@ import { chargerFile } from "./bilans/donnees";
 const dateLongue = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" });
 const nomMois = new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: "UTC" });
 
+type AnnonceEnCours = { id: string; texte: string; expire_le: string; audience?: string | null };
+
+/** Les annonces encore affichées, avec leur audience (sans elle avant la mise à jour 0055). */
+async function lireAnnoncesEnCours(supabase: Awaited<ReturnType<typeof exigerCoach>>["supabase"]) {
+  const lire = (colonnes: string) =>
+    supabase.from("annonces").select(colonnes).gt("expire_le", new Date().toISOString()).order("cree_le", { ascending: false }).returns<AnnonceEnCours[]>();
+  const avec = await lire("id, texte, expire_le, audience");
+  return avec.error ? lire("id, texte, expire_le") : avec;
+}
+
 export default async function TableauDeBord() {
   const { profil, supabase } = await exigerCoach();
   const auj = aujourdhuiParis();
@@ -61,7 +71,7 @@ export default async function TableauDeBord() {
         .gt("debut_le", auj)
         .lte("debut_le", dans14),
       supabase.from("signalements_communaute").select("message_id", { count: "exact", head: true }).eq("traite", false),
-      supabase.from("annonces").select("id, texte, expire_le").gt("expire_le", new Date().toISOString()).order("cree_le", { ascending: false }),
+      lireAnnoncesEnCours(supabase),
       lireMouvements(supabase),
       lireSeancesFaites(supabase, { limite: 300 }),
       // Propositions de messages : 2 dernières semaines du journal, objectifs, propositions déjà traitées cette semaine.
@@ -368,7 +378,7 @@ export default async function TableauDeBord() {
             <Carte className="flex flex-col gap-4">
               <div>
                 <h2 className="font-titre text-xl font-bold">Un message à toutes mes clientes</h2>
-                <p className="text-[14px] text-texte-2">Une notification, et un mot sur leur accueil pendant 24 h.</p>
+                <p className="text-[14px] text-texte-2">Une notification, et un mot sur leur accueil pendant 24 h. Tu choisis à qui : clientes en suivi, abonnées, ou toutes.</p>
               </div>
               <CarteAnnonce enCours={annonces.data ?? []} />
             </Carte>

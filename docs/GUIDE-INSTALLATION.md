@@ -651,7 +651,7 @@ Pour vérifier, le lendemain : Supabase → **Integrations** → **Cron** (ou Da
 
 ## Utilisation
 
-- **Message à toutes** : tableau de bord → **Un message à toutes mes clientes** → ton texte, la page où elle arrive en touchant le message (communauté, journal…) → **Envoyer**. Notification à celles qui les ont activées, et un mot « Un mot de Cindy » sur l'accueil de toutes pendant 24 h (elles peuvent le fermer). **Retirer** l'enlève avant la fin.
+- **Message à toutes** : tableau de bord → **Un message à toutes mes clientes** → ton texte, **À qui ?** (depuis la mise à jour 0055 : toutes, clientes en suivi ou abonnées), la page où elle arrive en touchant le message (communauté, journal…) → **Envoyer mon message**. Notification à celles qui les ont activées, et un mot « Un mot de Cindy » sur l'accueil de toutes pendant 24 h (elles peuvent le fermer). **Retirer** l'enlève avant la fin.
 - **Rappel du journal** : chaque cliente le règle dans **Mon journal** → « Me le rappeler chaque jour » (20 h 30 par défaut, ou l'heure qu'elle veut, ou coupé). Notification seulement (pas d'email), une fois par jour, et rien si sa journée est déjà remplie. Il faut qu'elle ait activé les notifications dans son profil.
 
 ---
@@ -2065,3 +2065,30 @@ Quand de nouvelles photos arriveront, la carte **N nouvelles photos de recettes*
 
 1. Après l'ajout, cherche **teriyaki** dans Recettes : « Saumon teriyaki, riz & brocolis » s'affiche avec sa photo.
 2. Avec ta cliente test (une abonnée, par exemple) : **Recettes** → la recette s'ouvre avec ses quantités et ses étapes.
+
+## Tes messages arrivent aussi chez tes abonnées 💌
+
+Jusqu'ici, « Un message à toutes mes clientes » n'allait qu'à tes clientes en suivi. Maintenant, tu choisis à chaque message **à qui** il part :
+
+- **Toutes (suivi + abonnées)** : choisi par défaut ;
+- **Mes clientes en suivi** : pour un message sur le bilan, le journal du suivi… ;
+- **Mes abonnées**.
+
+Chez tes abonnées, le message s'affiche en haut de leur accueil pendant 24 h, comme chez tes clientes en suivi (elles peuvent le fermer). Le lien « J'y vais → » les emmène au bon endroit de leur espace (recettes, communauté, ressources, journal).
+
+À savoir : tes abonnées n'ont pas encore de notifications sur leur téléphone. Elles voient donc ton message **en ouvrant leur appli**. La notification part seulement chez tes clientes en suivi (celles qui les ont activées).
+
+Les messages déjà envoyés avant la mise à jour restent pour tes clientes en suivi.
+
+### 1. Mettre à jour la base de données (une seule fois)
+
+Dans Supabase → **SQL Editor**, lance [`0055_annonces_abonnees.sql`](../supabase/migrations/0055_annonces_abonnees.sql). Tu peux la relancer sans risque. Ensuite, relance la vérification (`supabase/outils/verifier-mises-a-jour.sql`) : la ligne 0055 doit être ✅.
+
+Tant que cette mise à jour n'est pas faite, seul le choix « Mes clientes en suivi » fonctionne : l'appli te le dit si tu choisis les abonnées.
+
+### 2. Tester
+
+1. **Tableau de bord** → **Un message à toutes mes clientes** → écris « Test 💛 » → **À qui ?** → **Mes abonnées** → « elle arrive sur… » **Les recettes** → **Envoyer mon message**. Le message de confirmation dit « … sur l'accueil de tes abonnées ».
+2. Avec ton abonnée test : le message est en haut de son accueil, et **J'y vais →** ouvre ses recettes.
+3. Avec ta cliente test en suivi : elle ne le voit pas.
+4. De retour sur ton tableau de bord, sous « En ce moment sur leur accueil » : **Mes abonnées · jusqu'à …** → **Retirer**.
