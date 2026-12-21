@@ -6,15 +6,23 @@ import { exigerCoach } from "@/lib/auth";
 import { DEMANDE_SEANCE_EXPRESS, CONSIGNE_SEANCE_EXPRESS, libelleNiveau } from "@/lib/seances-express";
 import { lireSeancesExpress } from "@/lib/seances-express-serveur";
 import { BoutonCopier } from "../clientes/[id]/programme-sportif/composants";
+import { MESSAGE_EXPRESS_SANS_SPORT } from "@/lib/annonces";
+import { PrevenirSansSport } from "./prevenir-sans-sport";
 
 export const metadata: Metadata = { title: "Séances express" };
 
 /** Bibliothèque des séances express (séances de secours à la carte). */
 export default async function PageSeancesExpress() {
   const { supabase } = await exigerCoach();
-  const [seances, { data: faites }] = await Promise.all([
+  const [seances, { data: faites }, sansSport] = await Promise.all([
     lireSeancesExpress(supabase),
     supabase.from("seances_faites").select("seance_express_id").not("seance_express_id", "is", null).limit(5000),
+    supabase
+      .from("clientes")
+      .select("id", { count: "exact", head: true })
+      .eq("suivi_sport", false)
+      .eq("formule", "coaching")
+      .in("statut", ["active", "terminee"]),
   ]);
   const nbFaites = new Map<string, number>();
   for (const f of faites ?? []) nbFaites.set(f.seance_express_id as string, (nbFaites.get(f.seance_express_id as string) ?? 0) + 1);
@@ -42,6 +50,13 @@ export default async function PageSeancesExpress() {
           aide="Colle ce message dans Claude avec ta séance en PDF (ou son texte) : il la retranscrit au format de l’appli."
         />
       </Carte>
+
+      {seances !== null && seances.some((x) => x.publiee) && (
+        <Carte className="flex flex-col gap-3">
+          <h2 className="font-titre text-lg font-bold">Prévenir les clientes sans suivi sport</h2>
+          <PrevenirSansSport message={MESSAGE_EXPRESS_SANS_SPORT} nombre={sansSport.error ? null : (sansSport.count ?? null)} />
+        </Carte>
+      )}
 
       {seances === null ? (
         <Message ton="info">Fais d’abord la mise à jour de la base : fichier 0040_seances_express.sql (voir le guide).</Message>

@@ -300,7 +300,21 @@ export default async function PageAccueil() {
           )}
         </div>
 
-        {(nbExpress ?? 0) > 0 && (
+        {/* Sans suivi sport : pas d'onglet Sport, alors les séances express ont leur vraie carte. */}
+        {(nbExpress ?? 0) > 0 && !sport && (
+          <Link href="/seances-express" className="flex items-center gap-4 rounded-carte bg-blanc-casse p-4 shadow-douce apparition">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-pale text-xl" aria-hidden>
+              ⚡
+            </span>
+            <span className="flex flex-1 flex-col">
+              <span className="font-medium">Séances express</span>
+              <span className="text-[14px] text-texte-2">Des petites séances guidées de 5 à 30 min, à faire chez toi 💪</span>
+            </span>
+            <IconeFleche className="size-5 shrink-0 text-texte-2" />
+          </Link>
+        )}
+
+        {(nbExpress ?? 0) > 0 && sport && (
           <Link href="/seances-express" className="flex items-center justify-between gap-3 rounded-carte border border-dashed border-caramel-clair px-4 py-3 text-[14.5px] apparition">
             <span>
               <span className="font-medium">Pas le temps aujourd’hui ?</span>{" "}

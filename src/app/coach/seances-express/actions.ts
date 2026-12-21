@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { DUREES_EXPRESS, NIVEAUX_EXPRESS, extraireSeance, lireListe } from "@/lib/seances-express";
+import { configurationRappels, envoyerAnnonce } from "@/lib/envoi-rappels";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { SESSION_PERDUE, UUID, sessionCoach } from "../clientes/verification";
 
 export type EtatExpress = { erreur?: string; succes?: string; id?: string };
@@ -105,3 +107,24 @@ export async function enregistrerListesExpress(_e: EtatExpress, formData: FormDa
   return { succes: "Listes enregistrées ✓" };
 }
 
+
+/** Prévient par notification les clientes coachées sans suivi sport que les séances express sont là pour elles. */
+export async function prevenirSansSport(_e: EtatExpress, formData: FormData): Promise<EtatExpress> {
+  const session = await sessionCoach();
+  if (!session) return { erreur: SESSION_PERDUE };
+  const texte = String(formData.get("texte") ?? "").trim().slice(0, 300);
+  if (!texte) return { erreur: "Écris ton message." };
+  if (!process.env.SUPABASE_SECRET_KEY || !configurationRappels().push) {
+    return { erreur: "Les notifications ne sont pas encore configurées (voir le guide, partie Rappels)." };
+  }
+  try {
+    const r = await envoyerAnnonce(createAdminClient(), texte, "/seances-express", { sansSportSeulement: true });
+    return {
+      succes: r.clientes
+        ? `Envoyé ✓ Notification reçue par ${r.clientes} cliente${r.clientes > 1 ? "s" : ""} sans suivi sport (celles qui ont activé les notifications).`
+        : "Envoyé, mais aucune cliente sans suivi sport n’a activé les notifications. Elles verront quand même la carte « Séances express » sur leur accueil.",
+    };
+  } catch {
+    return { erreur: "L’envoi a échoué. Réessaie dans un moment." };
+  }
+}

@@ -1946,3 +1946,18 @@ La carte « Réglages de son suivi » (mode sans chiffres, masquer le graphique 
 1. Ouvre le suivi de ta cliente test : la page s'ouvre directement sur **Semaine par semaine**, sans boutons ni graphiques avant.
 2. Onglet **Bilans** : touche un bilan, il s'ouvre ; reviens, puis essaie **Exporter (Excel / CSV)**.
 3. Onglets **Évolution** et **Photos** : les courbes, puis les photos et le bouton des photos de départ.
+
+## Séances express pour toutes les clientes, même sans suivi sport
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+Tes clientes coachées sans suivi sport avaient déjà le droit d'utiliser les séances express, mais le seul accès était un petit lien en pointillés en bas de leur accueil. Maintenant :
+
+- **Une vraie carte « ⚡ Séances express »** apparaît sur leur accueil, sous « Mon plan alimentaire » et « Ressources ». Elle les emmène à la liste des séances, avec les filtres et le mode guidé. (Les clientes avec suivi sport gardent leur onglet Sport et le lien « Pas le temps aujourd'hui ? ».)
+- **Tu peux les prévenir** : menu **Séances express** → carte **Prévenir les clientes sans suivi sport**. Le message est déjà écrit ; modifie-le si tu veux, puis **Envoyer la notification**. Seules les clientes coachées sans suivi sport la reçoivent (celles qui ont activé les notifications). En la touchant, elles arrivent sur les séances express. Les autres verront simplement la nouvelle carte sur leur accueil.
+
+### Tester
+
+1. Sur la fiche de ta cliente test, décoche **Suivi sport** → Enregistrer. Côté cliente : la carte « ⚡ Séances express » est sur l'accueil ; touche-la, puis « ▶ C'est parti » sur une séance.
+2. Menu **Séances express** → **Prévenir les clientes sans suivi sport** → envoie la notification **une seule fois**. Le message te dit combien de clientes l'ont reçue.
+3. Recoche **Suivi sport** sur ta cliente test si besoin.

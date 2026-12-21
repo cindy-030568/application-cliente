@@ -7,6 +7,7 @@ import { heureParis, rappelJournalDu } from "@/lib/journal";
 import { SITE_URL } from "@/lib/env";
 import { SUJETS, cleRappel, emailRappel, personnaliser, rappelDu, type TypeRappel } from "@/lib/rappels";
 import { recapADonner, texteNotificationRecap } from "@/lib/recap-semaine";
+import { appareilsAnnonce } from "@/lib/annonces";
 import { rappelComplementsDu, texteRappelComplements } from "@/lib/complements";
 import { chargerRecaps } from "@/lib/recap-semaine-serveur";
 import { HEURES_NOTIF_DEFIS, texteAnnonceDefi, texteReussiteDefi } from "@/lib/defis";
@@ -781,17 +782,18 @@ export async function executerVisios(admin: SupabaseClient, maintenant = new Dat
 // ---------------------------------------------------------------- Annonce à toutes les clientes
 
 /** Notification à toutes les clientes qui ont accès à l'app et ont activé les notifications. */
-export async function envoyerAnnonce(admin: SupabaseClient, texte: string, url: string) {
+export async function envoyerAnnonce(admin: SupabaseClient, texte: string, url: string, o: { sansSportSeulement?: boolean } = {}) {
   const res = { clientes: 0, notifications: 0 };
   if (!configurationRappels().push) return res;
   const { data: appareils } = await admin
     .from("abonnements_push")
-    .select("id, cliente_id, endpoint, p256dh, auth, clientes!inner(statut)")
+    .select(`id, cliente_id, endpoint, p256dh, auth, clientes!inner(statut${o.sansSportSeulement ? ", suivi_sport" : ""})`)
     .neq("clientes.statut", "fermee");
   const touchees = new Set<string>();
   // Les annonces sont pour les clientes coachées.
   const abonneesA = await idsAbonnees(admin);
-  for (const a of ((appareils ?? []) as (AbonnementPush & { cliente_id: string })[]).filter((x) => !abonneesA.has(x.cliente_id))) {
+  type Appareil = AbonnementPush & { cliente_id: string; clientes: { suivi_sport?: boolean | null } | null };
+  for (const a of appareilsAnnonce((appareils ?? []) as unknown as Appareil[], abonneesA, o.sansSportSeulement)) {
     const r = await envoyerPush(a, { titre: "Un petit mot pour toi 💛", texte, url });
     if (r === "ok") {
       res.notifications++;

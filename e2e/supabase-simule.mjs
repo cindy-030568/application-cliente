@@ -522,6 +522,7 @@ const CONTRAT_TEST = { contrat_texte: "CONTRAT D'ACCOMPAGNEMENT (texte de test)\
 async function routeTest(req, res, u) {
   const json = (corps) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(corps)); };
   if (u.pathname === "/__test/contrat") { const b = await corpsJson(req); Object.assign(reglages, b?.actif ? CONTRAT_TEST : { contrat_texte: null, contrat_version: null, contrat_case_renonciation: null }); if (!b?.actif) acceptations.length = 0; return json({ ok: true }); }
+  if (u.pathname === "/__test/sport") { const b = await corpsJson(req); clientes[0].suivi_sport = b?.actif !== false; return json({ ok: true }); }
   if (u.pathname === "/__test/claude") return json(derniereRequeteClaude);
   if (u.pathname === "/__test/demandes") return json(demandes);
   if (u.pathname === "/__test/seances") return json(seancesFaites);
