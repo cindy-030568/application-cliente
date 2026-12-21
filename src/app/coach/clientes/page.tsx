@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconeFleche, IconePlus } from "@/components/icones";
 import { Carte, LienBouton, Message, Surtitre, cx } from "@/components/ui";
-import { formaterDate } from "@/lib/bilan";
+import { aujourdhuiParis, formaterDate } from "@/lib/bilan";
+import { finSuiviProche } from "@/lib/bilan-fin";
 import type { StatutCliente } from "@/lib/types";
 import { BadgeStatut } from "../badge-statut";
 import { listerClientes } from "../donnees";
@@ -49,6 +50,7 @@ export default async function PageClientes({
     return p ? { ...d, parrainage: { code: p.code_parrainage, marraine: p.marraine_id ? { id: p.marraine_id, nom: nomDe.get(p.marraine_id) ?? "une cliente" } : null } } : d;
   });
   const clientes = statut === "toutes" ? toutes : toutes.filter((c) => c.statut === statut);
+  const auj = aujourdhuiParis();
 
   return (
     <div className="flex flex-col gap-6">
@@ -111,6 +113,11 @@ export default async function PageClientes({
                   <span className="hidden flex-col items-end gap-1 text-[13px] text-texte-2 sm:flex">
                     <BadgeStatut statut={c.statut} />
                     {c.date_debut && <span>depuis le {formaterDate(c.date_debut)}</span>}
+                    {c.date_fin && (
+                      <span className={finSuiviProche(c.date_fin, auj) ? "font-medium text-accent" : undefined}>
+                        fin le {formaterDate(c.date_fin)}
+                      </span>
+                    )}
                   </span>
                   <IconeFleche className="size-4 shrink-0 text-texte-2" />
                 </Link>

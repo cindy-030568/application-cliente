@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { IconeRetour } from "@/components/icones";
-import { Carte, Message } from "@/components/ui";
+import { Carte, Message, cx } from "@/components/ui";
 import { LIBELLES_STATUT } from "@/lib/types";
 import { formaterEuros } from "@/lib/paiements";
 import { exigerCoach } from "@/lib/auth";
@@ -20,7 +20,7 @@ import { BlocPaiement } from "./bloc-paiement";
 import { BlocComplements } from "./bloc-complements";
 import { BoutonTraiterSuite } from "../../reglages/fin";
 import { CaseRecompense } from "../../avis/boutons";
-import { bilanFinVisible } from "@/lib/bilan-fin";
+import { bilanFinVisible, finSuiviProche, reboursFinSuivi } from "@/lib/bilan-fin";
 import type { Complement } from "@/lib/complements";
 import { formulesUtilisees, lirePaiement } from "@/lib/paiements-serveur";
 import { chargerCategoriesAliment } from "@/lib/aliments";
@@ -242,7 +242,13 @@ export default async function PageFicheCliente({
             Ouvrir son suivi et ses bilans
           </Link>
         </div>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <Chiffre
+            libelle="Fin du suivi"
+            valeur={c.date_fin ? formaterDate(c.date_fin, { month: "short" }) : "—"}
+            detail={reboursFinSuivi(c.date_fin, auj) ?? "à renseigner dans « Infos et accès »"}
+            alerte={finSuiviProche(c.date_fin, auj)}
+          />
           <Chiffre libelle="Prochain bilan" valeur={bilan ? formaterDate(bilan, { year: undefined }) : "—"} detail={bilan && bilanAvecPhotos(c.date_debut, c.frequence_bilan_jours, bilan) ? "avec photos 📸" : undefined} />
           <Chiffre libelle="Dernière visite" valeur={c.derniere_visite ? dateCourte.format(new Date(c.derniere_visite)) : "jamais"} />
           <Chiffre libelle="Séances (7 jours)" valeur={seancesFaites ? String(faitesSemaine) : "—"} />
@@ -323,7 +329,7 @@ export default async function PageFicheCliente({
       {/* 3. Sa fiche : menus repliables */}
       <div className="flex flex-col gap-3">
         <h2 className="font-titre text-[24px] font-bold leading-tight">Sa fiche</h2>
-        <Repliable titre="Infos et accès" resume={[c.profils.email, c.date_debut ? `début le ${formaterDate(c.date_debut)}` : null].filter(Boolean).join(" · ")}>
+        <Repliable titre="Infos et accès" resume={[c.profils.email, c.date_debut ? `début le ${formaterDate(c.date_debut)}` : null, c.date_fin ? `fin le ${formaterDate(c.date_fin)}` : null].filter(Boolean).join(" · ")}>
           <FormulaireInfos
             action={modifierCliente.bind(null, c.id)}
             valeurs={{ ...c.profils, ...c }}
@@ -659,9 +665,9 @@ function Repliable({
   );
 }
 
-function Chiffre({ libelle, valeur, detail }: { libelle: string; valeur: string; detail?: string }) {
+function Chiffre({ libelle, valeur, detail, alerte = false }: { libelle: string; valeur: string; detail?: string; alerte?: boolean }) {
   return (
-    <div className="flex flex-col rounded-xl bg-creme/10 px-3 py-2.5">
+    <div className={cx("flex flex-col rounded-xl px-3 py-2.5", alerte ? "bg-caramel/35 ring-1 ring-caramel-clair" : "bg-creme/10")}>
       <dt className="text-[12.5px] text-texte-clair">{libelle}</dt>
       <dd className="font-titre text-[17px] font-bold leading-tight">{valeur}</dd>
       {detail && <dd className="text-[12.5px] text-texte-clair">{detail}</dd>}

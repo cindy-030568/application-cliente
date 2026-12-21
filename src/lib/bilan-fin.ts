@@ -12,6 +12,25 @@ export function bilanFinVisible(f: { statut: string; date_fin: string | null }, 
   return f.statut === "active" && Boolean(f.date_fin) && joursEntre(aujourdhui, f.date_fin!) <= 7;
 }
 
+/** Le temps qui reste avant la fin du suivi, en mots (« dans 3 semaines », « il y a 4 jours »). */
+export function reboursFinSuivi(dateFin: string | null, aujourdhui: string): string | null {
+  if (!dateFin) return null;
+  const j = joursEntre(aujourdhui, dateFin);
+  if (j === 0) return "aujourd’hui";
+  if (j === 1) return "demain";
+  if (j === -1) return "hier";
+  const n = Math.abs(j);
+  const duree = n < 14 ? `${n} jours` : n < 60 ? `${Math.round(n / 7)} semaines` : `${Math.round(n / 30.4)} mois`;
+  return j > 0 ? `dans ${duree}` : `il y a ${duree}`;
+}
+
+/** Fin du suivi dans 15 jours ou moins (à mettre en avant). */
+export function finSuiviProche(dateFin: string | null, aujourdhui: string): boolean {
+  if (!dateFin) return false;
+  const j = joursEntre(aujourdhui, dateFin);
+  return j >= 0 && j <= 15;
+}
+
 export type Evolution = { libelle: string; unite: string | null; depart: number; actuel: number; ecart: number; points: { date: string; valeur: number }[] };
 
 /** Mesures notées au moins 2 fois : départ, actuel, écart, et les points pour la courbe. */

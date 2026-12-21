@@ -46,3 +46,13 @@ test("la carte « Prochain rendez-vous » n'apparaît plus sur l'accueil de la c
   await expect(tel.getByText("Prochain rendez-vous")).toHaveCount(0);
   await ctx.close();
 });
+
+test("la date de fin du suivi est visible sur sa fiche et dans la liste des clientes", async ({ page }) => {
+  await seConnecter(page, "coach@exemple.fr");
+  await page.goto(`/coach/clientes/${SOPHIE_ID}`);
+  const fin = page.locator("div").filter({ has: page.getByText("Fin du suivi", { exact: true }) }).last();
+  await expect(fin).toContainText("dans 5 jours");
+  await page.screenshot({ path: "test-results/fin-suivi-fiche.png" });
+  await page.goto("/coach/clientes");
+  await expect(page.getByRole("link", { name: /Sophie/ }).getByText(/^fin le /)).toBeVisible();
+});

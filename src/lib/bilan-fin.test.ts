@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { avantApres, bilanFinVisible, ecartSigne, evolutionMesures, lireOffres, progressionCharges } from "./bilan-fin";
+import { avantApres, bilanFinVisible, ecartSigne, evolutionMesures, finSuiviProche, lireOffres, progressionCharges, reboursFinSuivi } from "./bilan-fin";
 import type { Bilan, ChampMesure } from "./types";
 
 const champ = (id: string, libelle: string, est_poids = false): ChampMesure => ({
@@ -53,5 +53,25 @@ describe("bilan de fin de suivi", () => {
     expect(lireOffres(null)).toEqual([]);
     expect(ecartSigne(-3.5)).toBe("−3,5");
     expect(ecartSigne(2)).toBe("+2");
+  });
+});
+
+describe("reboursFinSuivi", () => {
+  it("dit le temps restant ou passé, en mots", () => {
+    expect(reboursFinSuivi(null, "2026-12-21")).toBeNull();
+    expect(reboursFinSuivi("2026-12-21", "2026-12-21")).toBe("aujourd’hui");
+    expect(reboursFinSuivi("2026-12-22", "2026-12-21")).toBe("demain");
+    expect(reboursFinSuivi("2026-12-20", "2026-12-21")).toBe("hier");
+    expect(reboursFinSuivi("2026-12-31", "2026-12-21")).toBe("dans 10 jours");
+    expect(reboursFinSuivi("2027-01-18", "2026-12-21")).toBe("dans 4 semaines");
+    expect(reboursFinSuivi("2027-06-21", "2026-12-21")).toBe("dans 6 mois");
+    expect(reboursFinSuivi("2026-12-17", "2026-12-21")).toBe("il y a 4 jours");
+    expect(reboursFinSuivi("2026-11-23", "2026-12-21")).toBe("il y a 4 semaines");
+  });
+  it("met en avant les 15 derniers jours", () => {
+    expect(finSuiviProche("2027-01-05", "2026-12-21")).toBe(true);
+    expect(finSuiviProche("2027-01-06", "2026-12-21")).toBe(false);
+    expect(finSuiviProche("2026-12-20", "2026-12-21")).toBe(false);
+    expect(finSuiviProche(null, "2026-12-21")).toBe(false);
   });
 });

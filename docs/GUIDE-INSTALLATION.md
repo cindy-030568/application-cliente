@@ -2114,3 +2114,18 @@ Rien n'est envoyé pendant une pause de leur abonnement. Elles peuvent tout coup
 1. Avec ton abonnée test, sur ton téléphone (l'app installée sur l'écran d'accueil) : **Profil** → **Mes notifications** → **Activer les notifications** → accepte → « Notifications activées ✓ ».
 2. **M'envoyer un test** : la notification arrive en quelques secondes.
 3. Sur ton tableau de bord : **Un message à toutes mes clientes** → **Mes abonnées** → **Envoyer mon message**. La notification arrive sur son téléphone, et la confirmation compte 1 cliente.
+
+## La date de fin du suivi, bien visible 📅
+
+Pas de mise à jour de la base de données à faire pour cette partie.
+
+- **Sur la fiche de chaque cliente**, la carte **Son suivi** commence par **Fin du suivi** : la date, et le temps qui reste (« dans 5 semaines », « dans 10 jours », « demain »…). Dans les 15 derniers jours, la case ressort en caramel.
+- **Dans ta liste de clientes** (menu **Clientes**), sous « depuis le… », tu lis « fin le… ». Elle passe en rose dans les 15 derniers jours.
+- Le résumé **Infos et accès** l'affiche aussi.
+
+Si une cliente n'a pas de date de fin, la case indique « à renseigner dans « Infos et accès » » : ouvre **Infos et accès** → **Fin prévue** → Enregistrer.
+
+### Tester
+
+1. Menu **Clientes** : sous chaque cliente qui a une date de fin, « fin le… ».
+2. Ouvre une cliente : en haut, dans **Son suivi**, la case **Fin du suivi** avec sa date et le temps restant.
