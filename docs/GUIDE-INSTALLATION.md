@@ -1284,14 +1284,15 @@ Elle peut le **télécharger en PDF** (« Télécharger mon bilan (PDF) »).
 
 **« Continuer avec moi »** : **Réglages → Bilan de fin de suivi**.
 - Tu écris ton texte et tes offres (6 au plus), avec un titre et une description. Aucun prix n'est imposé : indique-le dans la description si tu le souhaites.
-- Sous chaque offre, ta cliente a un bouton **« Ça m'intéresse »**.
+- Sous chaque offre, ta cliente voit sa description et un bouton **« Ça m'intéresse 💬 »**.
+- **WhatsApp** : si ton lien **Réglages → Lien « En parler avec Cindy »** est un lien WhatsApp (`https://wa.me/33` puis ton numéro sans le 0, par exemple `https://wa.me/33612345678`), le bouton ouvre **votre conversation WhatsApp avec un message déjà écrit** : « Coucou Cindy, c'est Sophie ! J'ai envie de continuer avec toi : « Programme 3 mois » m'intéresse 💛 ». Elle n'a plus qu'à appuyer sur Envoyer. Sans lien, le bouton enregistre seulement sa demande dans l'appli.
 - Quand elle clique, tu es prévenue : notification, et email si tu l'as coché, case « Inscription ou envie de continuer » dans Réglages → Mes notifications.
 - Une ligne « Envie de continuer avec toi » apparaît aussi dans ton tableau de bord.
 - Sur sa fiche, rubrique **Bilan de fin de suivi**, tu vois ses demandes. Tu cliques sur **Marquer comme traitée** une fois que tu l'as recontactée.
 
-Sur sa fiche, **« Voir son bilan de fin tel qu'elle le voit »** ouvre un aperçu à tout moment, même avant qu'elle y ait accès.
+Sur sa fiche, **« Voir son bilan de fin tel qu'elle le voit »** ouvre un aperçu à tout moment, même avant qu'elle y ait accès. L'aperçu montre exactement le même bloc « Continuer avec moi » qu'elle : texte, descriptions et boutons. Depuis l'aperçu, un clic n'enregistre aucune demande. S'il te manque le lien WhatsApp, l'aperçu te le signale.
 
-**Tester** : sur la fiche d'une cliente de test qui a quelques bilans, mets une date de fin dans moins de 7 jours. Connecte-toi avec elle : la carte apparaît sur son accueil. Ouvre son bilan, télécharge le PDF, puis clique sur « Ça m'intéresse » : tu reçois la notification, et la ligne apparaît dans ton tableau de bord.
+**Tester** : sur la fiche d'une cliente de test qui a quelques bilans, mets une date de fin dans moins de 7 jours. Connecte-toi avec elle : la carte apparaît sur son accueil. Ouvre son bilan, télécharge le PDF, puis clique sur « Ça m'intéresse 💬 » : WhatsApp s'ouvre avec le message prêt, tu reçois la notification, et la ligne apparaît dans ton tableau de bord.
 
 ## 9. Avis (témoignages)
 

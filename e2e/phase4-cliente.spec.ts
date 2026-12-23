@@ -144,10 +144,17 @@ test("bilan de fin de suivi : sa transformation, le PDF et « Continuer avec moi
   expect(readFileSync(chemin).subarray(0, 5).toString()).toBe("%PDF-");
   await pdf.saveAs("test-results/phase4-bilan-fin.pdf");
   // Continuer avec moi.
+  // Le bouton ouvre WhatsApp avec un message déjà écrit ET prévient Cindy dans l'appli.
+  await page.context().route("https://wa.me/**", (r) => r.fulfill({ contentType: "text/html", body: "<p>WhatsApp</p>" }));
   const offre = page.locator("li", { hasText: "Continuer mon accompagnement" });
-  await offre.getByRole("button", { name: "Ça m’intéresse" }).click();
-  await expect(page.getByText("C’est noté ! Je reviens vers toi très vite 💛")).toBeVisible();
+  const bouton = offre.getByRole("link", { name: "Ça m’intéresse 💬" });
+  const lien = new URL((await bouton.getAttribute("href"))!);
+  expect(lien.origin + lien.pathname).toBe("https://wa.me/33600000000");
+  expect(lien.searchParams.get("text")).toBe("Coucou Cindy, c’est Sophie ! J’ai envie de continuer avec toi : « Continuer mon accompagnement » m’intéresse 💛");
+  const [whatsapp] = await Promise.all([page.waitForEvent("popup"), bouton.click()]);
+  await whatsapp.close();
   await expect(offre).toContainText("Demande bien reçue ✓");
+  await expect(offre.getByRole("link", { name: "M’écrire sur WhatsApp" })).toBeVisible();
   await page.reload();
   await expect(page.locator("li", { hasText: "Continuer mon accompagnement" })).toContainText("Demande bien reçue ✓");
 });

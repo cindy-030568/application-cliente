@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { VueBilanFin } from "@/components/bilan-fin";
 import { IconeRetour } from "@/components/icones";
 import { Message } from "@/components/ui";
-import { exigerCoach } from "@/lib/auth";
+import { exigerCoach, lireReglages } from "@/lib/auth";
+import { BlocSuite } from "@/app/(cliente)/bilan-de-fin/suite";
 import { aujourdhuiParis } from "@/lib/bilan";
 import { bilanFinVisible } from "@/lib/bilan-fin";
 import { chargerBilanFin } from "@/lib/bilan-fin-serveur";
@@ -25,7 +26,7 @@ export default async function ApercuBilanFin({ params }: { params: Promise<{ id:
     .eq("id", id)
     .maybeSingle<FicheCliente & { profils: { prenom: string } }>();
   if (!c) notFound();
-  const d = await chargerBilanFin(supabase, { ...c, prenom: c.profils.prenom });
+  const [d, reglages] = await Promise.all([chargerBilanFin(supabase, { ...c, prenom: c.profils.prenom }), lireReglages()]);
   const urls = d.photos ? await urlsPhotos(supabase, [d.photos.avant.chemin, d.photos.apres.chemin]) : new Map<string, string>();
   const photos = d.photos && urls.get(d.photos.avant.chemin) && urls.get(d.photos.apres.chemin) ? { avant: urls.get(d.photos.avant.chemin)!, apres: urls.get(d.photos.apres.chemin)! } : null;
   const visible = bilanFinVisible(c, aujourdhuiParis());
@@ -44,18 +45,12 @@ export default async function ApercuBilanFin({ params }: { params: Promise<{ id:
         photos={photos}
         lienPdf={null}
         suite={
-          <section className="flex flex-col gap-2 rounded-bloc border border-dashed border-caramel-clair p-5">
-            <h2 className="font-titre text-[20px] font-bold">Continuer avec moi</h2>
-            <p className="whitespace-pre-line text-[15px]">{d.texte}</p>
-            <ul className="list-disc pl-5 text-[14.5px]">
-              {d.offres.map((o) => (
-                <li key={o.titre}>{o.titre}</li>
-              ))}
-            </ul>
+          <div className="flex flex-col gap-2">
+            <BlocSuite texte={d.texte} offres={d.offres} demandees={d.demandees} prenom={c.profils.prenom} lienContact={reglages.lien_contact} apercu />
             <Link href="/coach/reglages#fin-de-suivi" className="text-[14px] underline underline-offset-4">
               Modifier ce texte et tes offres
             </Link>
-          </section>
+          </div>
         }
       />
     </div>

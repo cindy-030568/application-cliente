@@ -31,6 +31,7 @@ export function FormulaireReglages({ reglages }: { reglages: Reglages }) {
         type="url"
         placeholder="https://wa.me/33… ou https://instagram.com/fitw_cindy"
         defaultValue={reglages.lien_contact ?? ""}
+        aide="Mets ton lien WhatsApp (https://wa.me/33 puis ton numéro sans le 0) : dans le bilan de fin, « Ça m’intéresse » ouvrira votre conversation avec un message déjà écrit."
       />
       <Champ
         label="Lien de ta politique de confidentialité"

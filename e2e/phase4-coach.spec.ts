@@ -80,6 +80,10 @@ test("bilan de fin de suivi : la coach règle ses offres, voit l'aperçu et les 
   await page.goto("/coach/clientes/00000000-0000-0000-0000-00000000000a/bilan-de-fin");
   await expect(page.getByText("c’est ce que ta cliente voit en ce moment")).toBeVisible();
   await expect(page.getByText("Programme 3 mois")).toBeVisible();
+  // Comme la cliente : la description de l'offre et le bouton qui ouvre WhatsApp.
+  await expect(page.getByText("3 mois de suivi complet, nutrition et sport.")).toBeVisible();
+  const lien = await page.locator("li", { hasText: "Programme 3 mois" }).getByRole("link", { name: "Ça m’intéresse 💬" }).getAttribute("href");
+  expect(lien).toContain("https://wa.me/33600000000?text=");
   await page.screenshot({ path: "test-results/phase4-bilan-fin-coach.png", fullPage: true });
   // L'envie de continuer (envoyée par la cliente dans le test téléphone) apparaît dans le tableau de bord.
   await page.goto("/coach");

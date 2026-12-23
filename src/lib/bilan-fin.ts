@@ -96,3 +96,38 @@ export function lireOffres(brut: unknown): Offre[] {
 
 /** « +2,5 », « −3 » (signe typographique). */
 export const ecartSigne = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("fr-FR")}`;
+
+/** Message prêt à envoyer quand une cliente veut continuer (offre choisie, ou envie générale). */
+export function messageSuite(prenom: string, offre?: string): string {
+  const bonjour = prenom ? `Coucou Cindy, c’est ${prenom} !` : "Coucou Cindy !";
+  return offre ? `${bonjour} J’ai envie de continuer avec toi : « ${offre} » m’intéresse 💛` : `${bonjour} J’ai envie de continuer avec toi 💛`;
+}
+
+/**
+ * Lien de contact de la coach, avec le message déjà écrit quand c'est un lien WhatsApp
+ * (wa.me ou api.whatsapp.com). Un autre lien (Instagram…) est rendu tel quel ; un lien invalide → null.
+ */
+export function lienContactAvecMessage(lien: string | null | undefined, message: string): string | null {
+  if (!lien) return null;
+  let url: URL;
+  try {
+    url = new URL(lien);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const hote = url.hostname.replace(/^www\./, "");
+  if (hote === "wa.me" || hote === "api.whatsapp.com") url.searchParams.set("text", message);
+  return url.toString();
+}
+
+/** Vrai si le lien de contact ouvre WhatsApp. */
+export function estLienWhatsApp(lien: string | null | undefined): boolean {
+  if (!lien) return false;
+  try {
+    const hote = new URL(lien).hostname.replace(/^www\./, "");
+    return hote === "wa.me" || hote === "api.whatsapp.com";
+  } catch {
+    return false;
+  }
+}

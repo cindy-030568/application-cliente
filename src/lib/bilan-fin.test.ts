@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { avantApres, bilanFinVisible, ecartSigne, evolutionMesures, finSuiviProche, lireOffres, progressionCharges, reboursFinSuivi } from "./bilan-fin";
+import {
+  avantApres,
+  bilanFinVisible,
+  ecartSigne,
+  estLienWhatsApp,
+  evolutionMesures,
+  finSuiviProche,
+  lienContactAvecMessage,
+  lireOffres,
+  messageSuite,
+  progressionCharges,
+  reboursFinSuivi,
+} from "./bilan-fin";
 import type { Bilan, ChampMesure } from "./types";
 
 const champ = (id: string, libelle: string, est_poids = false): ChampMesure => ({
@@ -73,5 +85,26 @@ describe("reboursFinSuivi", () => {
     expect(finSuiviProche("2027-01-06", "2026-12-21")).toBe(false);
     expect(finSuiviProche("2026-12-20", "2026-12-21")).toBe(false);
     expect(finSuiviProche(null, "2026-12-21")).toBe(false);
+  });
+});
+
+describe("continuer avec moi : WhatsApp", () => {
+  it("écrit le message avec le prénom et l’offre", () => {
+    expect(messageSuite("Léa", "Programme 3 mois")).toBe("Coucou Cindy, c’est Léa ! J’ai envie de continuer avec toi : « Programme 3 mois » m’intéresse 💛");
+    expect(messageSuite("", undefined)).toBe("Coucou Cindy ! J’ai envie de continuer avec toi 💛");
+  });
+  it("ajoute le message à un lien WhatsApp, laisse les autres liens tels quels", () => {
+    expect(lienContactAvecMessage("https://wa.me/33600000000", "Coucou & merci")).toBe("https://wa.me/33600000000?text=Coucou+%26+merci");
+    expect(lienContactAvecMessage("https://api.whatsapp.com/send?phone=33600000000", "Hey")).toBe("https://api.whatsapp.com/send?phone=33600000000&text=Hey");
+    expect(lienContactAvecMessage("https://instagram.com/compte", "Hey")).toBe("https://instagram.com/compte");
+    expect(lienContactAvecMessage(null, "Hey")).toBeNull();
+    expect(lienContactAvecMessage("pas un lien", "Hey")).toBeNull();
+    expect(lienContactAvecMessage("javascript:alert(1)", "Hey")).toBeNull();
+  });
+  it("reconnaît un lien WhatsApp", () => {
+    expect(estLienWhatsApp("https://wa.me/33600000000")).toBe(true);
+    expect(estLienWhatsApp("https://www.wa.me/336")).toBe(true);
+    expect(estLienWhatsApp("https://instagram.com/x")).toBe(false);
+    expect(estLienWhatsApp(null)).toBe(false);
   });
 });
