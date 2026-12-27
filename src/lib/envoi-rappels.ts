@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import webpush from "web-push";
 import { ajouterJours, aujourdhuiParis, bilanAvecPhotos } from "@/lib/bilan";
 import { messagePaiement } from "@/lib/paiements";
-import { heureParis, rappelJournalDu } from "@/lib/journal";
+import { heureParis, journalFige, rappelJournalDu } from "@/lib/journal";
 import { SITE_URL } from "@/lib/env";
 import { SUJETS, cleRappel, emailRappel, personnaliser, rappelDu, type TypeRappel } from "@/lib/rappels";
 import { recapADonner, texteNotificationRecap } from "@/lib/recap-semaine";
@@ -442,14 +442,15 @@ export async function executerRappelsJournal(admin: SupabaseClient, maintenant =
   const heure = heureParis(maintenant);
   const { data: toutes, error } = await admin
     .from("clientes")
-    .select("id, rappel_journal_heure, rappel_journal_envoye")
-    .neq("statut", "fermee")
+    .select("id, statut, date_fin, rappel_journal_heure, rappel_journal_envoye")
+    .eq("statut", "active")
     .eq("journal_actif", true)
     .not("rappel_journal_heure", "is", null);
   if (error || !toutes?.length) return bilan; // rien à faire (ou mise à jour 0014 pas encore faite)
   // Les abonnées n'ont pas (encore) le journal du coaching.
   const abonneesJ = await idsAbonnees(admin);
-  const clientes = toutes.filter((c) => !abonneesJ.has(c.id as string));
+  // Coaching terminé (date de fin passée) : le journal ne se remplit plus, donc plus de rappel.
+  const clientes = toutes.filter((c) => !abonneesJ.has(c.id as string) && !journalFige({ statut: c.statut as string, date_fin: (c.date_fin as string | null) ?? null }, aujourdhui));
   if (!clientes.length) return bilan;
   const ids = clientes.map((c) => c.id as string);
   const [{ data: remplies }, { data: appareils }] = await Promise.all([

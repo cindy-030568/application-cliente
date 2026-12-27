@@ -29,7 +29,7 @@ import { CarteVictoires } from "@/components/victoires";
 import { recapRecent } from "@/lib/recap-semaine";
 import { bilanFinVisible } from "@/lib/bilan-fin";
 import { CarteAvecCindy } from "@/components/lien/avec-cindy";
-import { heureParis } from "@/lib/journal";
+import { heureParis, journalFige } from "@/lib/journal";
 import { EnTete } from "./composants";
 import { etatDefi, texteProgression, typeDefi } from "@/lib/defis";
 import { defisDeLaCliente } from "@/lib/defis-serveur";
@@ -87,7 +87,7 @@ export default async function PageAccueil() {
     journalActif(supabase, profil.id),
     supabase.from("journal_quotidien").select("jour").eq("cliente_id", profil.id).eq("jour", auj).maybeSingle(),
   ]);
-  const rappelJournal = avecJournal && !sansJournal && !journeeDuJour;
+  const rappelJournal = avecJournal && !sansJournal && !journeeDuJour && !journalFige(fiche, auj);
   // Compléments du jour (0035) : rien avant la mise à jour ou sans compléments.
   const [{ data: complements }, { data: complementsPris }] = await Promise.all([
     supabase.from("complements").select("id").eq("actif", true),

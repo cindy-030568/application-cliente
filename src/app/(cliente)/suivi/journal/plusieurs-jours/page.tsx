@@ -11,6 +11,7 @@ import {
   joursDuTableau,
 } from "@/lib/journal-colonnes";
 import { journalActif, lireJournal } from "@/lib/journal-serveur";
+import { journalFige } from "@/lib/journal";
 
 export const metadata: Metadata = { title: "Remplir plusieurs jours" };
 
@@ -30,6 +31,7 @@ export default async function PagePlusieursJours() {
   ]);
   if (!entrees || !actif) redirect("/suivi");
   const auj = aujourdhuiParis();
+  if (journalFige(fiche, auj)) redirect("/suivi/journal");
   const debut =
     fiche.date_debut && fiche.date_debut <= auj ? fiche.date_debut : null;
   const jours = joursDuTableau(auj, debut);

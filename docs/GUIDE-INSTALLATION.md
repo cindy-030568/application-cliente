@@ -2147,3 +2147,36 @@ Comme tes clientes en suivi, tes abonnées peuvent maintenant remplir plusieurs 
 1. Avec ton abonnée test : **Journal** → **📋 Remplir plusieurs jours d'un coup**.
 2. Remplis les pas d'hier et d'aujourd'hui, puis l'onglet **Énergie** pour aujourd'hui → **Enregistrer**. Le message « C'est enregistré ✓ (2 jours) » s'affiche.
 3. Retourne dans **Journal** : la journée d'aujourd'hui est marquée « déjà remplie ✓ ».
+
+## Fin du coaching : le journal ne se remplit plus 🔒
+
+Quand le coaching d'une cliente est terminé, elle ne peut plus remplir ses journées. Elle garde son journal **en lecture seule** pour relire tout son chemin.
+
+**Quand le journal se bloque** : dès que l'un de ces deux cas arrive, même si tu n'as pas encore changé son statut.
+- tu passes son statut en **« Suivi terminé »** sur sa fiche ;
+- **sa date de fin est passée**. Le jour même de sa date de fin, elle peut encore remplir sa journée. Le blocage commence le lendemain.
+
+**Ce que voit ta cliente** :
+- dans **Mon journal**, une carte « Ton suivi est terminé » avec un lien vers son bilan de fin de suivi, puis toutes ses semaines et sa synthèse ;
+- plus aucun champ à remplir, plus de « Remplir plusieurs jours d'un coup » ;
+- plus de carte « Mon journal du jour » sur son accueil, et plus de rappel quotidien du journal.
+
+Le blocage est aussi posé dans la base de données : même en passant par une autre porte, elle ne peut plus ajouter, corriger ni effacer une journée. **Toi**, tu peux toujours corriger son journal.
+
+**Prolonger un suivi** : remets une date de fin plus tard dans **Infos et accès** (et le statut « Active » si tu l’avais passé en « Suivi terminé »). Son journal se rouvre tout de suite.
+
+**Tes abonnées** ne sont pas concernées : leur journal reste ouvert tant que leur abonnement est actif.
+
+### 1. Mettre à jour la base de données (une seule fois)
+
+Dans Supabase → **SQL Editor**, lance [`0056_journal_fige_fin_suivi.sql`](../supabase/migrations/0056_journal_fige_fin_suivi.sql). Tu peux la relancer sans risque. Ensuite, relance la vérification (`supabase/outils/verifier-mises-a-jour.sql`) : la ligne 0056 doit être ✅.
+
+Sans cette mise à jour, l'appli bloque déjà le journal à l'écran. La base ajoute un verrou de sécurité en plus.
+
+### 2. Tester
+
+1. Sur la fiche de ta cliente test → **Infos et accès** → **Fin prévue** : mets la date d'hier → Enregistrer.
+2. Connecte-toi avec elle sur ton téléphone : plus de carte « Mon journal du jour » sur l'accueil.
+3. **Suivi** → la carte du journal dit « Ton suivi est terminé : relis tes semaines ». Ouvre-la : la carte « Ton suivi est terminé » s'affiche, avec ses semaines en dessous, sans rien à remplir.
+4. Remets ensuite une date de fin plus tard : son journal se rouvre.
+

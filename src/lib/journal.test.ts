@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ecartsMensuels, lireHeures, lireNombre, numeroSemaine, semainesJournal, syntheseJournal, type EntreeJournal } from "./journal";
+import { journalFige, ecartsMensuels, lireHeures, lireNombre, numeroSemaine, semainesJournal, syntheseJournal, type EntreeJournal } from "./journal";
 
 const e = (jour: string, v: Partial<EntreeJournal> = {}): EntreeJournal => ({
   jour, poids: null, tour_taille: null, sommeil: null, hydratation: null, pas: null,
@@ -88,5 +88,15 @@ describe("rappel du journal", () => {
   it("heure de Paris", () => {
     expect(heureParis(new Date("2026-11-16T19:30:00Z"))).toBe("20:30");
     expect(heureParis(new Date("2026-07-01T05:05:00Z"))).toBe("07:05");
+  });
+});
+
+describe("journalFige", () => {
+  it("fige le journal quand le suivi est terminé ou que la date de fin est passée", () => {
+    expect(journalFige({ statut: "active", date_fin: null }, "2026-12-27")).toBe(false);
+    expect(journalFige({ statut: "active", date_fin: "2026-12-27" }, "2026-12-27")).toBe(false);
+    expect(journalFige({ statut: "active", date_fin: "2026-12-26" }, "2026-12-27")).toBe(true);
+    expect(journalFige({ statut: "terminee", date_fin: "2027-03-01" }, "2026-12-27")).toBe(true);
+    expect(journalFige({ statut: "fermee", date_fin: null }, "2026-12-27")).toBe(true);
   });
 });

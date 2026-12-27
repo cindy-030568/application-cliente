@@ -8,6 +8,7 @@ import { aujourdhuiParis, bilanAvecPhotos, echeanceOuverte, formaterDate, procha
 import { chargerBilans, chargerChamps, champsVisibles, urlsPhotos } from "@/lib/suivi";
 import { EnTete } from "../composants";
 import { journalActif, lireJournal } from "@/lib/journal-serveur";
+import { journalFige } from "@/lib/journal";
 
 export const metadata: Metadata = { title: "Suivi" };
 
@@ -107,7 +108,11 @@ export default async function PageSuivi() {
             <span className="flex flex-1 flex-col">
               <span className="font-medium">Mon journal</span>
               <span className="text-[14px] text-texte-2">
-                {journalDuJour ? "Journée d’aujourd’hui remplie ✓ · voir mes semaines" : "Remplis ta journée : sommeil, eau, pas, ressenti…"}
+                {journalFige(fiche, auj)
+                  ? "Ton suivi est terminé : relis tes semaines"
+                  : journalDuJour
+                    ? "Journée d’aujourd’hui remplie ✓ · voir mes semaines"
+                    : "Remplis ta journée : sommeil, eau, pas, ressenti…"}
               </span>
             </span>
             <IconeFleche className="size-5 shrink-0 text-texte-2" />

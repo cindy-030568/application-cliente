@@ -182,3 +182,11 @@ export function rappelJournalDu(o: {
   const ecart = enMinutes(o.maintenant) - enMinutes(o.heure);
   return ecart >= 0 && ecart < 180;
 }
+
+/**
+ * Coaching terminé → journal en lecture seule : suivi « terminé » (ou fermé), ou date de fin passée.
+ * Le jour de la date de fin, elle remplit encore. Même règle que la base (migration 0056).
+ */
+export function journalFige(f: { statut: string; date_fin: string | null }, aujourdhui: string): boolean {
+  return f.statut !== "active" || (Boolean(f.date_fin) && f.date_fin! < aujourdhui);
+}

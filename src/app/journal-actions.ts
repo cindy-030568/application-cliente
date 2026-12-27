@@ -5,13 +5,16 @@ import { revalidatePath } from "next/cache";
 import { lireFormule } from "@/lib/abonnees-serveur";
 import { lireSession } from "@/lib/auth";
 import { aujourdhuiParis } from "@/lib/bilan";
-import { lireHeures, lireNombre } from "@/lib/journal";
+import { journalFige, lireHeures, lireNombre } from "@/lib/journal";
 import { JOURS_TABLEAU, colonnesJournal, joursDuTableau, regrouperModifications, type Modification } from "@/lib/journal-colonnes";
 import { detecterAlerte } from "@/lib/alertes-notes";
 import { notifierCoach } from "@/lib/notifications-coach";
 import { ajouterJours } from "@/lib/bilan";
 import { lireSymptomes, messageRetention } from "@/lib/cycle";
 import { lireCycle } from "@/lib/cycle-serveur";
+
+/** Message quand le coaching est terminé (statut « terminé » ou date de fin passée) : le journal se relit, ne se remplit plus. */
+const JOURNAL_FIGE = "Ton suivi est terminé : ton journal reste là pour que tu le relises, mais il ne se remplit plus 💛";
 
 export type EtatJournal = { erreur?: string; succes?: string; /** Message doux (cycle) à afficher après l'enregistrement. */ doux?: string };
 
@@ -29,6 +32,12 @@ export async function enregistrerJournee(_e: EtatJournal, formData: FormData): P
   if (!session || session.profil.role !== "cliente") return { erreur: "Ta session a expiré. Reconnecte-toi, puis réessaie." };
   const jour = String(formData.get("jour") ?? "");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(jour) || jour > aujourdhuiParis() || jour < "2020-01-01") return { erreur: "La date n’est pas valide." };
+  const { data: statut } = await session.supabase
+    .from("clientes")
+    .select("statut, date_fin, formule")
+    .eq("id", session.profil.id)
+    .maybeSingle<{ statut: string; date_fin: string | null; formule?: string | null }>();
+  if (statut && statut.formule !== "abonnement" && journalFige(statut, aujourdhuiParis())) return { erreur: JOURNAL_FIGE };
 
   const ligne: Record<string, number | string | boolean | string[] | null> = { cliente_id: session.profil.id, jour };
   const texte = (k: string) => String(formData.get(k) ?? "");
@@ -142,10 +151,11 @@ export async function enregistrerPlusieursJours(modifs: Modification[]): Promise
   const clienteId = session.profil.id;
   const { data: fiche } = await session.supabase
     .from("clientes")
-    .select("date_debut, mode_sans_chiffres")
+    .select("date_debut, mode_sans_chiffres, statut, date_fin")
     .eq("id", clienteId)
-    .maybeSingle<{ date_debut: string | null; mode_sans_chiffres: boolean }>();
+    .maybeSingle<{ date_debut: string | null; mode_sans_chiffres: boolean; statut: string; date_fin: string | null }>();
   const abonnee = (await lireFormule(session.supabase, clienteId)) === "abonnement";
+  if (fiche && !abonnee && journalFige(fiche, aujourdhuiParis())) return { erreur: JOURNAL_FIGE };
   const colonnes = colonnesJournal({ simple: abonnee, sansChiffres: Boolean(fiche?.mode_sans_chiffres) }).map((c) => c.cle);
   const auj = aujourdhuiParis();
   const debut = fiche?.date_debut && fiche.date_debut <= auj ? fiche.date_debut : null;
