@@ -15,3 +15,10 @@ export async function chargerQuestions(supabase: SupabaseClient, toutes = false)
   const { data } = await requete(BASE);
   return data ?? [];
 }
+
+/** Questions du questionnaire de fin de coaching (migration 0057) ; [] avant la mise à jour. */
+export async function chargerQuestionsFin(supabase: SupabaseClient, toutes = false): Promise<QuestionArrivee[]> {
+  const r = supabase.from("questions_fin").select(`${BASE}, condition`).order("ordre");
+  const { data } = await (toutes ? r : r.eq("actif", true)).returns<QuestionArrivee[]>();
+  return data ?? [];
+}

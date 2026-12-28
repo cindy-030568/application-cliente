@@ -62,6 +62,7 @@ export type EvenementCoach =
   | { type: "inscription"; prenom: string; marraine?: string }
   | { type: "avis"; clienteId: string; publiable: boolean }
   | { type: "questionnaire"; clienteId: string; prenom: string }
+  | { type: "questionnaire_fin"; clienteId: string; prenom: string }
   | { type: "suite"; clienteId: string; offre: string }
   | { type: "abonnement"; clienteId: string; choix: "arret" | "pause" | "annuel" | "reste" };
 
@@ -100,6 +101,14 @@ export function contenuNotifCoach(e: EvenementCoach, prenom: string) {
       url: `/coach/clientes/${e.clienteId}`,
       bouton: "Voir ses réponses",
       sujet: `${qui} a rempli son questionnaire d’arrivée`,
+    };
+  if (e.type === "questionnaire_fin")
+    return {
+      titre: "Questionnaire de fin reçu 💬",
+      texte: `${qui} a rempli son questionnaire de fin de coaching.`,
+      url: `/coach/clientes/${e.clienteId}#questionnaire-fin`,
+      bouton: "Lire ses réponses",
+      sujet: `${qui} a rempli son questionnaire de fin de coaching`,
     };
   if (e.type === "avis")
     return {
@@ -152,6 +161,7 @@ const CASE: Record<EvenementCoach["type"], keyof PrefsNotifCoach> = {
   alerte: "notif_coach_alertes",
   inscription: "notif_coach_inscriptions",
   questionnaire: "notif_coach_bilans",
+  questionnaire_fin: "notif_coach_bilans",
   suite: "notif_coach_inscriptions",
   avis: "notif_coach_inscriptions",
   abonnement: "notif_coach_inscriptions",

@@ -32,8 +32,8 @@ export const TABLES_SAUVEGARDEES = [
   "complements", "complements_pris",
   // Planning des repas
   "planning_repas",
-  // Fin de suivi
-  "demandes_suite", "avis",
+  // Fin de suivi (questionnaire de fin de coaching : 0057)
+  "demandes_suite", "avis", "questions_fin", "reponses_fin",
   // Formules, paiements, revenus
   "paiements_clientes", "echeances_paiement", "revenus_divers",
   // Abonnées : arrêts, pauses et passages à l'année, avec la raison (0052)

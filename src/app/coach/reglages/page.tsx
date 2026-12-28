@@ -94,7 +94,7 @@ export default async function PageReglages() {
           <FormulaireContrat contrat={contrat} acceptations={acceptations ?? 0} />
         )}
       </Carte>
-      <Carte className="flex flex-wrap items-center justify-between gap-4">
+      <Carte id="questionnaire-arrivee" className="flex scroll-mt-6 flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-titre text-xl font-bold">Questionnaire d’arrivée</h2>
           <p className="text-[14px] text-texte-2">Les questions posées aux nouvelles clientes à leur première connexion.</p>
@@ -102,6 +102,20 @@ export default async function PageReglages() {
         <Link href="/coach/reglages/questionnaire" className={classesBouton("contour")}>
           Modifier les questions
         </Link>
+      </Carte>
+      <Carte id="questionnaire-fin" className="flex scroll-mt-6 flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="font-titre text-xl font-bold">Questionnaire de fin de coaching</h2>
+          <p className="text-[14px] text-texte-2">Facultatif, proposé 10 jours avant la fin de leur coaching : leur ressenti, pour améliorer ton accompagnement.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/coach/avis/questionnaires-fin" className={classesBouton("contour")}>
+            Lire les réponses
+          </Link>
+          <Link href="/coach/reglages/questionnaire-fin" className={classesBouton("contour")}>
+            Modifier les questions
+          </Link>
+        </div>
       </Carte>
       <Carte id="fin-de-suivi" className="flex scroll-mt-6 flex-col gap-4">
         <div>

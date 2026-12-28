@@ -56,6 +56,7 @@ export default async function TableauDeBord() {
     notesRecentes,
     donneesVictoires,
     demandesSuite,
+    questionnairesFin,
     sansSport,
     expressPubliees,
   ] = await Promise.all([
@@ -84,6 +85,8 @@ export default async function TableauDeBord() {
       chargerDonneesVictoires(supabase, auj),
       // Envies de continuer (bilan de fin de suivi, 0038).
       supabase.from("demandes_suite").select("id, cliente_id, offre, cree_le").eq("traitee", false),
+      // Questionnaires de fin de coaching pas encore lus (0057).
+      supabase.from("reponses_fin").select("cliente_id, envoye_le").is("lu_le", null),
       // Prévenir les clientes sans suivi sport des séances express.
       supabase
         .from("clientes")
@@ -132,6 +135,16 @@ export default async function TableauDeBord() {
       titre: nom.get(d.cliente_id as string) ?? "Cliente",
       detail: `Envie de continuer avec toi : « ${d.offre} »`,
       lien: `/coach/clientes/${d.cliente_id}`,
+    });
+  }
+  for (const q of questionnairesFin.error ? [] : (questionnairesFin.data ?? [])) {
+    taches.push({
+      id: `qf-${q.cliente_id}`,
+      type: "suite",
+      date: jourParisDe(q.envoye_le as string),
+      titre: nom.get(q.cliente_id as string) ?? "Cliente",
+      detail: "Questionnaire de fin reçu : à lire",
+      lien: `/coach/clientes/${q.cliente_id}#questionnaire-fin`,
     });
   }
   for (const b of aTraiter) {

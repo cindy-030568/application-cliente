@@ -9,6 +9,7 @@ import { bilanFinVisible } from "@/lib/bilan-fin";
 import { chargerBilanFin } from "@/lib/bilan-fin-serveur";
 import { urlsPhotos } from "@/lib/suivi";
 import { BlocSuite } from "./suite";
+import { CarteQuestionnaireFin } from "@/components/carte-questionnaire-fin";
 
 export const metadata: Metadata = { title: "Mon bilan de fin de suivi" };
 
@@ -25,6 +26,7 @@ export default async function PageBilanFin() {
       </Link>
       <VueBilanFin d={d} photos={photos} lienPdf="/bilan-de-fin/pdf" suite={
           <>
+            <CarteQuestionnaireFin supabase={supabase} clienteId={profil.id} />
             <Link href="/avis?de=fin" className="flex items-center gap-4 rounded-carte bg-blanc-casse p-4 shadow-douce">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-pale text-xl" aria-hidden>
                 💌

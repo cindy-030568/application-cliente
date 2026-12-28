@@ -29,6 +29,8 @@ import { lireRenouvellements } from "@/lib/programme-sportif-serveur";
 import { lireSeancesFaites } from "@/lib/seances-faites-serveur";
 import { chargerAnalyse } from "@/lib/analyse-cliente-serveur";
 import { COLONNES_FICHE, COLONNES_PLAN, type Plan } from "@/lib/types";
+import { questionnaireFinOuvert } from "@/lib/questionnaire-fin";
+import { BoutonQuestionnaireLu, ListeReponses } from "@/app/coach/avis/questionnaires-fin/boutons";
 
 export const metadata: Metadata = { title: "Fiche cliente" };
 
@@ -150,6 +152,12 @@ export default async function PageFicheCliente({
       .eq("cliente_id", id)
       .maybeSingle<{ reponses: { question: string; reponse: string | string[] }[]; envoye_le: string }>(),
   ]);
+  // Questionnaire de fin de coaching (0057) : lu à part, rien avant la mise à jour.
+  const { data: questionnaireFin, error: sansQuestionnaireFin } = await supabase
+    .from("reponses_fin")
+    .select("reponses, envoye_le, lu_le")
+    .eq("cliente_id", id)
+    .maybeSingle<{ reponses: { question: string; reponse: string | string[] }[]; envoye_le: string; lu_le: string | null }>();
   const { data: jrn, error: sansJournal } = await supabase
     .from("clientes")
     .select("journal_actif")
@@ -576,6 +584,35 @@ export default async function PageFicheCliente({
             )}
           </Repliable>
         )}
+        {!sansQuestionnaireFin && (
+          <Repliable
+            id="questionnaire-fin"
+            titre="Questionnaire de fin de coaching"
+            ouvert={Boolean(questionnaireFin && !questionnaireFin.lu_le)}
+            alerte={questionnaireFin && !questionnaireFin.lu_le ? "Nouveau" : undefined}
+            resume={
+              questionnaireFin
+                ? `Rempli le ${dateCourte.format(new Date(questionnaireFin.envoye_le))}`
+                : questionnaireFinOuvert(c, aujourdhuiParis())
+                  ? "Proposé en ce moment, pas encore rempli"
+                  : "Proposé 10 jours avant sa date de fin, ou dès que son suivi est terminé"
+            }
+          >
+            {questionnaireFin ? (
+              <>
+                <ListeReponses reponses={questionnaireFin.reponses} />
+                {questionnaireFin.lu_le ? <span className="text-[13.5px] text-succes">Lu ✓</span> : <BoutonQuestionnaireLu clienteId={c.id} />}
+              </>
+            ) : (
+              <p className="text-[14px] text-texte-2">
+                Facultatif pour elle. Les questions se modifient dans Réglages → Questionnaire de fin de coaching.
+              </p>
+            )}
+            <Link href="/coach/avis/questionnaires-fin" className="w-fit text-[14px] underline underline-offset-4">
+              Voir tous les questionnaires de fin
+            </Link>
+          </Repliable>
+        )}
         {!sansParrainage && monCode?.code_parrainage && (
           <Repliable
             titre="Parrainage et avis"
@@ -631,12 +668,14 @@ export default async function PageFicheCliente({
 
 /** Une rubrique de la fiche, fermée par défaut : le titre et un résumé d'une ligne. */
 function Repliable({
+  id,
   titre,
   resume,
   alerte,
   ouvert,
   children,
 }: {
+  id?: string;
   titre: string;
   resume?: string;
   alerte?: string;
@@ -644,7 +683,7 @@ function Repliable({
   children: ReactNode;
 }) {
   return (
-    <details open={ouvert || undefined} className="group rounded-carte bg-blanc-casse shadow-douce">
+    <details id={id} open={ouvert || undefined} className="group scroll-mt-6 rounded-carte bg-blanc-casse shadow-douce">
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 [&::-webkit-details-marker]:hidden">
         <span className="flex min-w-0 flex-col">
           <span className="font-titre text-[18px] font-bold leading-tight">{titre}</span>

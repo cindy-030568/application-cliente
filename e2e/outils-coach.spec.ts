@@ -85,7 +85,7 @@ test("brouillon Claude : seul le texte anonymisé part, et rien n'est envoyé sa
 test("Réglages : la coach modifie les questions du questionnaire d'arrivée", async ({ page }) => {
   await seConnecter(page, "coach@exemple.fr");
   await page.goto("/coach/reglages");
-  await page.getByRole("link", { name: "Modifier les questions" }).click();
+  await page.locator("#questionnaire-arrivee").getByRole("link", { name: "Modifier les questions" }).click();
   await expect(page.getByRole("heading", { name: "Questionnaire d’arrivée", level: 1 })).toBeVisible();
   const ajout = page.locator("form").filter({ hasText: "Ajouter la question" });
   await ajout.getByLabel("Question", { exact: true }).fill("Tes plats préférés ?");

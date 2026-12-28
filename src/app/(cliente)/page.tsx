@@ -28,6 +28,7 @@ import { chargerDonneesVictoires } from "@/lib/victoires-serveur";
 import { CarteVictoires } from "@/components/victoires";
 import { recapRecent } from "@/lib/recap-semaine";
 import { bilanFinVisible } from "@/lib/bilan-fin";
+import { CarteQuestionnaireFin } from "@/components/carte-questionnaire-fin";
 import { CarteAvecCindy } from "@/components/lien/avec-cindy";
 import { heureParis, journalFige } from "@/lib/journal";
 import { EnTete } from "./composants";
@@ -203,6 +204,8 @@ export default async function PageAccueil() {
             <IconeFleche className="size-5 shrink-0" />
           </Link>
         )}
+
+        <CarteQuestionnaireFin supabase={supabase} clienteId={profil.id} />
 
         {recapPret && (
           <Link href="/suivi/recap" className="flex items-center gap-4 rounded-carte bg-sable p-4 apparition">

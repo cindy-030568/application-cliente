@@ -44,11 +44,16 @@ export default async function PageAvis({ searchParams }: { searchParams: Promise
             Tu ne publies un témoignage que si ta cliente l’a autorisé, et seulement sous le nom qu’elle a choisi. Elle peut changer d’avis à tout moment. Tu peux lui répondre sous chaque témoignage : elle seule voit ta réponse.
           </p>
         </div>
-        {!error && (data ?? []).length > 0 && (
-          <a href="/coach/avis/export" className={classesBouton("contour")} download>
-            Exporter (Excel / CSV)
-          </a>
-        )}
+        <div className="flex flex-wrap gap-3">
+          <Link href="/coach/avis/questionnaires-fin" className={classesBouton("contour")}>
+            Questionnaires de fin
+          </Link>
+          {!error && (data ?? []).length > 0 && (
+            <a href="/coach/avis/export" className={classesBouton("contour")} download>
+              Exporter (Excel / CSV)
+            </a>
+          )}
+        </div>
       </div>
       {error ? (
         <Message ton="info">Fais d’abord la mise à jour de la base : fichier 0039_avis_parrainage.sql (voir le guide).</Message>

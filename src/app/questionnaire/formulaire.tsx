@@ -47,7 +47,7 @@ export function FormulaireQuestionnaire({ questions, categories }: { questions: 
   );
 }
 
-function Question({ q, categories, manquante }: { q: QuestionArrivee; categories: { id: string; nom: string }[]; manquante: boolean }) {
+export function Question({ q, categories, manquante }: { q: QuestionArrivee; categories: { id: string; nom: string }[]; manquante: boolean }) {
   const nom = `q_${q.id}`;
   const titre = (
     <span className="text-[15.5px] font-medium">

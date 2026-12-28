@@ -602,6 +602,21 @@ const questionsArrivee = [
   Q(150, "7. Ton plan alimentaire", "Féculents", "aliments", ["Riz", "Pâtes", "Quinoa"], false, "Décoche les aliments que tu ne veux pas."),
 ].sort((a, b) => a.ordre - b.ordre);
 const reponsesArrivee = [];
+// Questionnaire de fin de coaching (0057).
+const questionsFin = [
+  { id: "f1000000-0000-4000-8000-000000000001", ordre: 10, section: "Tes résultats", libelle: "Es-tu contente de tes résultats ?", aide: null, type: "choix", options: ["Très contente", "Plutôt contente", "Mitigée", "Pas vraiment"], obligatoire: false, actif: true, condition: null },
+  { id: "f1000000-0000-4000-8000-000000000002", ordre: 50, section: "Ma présence", libelle: "Tu m’as trouvée…", aide: null, type: "choix", options: ["Trop présente", "Juste comme il faut", "Pas assez présente"], obligatoire: false, actif: true, condition: null },
+  { id: "f1000000-0000-4000-8000-000000000003", ordre: 70, section: "L’accompagnement", libelle: "Ce que tu as le plus aimé", aide: null, type: "choix_multiple", options: ["Le plan alimentaire", "Les recettes", "Le journal"], obligatoire: false, actif: true, condition: null },
+  { id: "f1000000-0000-4000-8000-000000000004", ordre: 90, section: "Pour m’améliorer", libelle: "Si tu pouvais changer une chose, ce serait…", aide: null, type: "texte_long", options: [], obligatoire: false, actif: true, condition: null },
+];
+const reponsesFin = [];
+const finOuvertPour = (uid) => {
+  const c = clientes.find((x) => x.id === uid);
+  if (!c || c.formule === "abonnement" || reglages.questionnaire_fin_actif === false || !questionsFin.some((q) => q.actif)) return false;
+  if (c.statut === "terminee") return true;
+  const auj = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+  return c.statut === "active" && Boolean(c.date_fin) && (Date.parse(c.date_fin) - Date.parse(auj)) / 86400000 <= 10;
+};
 
 // ---- Tâche du matin : passage du jour, à 7 h (horloge Supabase)
 const septHeures = new Date(); septHeures.setUTCHours(6, 0, 12, 0);
@@ -911,6 +926,13 @@ http.createServer((req, res) => {
     }
     res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(nouveau));
   });
+  if (u.pathname === "/rest/v1/rpc/questionnaire_fin_ouvert") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify(finOuvertPour(uid))); }
+  if (u.pathname === "/rest/v1/rpc/envoyer_questionnaire_fin") return corpsJson(req).then((b) => {
+    if (!finOuvertPour(uid)) { res.writeHead(403, { "content-type": "application/json" }); return res.end(JSON.stringify({ code: "42501", message: "pas encore" })); }
+    const nouveau = !reponsesFin.some((r) => r.cliente_id === uid);
+    if (nouveau) reponsesFin.push({ cliente_id: uid, reponses: b?.p_reponses ?? [], envoye_le: new Date().toISOString(), lu_le: null });
+    res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(nouveau));
+  });
   if (u.pathname === "/rest/v1/rpc/definir_suivi_cycle") return corpsJson(req).then((b) => { const c = clientes.find((x) => x.id === uid); if (c) Object.assign(c, { suivi_cycle: b?.p_mode, cycle_duree: b?.p_duree }); res.writeHead(204); res.end(); });
   if (u.pathname === "/rest/v1/rpc/definir_rappel_complements") return corpsJson(req).then((b) => { const c = clientes.find((x) => x.id === uid); if (c) c.rappel_complements_heure = b?.p_heure ?? null; res.writeHead(204); res.end(); });
   if (u.pathname === "/rest/v1/rpc/definir_recap_notif") return corpsJson(req).then((b) => { const c = clientes.find((x) => x.id === uid); if (c) c.recap_notif = Boolean(b?.p_actif); res.writeHead(204); res.end(); });
@@ -981,6 +1003,15 @@ http.createServer((req, res) => {
   if (u.pathname === "/rest/v1/questions_arrivee") return tableCommu(req, res, u, questionsArrivee, {
     visibles: coach ? questionsArrivee : questionsArrivee.filter((q) => q.actif),
     creer: (b) => (coach ? { id: crypto.randomUUID(), aide: null, options: [], obligatoire: false, actif: true, ordre: 0, section: "", ...b } : { erreur: "refusé" }),
+  });
+  if (u.pathname === "/rest/v1/questions_fin") return tableCommu(req, res, u, questionsFin, {
+    visibles: coach ? questionsFin : questionsFin.filter((q) => q.actif),
+    creer: (b) => (coach ? { id: crypto.randomUUID(), aide: null, options: [], obligatoire: false, actif: true, ordre: 0, section: "", condition: null, ...b } : { erreur: "refusé" }),
+  });
+  if (u.pathname === "/rest/v1/reponses_fin") return tableCommu(req, res, u, reponsesFin, {
+    visibles: coach ? reponsesFin : reponsesFin.filter((r) => r.cliente_id === uid),
+    enrichir: (x) => { const c = clientes.find((y) => y.id === x.cliente_id); return { ...x, clientes: c ? { profils: { prenom: c.profils.prenom, nom: c.profils.nom } } : null }; },
+    creer: () => ({ erreur: "refusé" }),
   });
   if (u.pathname === "/rest/v1/reponses_arrivee") return tableCommu(req, res, u, reponsesArrivee, { visibles: coach ? reponsesArrivee : reponsesArrivee.filter((r) => r.cliente_id === uid), creer: () => ({ erreur: "refusé" }) });
   if (u.pathname === "/rest/v1/demandes_inscription") return tableCommu(req, res, u, demandes, {

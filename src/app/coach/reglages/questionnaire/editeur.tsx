@@ -3,16 +3,18 @@
 import { useState, useTransition } from "react";
 import { Bouton, CaseACocher, Champ, Message, ZoneTexte } from "@/components/ui";
 import { CIBLES, TYPES_QUESTION, type QuestionArrivee, type TypeQuestion } from "@/lib/questionnaire";
-import { changerQuestionnaireActif, enregistrerQuestion, enregistrerTexteAccueil, supprimerQuestion, type EtatQuestion } from "./actions";
+import { TYPES_QUESTION_FIN } from "@/lib/questionnaire-fin";
+import { changerQuestionnaireActif, enregistrerQuestion, enregistrerTexteAccueil, supprimerQuestion, type EtatQuestion, type QuelQuestionnaire } from "./actions";
 
 const AVEC_OPTIONS: TypeQuestion[] = ["choix", "choix_multiple", "objectif", "aliments"];
 
-export function EditeurQuestion({ question, ordreSuivant }: { question?: QuestionArrivee; ordreSuivant?: number }) {
+export function EditeurQuestion({ question, ordreSuivant, quel = "arrivee" }: { question?: QuestionArrivee; ordreSuivant?: number; quel?: QuelQuestionnaire }) {
+  const types = Object.entries(TYPES_QUESTION).filter(([v]) => quel === "arrivee" || TYPES_QUESTION_FIN.includes(v as TypeQuestion));
   const [type, setType] = useState<TypeQuestion>(question?.type ?? "texte");
   const [etat, setEtat] = useState<EtatQuestion>({});
   const [enCours, demarrer] = useTransition();
   // Identifiants uniques par question (plusieurs formulaires sur la même page).
-  const k = question?.id ?? "nouvelle";
+  const k = `${quel}-${question?.id ?? "nouvelle"}`;
   return (
     <form
       className="flex flex-col gap-3"
@@ -21,7 +23,7 @@ export function EditeurQuestion({ question, ordreSuivant }: { question?: Questio
         const fd = new FormData(e.currentTarget);
         const formulaire = e.currentTarget;
         demarrer(async () => {
-          const r = await enregistrerQuestion(question?.id ?? null, fd);
+          const r = await enregistrerQuestion(question?.id ?? null, fd, quel);
           setEtat(r);
           if (r.succes && !question) formulaire.reset();
         });
@@ -40,7 +42,7 @@ export function EditeurQuestion({ question, ordreSuivant }: { question?: Questio
             onChange={(e) => setType(e.target.value as TypeQuestion)}
             className="min-h-12 rounded-xl border border-ligne bg-white px-3 text-[15px]"
           >
-            {Object.entries(TYPES_QUESTION).map(([v, l]) => (
+            {types.map(([v, l]) => (
               <option key={v} value={v}>
                 {l}
               </option>
@@ -62,7 +64,7 @@ export function EditeurQuestion({ question, ordreSuivant }: { question?: Questio
           className="[&_textarea]:min-h-28"
         />
       )}
-      {(type === "nombre" || type === "date") && (
+      {quel === "arrivee" && (type === "nombre" || type === "date") && (
         <div className="flex flex-col gap-1.5">
           <label className="text-sm font-medium text-chocolat" htmlFor={`cible-${k}`}>
             Pré-remplir dans ses besoins (facultatif)
@@ -87,7 +89,7 @@ export function EditeurQuestion({ question, ordreSuivant }: { question?: Questio
       )}
       <div className="flex flex-wrap gap-5">
         {type !== "exclusions" && <CaseACocher name="obligatoire" label="Obligatoire" defaultChecked={question?.obligatoire ?? false} />}
-        <CaseACocher name="actif" label="Posée aux nouvelles clientes" defaultChecked={question?.actif ?? true} />
+        <CaseACocher name="actif" label={quel === "fin" ? "Posée" : "Posée aux nouvelles clientes"} defaultChecked={question?.actif ?? true} />
         <CaseACocher name="condition" value="sport" label="Seulement si suivi sportif" defaultChecked={question?.condition === "sport"} />
       </div>
       {etat.erreur && <Message ton="erreur">{etat.erreur}</Message>}
@@ -102,7 +104,7 @@ export function EditeurQuestion({ question, ordreSuivant }: { question?: Questio
             disabled={enCours}
             onClick={() => {
               if (!window.confirm("Supprimer cette question ? Les réponses déjà reçues ne changent pas.")) return;
-              demarrer(async () => setEtat(await supprimerQuestion(question.id)));
+              demarrer(async () => setEtat(await supprimerQuestion(question.id, quel)));
             }}
             className="text-[14px] text-texte-2 underline underline-offset-4 hover:text-erreur"
           >
@@ -114,19 +116,23 @@ export function EditeurQuestion({ question, ordreSuivant }: { question?: Questio
   );
 }
 
-export function InterrupteurQuestionnaire({ actif }: { actif: boolean }) {
+export function InterrupteurQuestionnaire({ actif, quel = "arrivee" }: { actif: boolean; quel?: QuelQuestionnaire }) {
   const [valeur, setValeur] = useState(actif);
   const [enCours, demarrer] = useTransition();
   return (
     <CaseACocher
-      label="Proposer le questionnaire aux nouvelles clientes, à leur première connexion (après le contrat)"
+      label={
+        quel === "fin"
+          ? "Proposer le questionnaire de fin à mes clientes, 10 jours avant la fin de leur coaching"
+          : "Proposer le questionnaire aux nouvelles clientes, à leur première connexion (après le contrat)"
+      }
       checked={valeur}
       disabled={enCours}
       onChange={(e) => {
         const v = e.target.checked;
         setValeur(v);
         demarrer(async () => {
-          const r = await changerQuestionnaireActif(v);
+          const r = await changerQuestionnaireActif(v, quel);
           if (r.erreur) setValeur(!v);
         });
       }}
@@ -134,7 +140,7 @@ export function InterrupteurQuestionnaire({ actif }: { actif: boolean }) {
   );
 }
 
-export function TexteAccueil({ texte }: { texte: string }) {
+export function TexteAccueil({ texte, quel = "arrivee" }: { texte: string; quel?: QuelQuestionnaire }) {
   const [etat, setEtat] = useState<EtatQuestion>({});
   const [enCours, demarrer] = useTransition();
   return (
@@ -143,10 +149,10 @@ export function TexteAccueil({ texte }: { texte: string }) {
       onSubmit={(e) => {
         e.preventDefault();
         const valeur = String(new FormData(e.currentTarget).get("intro") ?? "");
-        demarrer(async () => setEtat(await enregistrerTexteAccueil(valeur)));
+        demarrer(async () => setEtat(await enregistrerTexteAccueil(valeur, quel)));
       }}
     >
-      <ZoneTexte id="intro-questionnaire" label="Texte d’accueil, en haut du questionnaire" name="intro" maxLength={5000} defaultValue={texte} className="[&_textarea]:min-h-40" />
+      <ZoneTexte id={`intro-questionnaire-${quel}`} label="Texte d’accueil, en haut du questionnaire" name="intro" maxLength={5000} defaultValue={texte} className="[&_textarea]:min-h-40" />
       {etat.erreur && <Message ton="erreur">{etat.erreur}</Message>}
       {etat.succes && <Message ton="succes">{etat.succes}</Message>}
       <div>

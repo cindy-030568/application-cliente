@@ -2180,3 +2180,44 @@ Sans cette mise à jour, l'appli bloque déjà le journal à l'écran. La base a
 3. **Suivi** → la carte du journal dit « Ton suivi est terminé : relis tes semaines ». Ouvre-la : la carte « Ton suivi est terminé » s'affiche, avec ses semaines en dessous, sans rien à remplir.
 4. Remets ensuite une date de fin plus tard : son journal se rouvre.
 
+
+## Questionnaire de fin de coaching 💬
+
+Un questionnaire **facultatif** pour savoir comment ta cliente a vécu son accompagnement : ses résultats, son ressenti, ta présence, ce que tu pourrais améliorer. Tu lis ses réponses avec son prénom, pour pouvoir revenir vers elle si besoin. Ses réponses ne sont jamais publiées (pour un témoignage public, il y a toujours **Laisser un témoignage**).
+
+**Quand elle le voit** : **10 jours avant sa date de fin** (fiche → Infos et accès → Fin prévue), ou dès que tu passes son statut en **« Suivi terminé »**. Il reste proposé jusqu'à ce que tu fermes son accès. Elle ne peut l'envoyer qu'**une fois**.
+
+**Ce que voit ta cliente** :
+- une carte **« Ton avis sur notre accompagnement »** sur son accueil et dans son bilan de fin : « 3 minutes, sans obligation : ça m'aiderait beaucoup à améliorer mon coaching 💛 » ;
+- le questionnaire, avec ton texte d'accueil. Aucune question n'est obligatoire, mais il faut au moins une réponse pour envoyer ;
+- après l'envoi, un merci, une invitation à laisser un témoignage si elle en a envie, et ses réponses à relire. La carte disparaît alors de son accueil.
+
+**Ce que tu vois** :
+- une **notification** (case « Bilan envoyé » dans Réglages → Mes notifications) et une ligne **« Questionnaire de fin reçu : à lire »** sur ton tableau de bord ;
+- sur sa fiche, le bloc **Questionnaire de fin de coaching** avec toutes ses réponses. **Marquer comme lu** retire la ligne de ton tableau de bord ;
+- **Avis → Questionnaires de fin** : un **résumé** de toutes les réponses aux questions à choix (par exemple, combien t'ont trouvée « Juste comme il faut »), puis chaque questionnaire.
+
+**Modifier les questions** : **Réglages → Questionnaire de fin de coaching → Modifier les questions**. C'est le même outil que pour le questionnaire d'arrivée : tu changes le texte d'accueil, tu ajoutes, reformules, retires ou réordonnes les questions (réponse courte, réponse longue, un seul choix, plusieurs choix). Tu peux rendre une question obligatoire, la réserver aux clientes avec suivi sportif, ou couper tout le questionnaire. Les réponses déjà reçues ne changent pas.
+
+Les 11 questions de départ :
+- **Tes résultats** : Es-tu contente de tes résultats ? · Qu'est-ce qui a le plus changé pour toi ?
+- **Comment tu t'es sentie** : Pendant l'accompagnement, tu t'es sentie… · Raconte-moi avec tes mots
+- **Ma présence** : Tu m'as trouvée… (trop présente / juste comme il faut / pas assez présente) · Le rythme des bilans, c'était…
+- **L'accompagnement** : Ce que tu as le plus aimé · Qu'est-ce qui a été le plus difficile pour toi ?
+- **Pour m'améliorer** : Si tu pouvais changer une chose, ce serait… · Me recommanderais-tu à une amie ? · Un dernier mot pour moi ?
+
+Les questions et les réponses sont dans ta **sauvegarde** (Réglages → Télécharger une sauvegarde).
+
+### 1. Mettre à jour la base de données (une seule fois)
+
+Dans Supabase → **SQL Editor**, lance [`0057_questionnaire_fin.sql`](../supabase/migrations/0057_questionnaire_fin.sql). Elle crée les questions de départ. Tu peux la relancer sans risque : tes questions ne sont pas dupliquées. Ensuite, relance la vérification (`supabase/outils/verifier-mises-a-jour.sql`) : la ligne 0057 doit être ✅.
+
+Tant que cette mise à jour n'est pas faite, rien ne s'affiche chez tes clientes, et la page des questions te le rappelle.
+
+### 2. Tester
+
+1. **Réglages → Questionnaire de fin de coaching → Modifier les questions** : relis les questions, change ce que tu veux.
+2. Sur la fiche de ta cliente test → **Infos et accès** → **Fin prévue** : une date dans moins de 10 jours → Enregistrer.
+3. Connecte-toi avec elle sur ton téléphone : la carte **« Ton avis sur notre accompagnement »** est sur l'accueil. Réponds à quelques questions → **Envoyer mes réponses 💛** : le merci s'affiche et la carte disparaît de l'accueil.
+4. De ton côté : la ligne « Questionnaire de fin reçu : à lire » sur ton tableau de bord. Touche-la : ses réponses s'ouvrent sur sa fiche → **Marquer comme lu**.
+5. **Avis → Questionnaires de fin** : le résumé et ses réponses.
