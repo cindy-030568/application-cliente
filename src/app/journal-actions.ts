@@ -182,3 +182,11 @@ export async function enregistrerPlusieursJours(modifs: Modification[]): Promise
   const n = r.lignes.length;
   return { succes: `C’est enregistré ✓ (${n} jour${n > 1 ? "s" : ""})`, enregistres: n };
 }
+
+/** Elle a lu mes réponses à ses observations (le badge « Je t'ai répondu » disparaît). */
+export async function marquerReponsesJournalVues(): Promise<void> {
+  const session = await lireSession();
+  if (!session || session.profil.role !== "cliente") return;
+  // Sans revalidation : « Nouveau » reste affiché pendant cette lecture, l'accueil (dynamique) se met à jour seul.
+  await session.supabase.rpc("marquer_reponses_journal_vues");
+}

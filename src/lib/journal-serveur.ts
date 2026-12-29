@@ -35,3 +35,17 @@ export async function journalActif(supabase: SupabaseClient, clienteId: string):
   if (error) return null;
   return data?.journal_actif !== false;
 }
+
+export type ReponseJournal = { jour: string; texte: string; repondu_le: string; vue_le: string | null };
+
+/** Mes réponses aux observations de son journal (mise à jour 0058), ou [] avant la mise à jour. */
+export async function lireReponsesJournal(supabase: SupabaseClient, clienteId: string): Promise<ReponseJournal[]> {
+  const { data, error } = await supabase
+    .from("reponses_journal")
+    .select("jour, texte, repondu_le, vue_le")
+    .eq("cliente_id", clienteId)
+    .order("jour", { ascending: false })
+    .limit(400);
+  if (error) return [];
+  return (data ?? []) as ReponseJournal[];
+}

@@ -36,11 +36,14 @@ export function VueJournal({
   debut,
   aujourdhui,
   sansChiffres = false,
+  reponses,
 }: {
   entrees: EntreeJournal[];
   debut: string;
   aujourdhui: string;
   sansChiffres?: boolean;
+  /** Mes réponses à ses observations, par jour (côté cliente). */
+  reponses?: Record<string, string>;
 }) {
   if (entrees.length === 0) {
     return <p className="text-[14px] text-texte-2">Pas encore de journée notée.</p>;
@@ -159,7 +162,12 @@ export function VueJournal({
                             </td>
                           ))}
                           <td className="px-2 py-1.5 text-center">{j?.regles ? "●" : ""}</td>
-                          <td className="max-w-64 px-2 py-1.5 text-texte-2">{j?.observations}</td>
+                          <td className="max-w-64 px-2 py-1.5 text-texte-2">
+                            {j?.observations}
+                            {reponses?.[date] && (
+                              <span className="mt-1 block whitespace-pre-line rounded-lg bg-accent-pale/60 px-2 py-1 text-chocolat">💌 {reponses[date]}</span>
+                            )}
+                          </td>
                         </tr>
                       );
                     })}

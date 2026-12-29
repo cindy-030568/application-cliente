@@ -29,6 +29,7 @@ import { CarteVictoires } from "@/components/victoires";
 import { recapRecent } from "@/lib/recap-semaine";
 import { bilanFinVisible } from "@/lib/bilan-fin";
 import { CarteQuestionnaireFin } from "@/components/carte-questionnaire-fin";
+import { CarteReponsesJournal } from "@/components/carte-reponses-journal";
 import { CarteAvecCindy } from "@/components/lien/avec-cindy";
 import { heureParis, journalFige } from "@/lib/journal";
 import { EnTete } from "./composants";
@@ -205,6 +206,7 @@ export default async function PageAccueil() {
           </Link>
         )}
 
+        <CarteReponsesJournal supabase={supabase} clienteId={profil.id} />
         <CarteQuestionnaireFin supabase={supabase} clienteId={profil.id} />
 
         {recapPret && (

@@ -610,6 +610,8 @@ const questionsFin = [
   { id: "f1000000-0000-4000-8000-000000000004", ordre: 90, section: "Pour m’améliorer", libelle: "Si tu pouvais changer une chose, ce serait…", aide: null, type: "texte_long", options: [], obligatoire: false, actif: true, condition: null },
 ];
 const reponsesFin = [];
+// Mes réponses aux observations du journal (0058).
+const reponsesJournal = [];
 const finOuvertPour = (uid) => {
   const c = clientes.find((x) => x.id === uid);
   if (!c || c.formule === "abonnement" || reglages.questionnaire_fin_actif === false || !questionsFin.some((q) => q.actif)) return false;
@@ -926,6 +928,7 @@ http.createServer((req, res) => {
     }
     res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(nouveau));
   });
+  if (u.pathname === "/rest/v1/rpc/marquer_reponses_journal_vues") { for (const r of reponsesJournal) if (r.cliente_id === uid && !r.vue_le) r.vue_le = new Date().toISOString(); res.writeHead(204); return res.end(); }
   if (u.pathname === "/rest/v1/rpc/questionnaire_fin_ouvert") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify(finOuvertPour(uid))); }
   if (u.pathname === "/rest/v1/rpc/envoyer_questionnaire_fin") return corpsJson(req).then((b) => {
     if (!finOuvertPour(uid)) { res.writeHead(403, { "content-type": "application/json" }); return res.end(JSON.stringify({ code: "42501", message: "pas encore" })); }
@@ -1184,6 +1187,15 @@ http.createServer((req, res) => {
       const ex = metabolismes.find((x) => x.cliente_id === uid);
       if (ex) { Object.assign(ex, b); return { remplace: true }; }
       return { ...b };
+    },
+  });
+  if (u.pathname === "/rest/v1/reponses_journal") return tableCommu(req, res, u, reponsesJournal, {
+    visibles: coach ? reponsesJournal : reponsesJournal.filter((r) => r.cliente_id === uid),
+    creer: (b) => {
+      if (!coach) return { erreur: "refusé" };
+      const ex = reponsesJournal.find((x) => x.cliente_id === b.cliente_id && x.jour === b.jour);
+      if (ex) { Object.assign(ex, b); return { remplace: true }; }
+      return { vue_le: null, ...b };
     },
   });
   if (u.pathname === "/rest/v1/journal_quotidien") return tableCommu(req, res, u, journal, {

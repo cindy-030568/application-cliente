@@ -2221,3 +2221,32 @@ Tant que cette mise à jour n'est pas faite, rien ne s'affiche chez tes clientes
 3. Connecte-toi avec elle sur ton téléphone : la carte **« Ton avis sur notre accompagnement »** est sur l'accueil. Réponds à quelques questions → **Envoyer mes réponses 💛** : le merci s'affiche et la carte disparaît de l'accueil.
 4. De ton côté : la ligne « Questionnaire de fin reçu : à lire » sur ton tableau de bord. Touche-la : ses réponses s'ouvrent sur sa fiche → **Marquer comme lu**.
 5. **Avis → Questionnaires de fin** : le résumé et ses réponses.
+
+## Répondre aux observations de son journal 💌
+
+Quand ta cliente écrit quelque chose dans **Observations** en remplissant sa journée, tu peux lui répondre directement dans l'appli. Il y a une réponse par journée : tu peux la modifier ou la retirer. Elle ne peut pas te répondre dans l'appli : pour échanger plus, vous continuez sur WhatsApp, comme aujourd'hui.
+
+**Où tu réponds** : fiche de ta cliente → **Son suivi** → onglet **Semaine par semaine** → bloc **Ses observations**, tout en haut. Ses 10 dernières observations sont listées, les plus anciennes sont repliées en dessous. Sous chacune :
+- **💌 Répondre** → écris ton message → **Envoyer ma réponse** ;
+- ensuite, tu vois ta réponse avec la mention **« pas encore lue »** ou **« lue ✓ »**, plus **Modifier** et **Retirer**.
+
+Quand une note de son journal apparaît sur ton tableau de bord (fatigue, douleur…), la toucher t'amène directement à ce bloc.
+
+**Ce que voit ta cliente** :
+- une **notification** « Je t'ai répondu 💌 » sur son téléphone (seulement pour ta première réponse à une journée, pas quand tu la modifies) ;
+- une carte **« Je t'ai répondu »** sur son accueil, tant qu'elle n'a pas lu ta réponse ;
+- en haut de **Mon journal**, le bloc **« Je t'ai répondu 💌 »**, avec la journée, ce qu'elle avait noté et ta réponse (marquée « Nouveau » la première fois) ;
+- ta réponse sous ses observations, dans le tableau de ses semaines.
+
+Elle garde ces réponses même quand son suivi est terminé (le journal reste lisible). Tes réponses sont dans ta **sauvegarde**.
+
+### 1. Mettre à jour la base de données (une seule fois)
+
+Dans Supabase → **SQL Editor**, lance [`0058_reponses_journal.sql`](../supabase/migrations/0058_reponses_journal.sql), puis relance la vérification (`supabase/outils/verifier-mises-a-jour.sql`) : la ligne 0058 doit être ✅. Tant que cette mise à jour n'est pas faite, **Envoyer ma réponse** te le rappelle.
+
+### 2. Tester
+
+1. Avec ta cliente test, sur ton téléphone : remplis une journée en écrivant une phrase dans **Observations**.
+2. De ton côté : sa fiche → **Son suivi** → **Ses observations** → **💌 Répondre** → **Envoyer ma réponse**.
+3. Sur son téléphone : la notification arrive, et la carte « Je t'ai répondu » est sur l'accueil. Touche-la : ta réponse s'affiche en haut de son journal.
+4. Recharge sa fiche de ton côté : ta réponse est marquée **« lue ✓ »**.

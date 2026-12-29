@@ -58,7 +58,8 @@ with reperes(fichier, sorte, tbl, col) as (values
   ('0054_reponse_avis',             'colonne',  'avis',                 'reponse'),
   ('0055_annonces_abonnees',        'colonne',  'annonces',             'audience'),
   ('0056_journal_fige_fin_suivi',   'fonction', 'journal_ecriture_ouverte', null),
-  ('0057_questionnaire_fin',        'table',    'questions_fin',        null)
+  ('0057_questionnaire_fin',        'table',    'questions_fin',        null),
+  ('0058_reponses_journal',         'table',    'reponses_journal',     null)
 )
 select fichier,
   case when (case sorte

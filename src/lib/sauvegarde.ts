@@ -16,7 +16,7 @@ export const TABLES_SAUVEGARDEES = [
   "plans", "categories_ressource", "ressources", "ressources_clientes", "ressources_favoris", "ressources_ecoutes",
   // Bilans et suivi
   "questions_arrivee", "reponses_arrivee",
-  "champs_mesure", "bilans", "bilan_valeurs", "photos_bilan", "retours_bilan", "journal_quotidien",
+  "champs_mesure", "bilans", "bilan_valeurs", "photos_bilan", "retours_bilan", "journal_quotidien", "reponses_journal",
   // Vidéos
   "filtres_video", "videos", "videos_filtres",
   // Aliments, recettes, cibles
