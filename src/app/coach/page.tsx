@@ -124,7 +124,7 @@ export default async function TableauDeBord() {
       date: n.jour,
       titre: nom.get(n.clienteId) ?? "Cliente",
       detail: `${n.source === "journal" ? "Dans son journal" : "Après sa séance"} : quelque chose qui concerne ${LIBELLE_MOTIF[motif]}`,
-      lien: n.source === "journal" ? `/coach/clientes/${n.clienteId}/suivi#observations` : `/coach/clientes/${n.clienteId}/programme-sportif`,
+      lien: n.source === "journal" ? `/coach/clientes/${n.clienteId}/suivi` : `/coach/clientes/${n.clienteId}/programme-sportif`,
     });
   }
   for (const d of demandesSuite.error ? [] : (demandesSuite.data ?? [])) {

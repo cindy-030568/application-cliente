@@ -17,19 +17,6 @@ import { LIBELLE_PHASE, libelleSymptome, situationCycle } from "@/lib/cycle";
 import { lireCycle, lireSymptomesJournal } from "@/lib/cycle-serveur";
 
 export const metadata: Metadata = { title: "Suivi" };
-const jourObservation = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-
-/** Les 10 plus récentes à plat, les autres repliées. */
-function ListeObservations({ plusAnciennes, nombre, children }: { plusAnciennes: boolean; nombre: number; children: React.ReactNode }) {
-  const liste = <ul className="flex flex-col gap-3">{children}</ul>;
-  if (!plusAnciennes) return liste;
-  return (
-    <details className="flex flex-col gap-3">
-      <summary className="cursor-pointer text-[14px] underline underline-offset-4">Voir les {nombre} plus anciennes</summary>
-      <div className="pt-3">{liste}</div>
-    </details>
-  );
-}
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 type Vue = "semaines" | "bilans" | "evolution" | "photos" | "cycle";
@@ -56,8 +43,6 @@ export default async function PageSuiviCoach({
   const champs = champsTous.filter((ch) => ch.actif || bilans.some((b) => b.valeurs.some((v) => v.champ_id === ch.id)));
   const urls = await urlsPhotos(supabase, bilans.flatMap((b) => b.photos.map((p) => p.fichier_path)));
   const [journal, reponsesJournal] = await Promise.all([lireJournal(supabase, id), lireReponsesJournal(supabase, id)]);
-  const reponseDu = new Map(reponsesJournal.map((x) => [x.jour, x]));
-  const observations = (journal ?? []).filter((e) => e.observations?.trim());
   const aujJ = aujourdhuiParis();
   const debutJournal = c.date_debut && c.date_debut <= aujJ ? c.date_debut : (journal?.at(-1)?.jour ?? aujJ);
   // Cycle / périménopause (choisi par la cliente) : données sensibles, visibles seulement par elle et toi.
@@ -160,40 +145,6 @@ export default async function PageSuiviCoach({
         ))}
       </nav>
 
-      {vue === "semaines" && observations.length > 0 && (
-        <Carte id="observations" className="flex scroll-mt-6 flex-col gap-4">
-          <div>
-            <h2 className="font-titre text-xl font-bold">Ses observations</h2>
-            <p className="text-[14px] text-texte-2">
-              Ce qu’elle écrit en remplissant sa journée. Réponds-lui ici : elle lit ta réponse sous cette journée, dans son journal.
-            </p>
-          </div>
-          {[observations.slice(0, 10), observations.slice(10)].map((lot, n) =>
-            lot.length === 0 ? null : (
-              <ListeObservations key={n} plusAnciennes={n === 1} nombre={lot.length}>
-                {lot.map((e) => {
-                  const rep = reponseDu.get(e.jour);
-                  return (
-                    <li key={e.jour} className="flex flex-col gap-2 border-t border-ligne pt-3 first:border-t-0 first:pt-0">
-                      <p className="text-[13px] font-medium capitalize text-texte-2">{jourObservation.format(new Date(`${e.jour}T00:00:00Z`))}</p>
-                      <p className="whitespace-pre-line text-[15px]">« {e.observations} »</p>
-                      <ReponseObservation
-                        clienteId={id}
-                        jour={e.jour}
-                        prenom={c.profils.prenom}
-                        reponse={rep?.texte ?? null}
-                        reponduLe={rep?.repondu_le ?? null}
-                        vueLe={rep?.vue_le ?? null}
-                      />
-                    </li>
-                  );
-                })}
-              </ListeObservations>
-            ),
-          )}
-        </Carte>
-      )}
-
       {vue === "semaines" && journal && (
         <Carte className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -209,7 +160,15 @@ export default async function PageSuiviCoach({
               </a>
             )}
           </div>
-          <VueJournal entrees={journal} debut={debutJournal} aujourdhui={aujJ} />
+          <VueJournal
+            entrees={journal}
+            debut={debutJournal}
+            aujourdhui={aujJ}
+            repondre={(jour) => {
+              const rep = reponsesJournal.find((x) => x.jour === jour);
+              return <ReponseObservation clienteId={id} jour={jour} reponse={rep?.texte ?? null} vueLe={rep?.vue_le ?? null} />;
+            }}
+          />
         </Carte>
       )}
 

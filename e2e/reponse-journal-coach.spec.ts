@@ -6,14 +6,15 @@ const SOPHIE = "00000000-0000-0000-0000-00000000000a";
 test("journal : la coach répond à une observation, la cliente la lit sous sa journée", async ({ page, browser }) => {
   await seConnecter(page, "coach@exemple.fr");
   await page.goto(`/coach/clientes/${SOPHIE}/suivi`);
-  const bloc = page.locator("#observations");
-  await expect(bloc.getByRole("heading", { name: "Ses observations" })).toBeVisible();
-  await expect(bloc).toContainText("« Fatiguée, peu dormi »");
-  await bloc.getByRole("button", { name: "💌 Répondre" }).click();
-  await bloc.getByLabel("Ta réponse à Sophie").fill("Couche-toi un peu plus tôt ce soir, et garde ta séance légère demain 💛");
-  await bloc.getByRole("button", { name: "Envoyer ma réponse" }).click();
-  await expect(bloc.getByText("Réponse envoyée 💌")).toBeVisible();
-  await expect(bloc.getByText("pas encore lue")).toBeVisible();
+  // Dans le tableau de ses semaines : un petit « Répondre » sous l'observation, rien de plus.
+  const semaine = page.locator("details").filter({ hasText: "Fatiguée, peu dormi" });
+  await semaine.locator("summary").click();
+  const cellule = semaine.locator("td").filter({ hasText: "Fatiguée, peu dormi" });
+  await cellule.getByRole("button", { name: "💌 Répondre" }).click();
+  await cellule.getByLabel("Ta réponse").fill("Couche-toi un peu plus tôt ce soir, et garde ta séance légère demain 💛");
+  await cellule.getByRole("button", { name: "Envoyer" }).click();
+  await expect(cellule.getByRole("button", { name: /Couche-toi un peu plus tôt.*envoyée/ })).toBeVisible();
+  await cellule.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "test-results/reponse-journal-coach.png", fullPage: false });
 
   // Sophie, sur son téléphone : la carte « Je t'ai répondu » sur l'accueil, puis la réponse dans son journal.
@@ -34,11 +35,14 @@ test("journal : la coach répond à une observation, la cliente la lit sous sa j
 
   // De mon côté : « lue ✓ », puis je modifie et je retire ma réponse.
   await page.reload();
-  await expect(bloc.getByText(/lue ✓/)).toBeVisible();
-  await bloc.getByRole("button", { name: "Modifier" }).click();
-  await bloc.getByLabel("Ta réponse à Sophie").fill("Repose-toi bien 💛");
-  await bloc.getByRole("button", { name: "Enregistrer" }).click();
-  await expect(bloc.getByText("Réponse modifiée ✓")).toBeVisible();
-  await bloc.getByRole("button", { name: "Retirer" }).click();
-  await expect(bloc.getByRole("button", { name: "💌 Répondre" })).toBeVisible();
+  await semaine.locator("summary").click();
+  const reponse = cellule.getByRole("button", { name: /lue ✓/ });
+  await expect(reponse).toBeVisible();
+  await reponse.click();
+  await cellule.getByLabel("Ta réponse").fill("Repose-toi bien 💛");
+  await cellule.getByRole("button", { name: "Envoyer" }).click();
+  await expect(cellule.getByRole("button", { name: /Repose-toi bien/ })).toBeVisible();
+  await cellule.getByRole("button", { name: /Repose-toi bien/ }).click();
+  await cellule.getByRole("button", { name: "Retirer" }).click();
+  await expect(cellule.getByRole("button", { name: "💌 Répondre" })).toBeVisible();
 });

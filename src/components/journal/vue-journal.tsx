@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { GraphiqueSuivi } from "@/components/suivi/graphique";
 import { cx } from "@/components/ui";
 import {
@@ -37,6 +38,7 @@ export function VueJournal({
   aujourdhui,
   sansChiffres = false,
   reponses,
+  repondre,
 }: {
   entrees: EntreeJournal[];
   debut: string;
@@ -44,6 +46,8 @@ export function VueJournal({
   sansChiffres?: boolean;
   /** Mes réponses à ses observations, par jour (côté cliente). */
   reponses?: Record<string, string>;
+  /** Côté coach : le petit « Répondre » sous chaque observation. */
+  repondre?: (jour: string) => ReactNode;
 }) {
   if (entrees.length === 0) {
     return <p className="text-[14px] text-texte-2">Pas encore de journée notée.</p>;
@@ -164,6 +168,7 @@ export function VueJournal({
                           <td className="px-2 py-1.5 text-center">{j?.regles ? "●" : ""}</td>
                           <td className="max-w-64 px-2 py-1.5 text-texte-2">
                             {j?.observations}
+                            {repondre && j?.observations?.trim() && repondre(date)}
                             {reponses?.[date] && (
                               <span className="mt-1 block whitespace-pre-line rounded-lg bg-accent-pale/60 px-2 py-1 text-chocolat">💌 {reponses[date]}</span>
                             )}
